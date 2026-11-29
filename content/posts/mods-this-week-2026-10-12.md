@@ -49,9 +49,9 @@ MSFS 2020 and 2024
 HUF 14,900 on PropairFlight's store
 :::
 
-![The Cheyenne III in medevac colours over mountains](/images/news/mods-this-week-2026-10-12/03-propairflight-cheyenne-iii.webp 'Image: [PropairFlight](https://propairflight.com/products/ch3a)')
+![The Cheyenne III in medevac colours over mountains](/images/news/mods-this-week-2026-10-12/03-propairflight-cheyenne-iii.webp 'Image: [PropairFlight](https://shop.skypass.training/products/propairflight-cheyenne-iii-skypass-type-rating-bundle)')
 
-The pressurised PA-42 twin turboprop [comes bundled with a SkyPass type-rating course](https://propairflight.com/products/ch3a) of about 50 hours, with AI-assisted debriefs after each mission. You choose between a G1000 and an analogue panel, and between passenger and medevac cabins.
+The pressurised PA-42 twin turboprop [comes bundled with a SkyPass type-rating course](https://shop.skypass.training/products/propairflight-cheyenne-iii-skypass-type-rating-bundle) of about 50 hours, with AI-assisted debriefs after each mission. You choose between a G1000 and an analogue panel, and between passenger and medevac cabins.
 
 ### Skyward Simulations Citation Sovereign+
 
