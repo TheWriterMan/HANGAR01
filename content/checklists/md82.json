@@ -42,7 +42,7 @@
             {
               "action": "Start",
               "id": "apu",
-              "info": "Overhead Panel. Start Pump ON. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT 200-400°. L and R APU bus switches ON, one at a time. Right AFT fuel pump ON. Start Pump OFF. APU AIR ON.",
+              "info": "Overhead Panel. Right AFT fuel pump ON and Start Pump ON first. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT 200-400°. L and R APU bus switches ON, one at a time. APU AIR ON. Leave the Start Pump on until both engines are running.",
               "label": "APU",
               "tier": "quick"
             },
@@ -117,7 +117,7 @@
             {
               "action": "Set",
               "id": "trc-art",
-              "info": "TO FLEX only on dry, clear runways with no anti-ice: ART OFF, set the FLEX temperature. Normal T.O. mode: verify ART AUTO.",
+              "info": "Main Panel, beside the engine displays. For a FLEX takeoff on a dry, clear runway: ART OFF, press TO FLX and set the FLEX temperature. For a full-thrust T.O.: ART AUTO.",
               "label": "TRC/ART",
               "tier": "quick"
             }
@@ -298,6 +298,13 @@
               "info": "Overhead Panel."
             },
             {
+              "action": "Idle",
+              "id": "throttles",
+              "info": "Center Pedestal. Fully aft before the starter.",
+              "label": "Throttles",
+              "tier": "full"
+            },
+            {
               "action": "On",
               "id": "seatbelt-sign",
               "info": "Overhead Panel.",
@@ -332,35 +339,35 @@
             {
               "action": "Start",
               "id": "engine-2",
-              "info": "Hold the ENG 2 start switch ON (mouse wheel). At 20% N2, fuel lever ON. At 40% N2, release the start switch.",
+              "info": "Hold the ENG 2 start switch ON (mouse wheel). R START VALVE OPEN shows on the warning panel. At 20% N2, fuel lever ON. At 40% N2 the generator comes on. Release the start switch once the engine settles at about 25% N1 and 55% N2.",
               "label": "Engine 2",
               "tier": "quick"
             },
             {
               "action": "Start",
               "id": "engine-1",
-              "info": "Same as engine 2. Fuel lever ON at 20% N2, release the start switch at 40% N2.",
+              "info": "Same as engine 2. L START VALVE OPEN shows. Fuel lever ON at 20% N2, release the start switch once stable at about 55% N2.",
               "label": "Engine 1",
               "tier": "quick"
             },
             {
               "action": "Off",
               "id": "apu-shutdown",
-              "info": "Overhead Panel. APU bus switches OFF, APU Air OFF, APU Master OFF.",
+              "info": "Overhead Panel. Start Pump OFF once both engines are running. Then APU bus switches OFF, APU Air OFF, APU Master OFF. The APU shuts down after a 60-second cooldown.",
               "label": "APU",
               "tier": "quick"
             },
             {
               "action": "Auto",
               "id": "air-cond-restore",
-              "info": "Overhead Panel. Both Air Condition Supply switches AUTO.",
+              "info": "Overhead Panel. Left Air Condition Supply switch AUTO, wait a few seconds for air pressure to build, then the right one AUTO. Left OFF, the cabin does not pressurize in the climb.",
               "label": "Air Cond Supply",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Off",
               "id": "eng-ignition-2",
-              "info": "Or as required.",
+              "info": "Overhead Panel. Once both engines are running.",
               "label": "ENG Ignition",
               "tier": "full"
             },
@@ -609,13 +616,6 @@
               "tier": "quick"
             },
             {
-              "label": "ALT Selector",
-              "action": "Set Cruise",
-              "id": "alt-selector-cruise",
-              "info": "Glareshield. Once cleared, dial the cruise altitude and click the rotary selector to arm it, or the autopilot levels off at the first altitude set before takeoff.",
-              "tier": "quick"
-            },
-            {
               "action": "Verify Up",
               "id": "gear-verify",
               "label": "Gear",
@@ -674,6 +674,13 @@
               "info": "Main Panel. 1013/29.92 at transition altitude.",
               "label": "Altimeters",
               "tier": "normal"
+            },
+            {
+              "label": "ALT Selector",
+              "action": "Set Cruise",
+              "id": "alt-selector-cruise",
+              "info": "Glareshield. Once cleared, dial the cruise altitude and click the rotary selector to arm it, or the autopilot levels off at the first altitude set before takeoff. The armed altitude shows in orange on the FMA.",
+              "tier": "quick"
             }
           ],
           "title": "Climb"
@@ -912,6 +919,13 @@
               "tier": "normal"
             },
             {
+              "action": "Down",
+              "id": "gear-down",
+              "info": "Main Panel. Below 250 kts, once the glideslope is captured and before the slats go out. Verify 3 green.",
+              "label": "Gear",
+              "tier": "quick"
+            },
+            {
               "action": "Extend",
               "id": "slats-extend",
               "info": "Center Pedestal. Slow to about 170 kts, below the 179 kts slats-out speed (2nd speed bug), then set flaps 0 so the slats extend. Slow to 155 kts (3rd speed bug), then set flaps 15.",
@@ -926,16 +940,9 @@
               "tier": "normal"
             },
             {
-              "action": "Down",
-              "id": "gear-down",
-              "info": "Main Panel. After GS capture. Slow to Vref (4th speed bug). Verify 3 green.",
-              "label": "Gear",
-              "tier": "quick"
-            },
-            {
-              "action": "Full",
+              "action": "28/40",
               "id": "flaps-landing",
-              "info": "28 or 40, as desired.",
+              "info": "Center Pedestal. With flaps 15 set, SPD selector to approach speed: Vref for the landing flap plus 5 kts (146 kts when the flaps 28 Vref is 141). Once slowed to it, flap lever to 28, or 40 if preferred.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -995,9 +1002,9 @@
             {
               "action": "Idle",
               "id": "throttle-idle",
-              "info": "Pull your hardware throttle to IDLE when flying with the autothrottle.",
-              "label": "Hardware Throttle",
-              "tier": "normal"
+              "info": "Center Pedestal. At 50 ft. If the autothrottle is still on, RETD flashes on the FMA. Pull the throttles, and any hardware throttle, to IDLE.",
+              "label": "Throttles",
+              "tier": "quick"
             },
             {
               "action": "Reverse",
@@ -1065,9 +1072,10 @@
               "tier": "normal"
             },
             {
-              "action": "15/EXT",
+              "action": "Up/Ret",
               "id": "flaps-after-ldg",
-              "label": "Flaps",
+              "info": "Center Pedestal. Once off the runway, retract the flaps and slats.",
+              "label": "Flaps/Slats",
               "tier": "normal"
             },
             {
@@ -1124,10 +1132,11 @@
               "tier": "normal"
             },
             {
-              "action": "Up",
+              "action": "Verify Up",
               "id": "flaps-up",
+              "info": "Center Pedestal.",
               "label": "Flaps",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "On",
