@@ -131,7 +131,7 @@
               "id": "parking-brake",
               "info": "Captain side. Hydraulic pressure above 1,000 psi. PARKING BRAKE ON light illuminates.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "As Required",
@@ -172,7 +172,7 @@
               "id": "fgcp-altitude",
               "info": "Glareshield. Cruise altitude or first cleared altitude. Click the rotary selector to arm, then check the FMA.",
               "label": "FGCP Altitude",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
@@ -253,7 +253,7 @@
               "id": "parking-brake-start",
               "info": "Captain side.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Set",
@@ -500,7 +500,7 @@
               "id": "tcas-to",
               "info": "Center Pedestal.",
               "label": "ATC/TCAS",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "On",
@@ -606,6 +606,13 @@
               "id": "flaps-retract",
               "info": "Accelerate at 3,000 ft AGL. Retract flaps at VFlaps and slats at VSlats (3rd and 4th speed bugs), pitch about 10° on the FD bar. Climb at 250 KIAS.",
               "label": "Flaps/Slats",
+              "tier": "quick"
+            },
+            {
+              "label": "ALT Selector",
+              "action": "Set Cruise",
+              "id": "alt-selector-cruise",
+              "info": "Glareshield. Once cleared, dial the cruise altitude and click the rotary selector to arm it, or the autopilot levels off at the first altitude set before takeoff.",
               "tier": "quick"
             },
             {

@@ -396,7 +396,7 @@
               "id": "apu-master",
               "info": "Overhead Panel. Shut down APU.",
               "label": "APU Master",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "AS REQUIRED",
@@ -571,7 +571,7 @@
               "id": "transponder",
               "info": "Pedestal. AUTO makes the transponder reply in flight. TCAS works only when the transponder is out of STBY.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CHECKED",
@@ -1237,7 +1237,7 @@
               "id": "parking-brake",
               "info": "Pedestal. Keep the parking brake set, or release if chocks are confirmed in place.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",

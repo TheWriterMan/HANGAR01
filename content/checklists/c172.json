@@ -664,7 +664,7 @@
               "id": "transponder",
               "info": "Main instrument panel. Transmits the aircraft's position and altitude to Air Traffic Control radar.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -1079,7 +1079,7 @@
               "id": "parking-brake",
               "info": "Lower left subpanel. Pulling the handle sets the hydraulic system to hold the toe brakes down.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "IDLE",

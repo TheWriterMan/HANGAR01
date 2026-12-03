@@ -507,7 +507,7 @@
               "action": "Alt",
               "id": "transponder-on",
               "info": "Main panel. Active for ATC radar identification at line-up.",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "label": "Landing Lights",

@@ -451,7 +451,7 @@
               "id": "tcas",
               "info": "FMS / Center Pedestal. TUN → TA/RA. Also turns on transponder altitude reporting.",
               "label": "TCAS",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "AS REQUIRED",
@@ -955,7 +955,7 @@
               "id": "parking-brake",
               "info": "Pull handle below the Tilt Panel. Secures the aircraft from rolling while parked on the ground.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",

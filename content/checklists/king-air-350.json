@@ -61,7 +61,7 @@
               "action": "SET",
               "id": "parking-brake",
               "label": "Parking brake",
-              "tier": "quick",
+              "tier": "normal",
               "info": "Subpanel below the instrument panel. Prevents the aircraft from rolling during prep."
             },
             {

@@ -1198,7 +1198,7 @@
               "id": "parking-brake",
               "info": "Set once parked at the gate so the aircraft does not roll.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CUTOFF",

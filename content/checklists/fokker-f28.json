@@ -9,7 +9,7 @@
               "id": "parking-brake",
               "info": "Blue T-handle below and left of the main panel. Press both brake pedals, then pull the handle out. Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "ENGAGE",
@@ -301,7 +301,7 @@
               "id": "parking-brake-start",
               "info": "Blue T-handle below and left of the main panel. Brake and alternate brake hydraulic pressure green. Use the System 1 electric pump (right one) if needed.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "CHECK",

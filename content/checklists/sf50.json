@@ -12,7 +12,7 @@
               "action": "Set",
               "id": "parking-brake",
               "info": "Below the PFD. Prevents the aircraft from rolling during prep.",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "label": "BAT 1 / BAT 2",

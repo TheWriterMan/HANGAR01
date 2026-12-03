@@ -44,7 +44,7 @@
               "action": "SET",
               "id": "parking-brake",
               "label": "Parking brake",
-              "tier": "quick",
+              "tier": "normal",
               "info": "Center Pedestal. Prevents the aircraft from rolling during prep."
             },
             {
@@ -335,7 +335,7 @@
               "action": "ALT",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "COMPLETE",

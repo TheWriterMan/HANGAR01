@@ -15,7 +15,7 @@
               "id": "parking-brake",
               "info": "Prevents the aircraft from rolling during prep. Chocks, covers and tie downs are handled on the EFB Controls page.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "OFF",
@@ -115,7 +115,7 @@
               "action": "SET",
               "id": "parking-brake-start",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "FULL COLD",
@@ -621,7 +621,7 @@
               "id": "transponder",
               "info": "Before entering the runway.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Lineup"
@@ -1069,7 +1069,7 @@
               "action": "SET",
               "id": "parking-brake-shut",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "IDLE",

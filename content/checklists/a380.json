@@ -204,7 +204,7 @@
               "id": "transponder",
               "info": "Main Panel. SURV page on the MFD. Click the SQWK field, type the code from your clearance, press ENTER, then click AUTO.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Glareshield & Pedestal"
@@ -330,7 +330,7 @@
               "id": "apu-master",
               "info": "Overhead Panel. Shut down the APU.",
               "label": "APU Master",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET FOR T/O",
@@ -996,7 +996,7 @@
               "id": "parking-brake",
               "info": "Center Pedestal. Set once parked at the gate.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",

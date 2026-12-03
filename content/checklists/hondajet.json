@@ -195,7 +195,7 @@
               "id": "transponder",
               "info": "Center Pedestal, left touchscreen (GTC1). Enter the squawk code, then press the XPDR1 mode button above it and select TA ONLY. This aircraft has no RA mode: TA ONLY reports altitude and adds traffic advisories.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "FMS",

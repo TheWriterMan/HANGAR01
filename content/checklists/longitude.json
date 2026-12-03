@@ -1079,7 +1079,7 @@
               "id": "parking-brake",
               "info": "Center Pedestal. Locks the aircraft wheels while on the ground.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "IDLE",

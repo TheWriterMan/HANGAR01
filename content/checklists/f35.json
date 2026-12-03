@@ -51,7 +51,7 @@
               "id": "parking-brake",
               "info": "Left Vertical Panel. Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "SECURE",
@@ -506,7 +506,7 @@
               "id": "iff",
               "info": "PCD. Switch from GROUND to ON for takeoff.",
               "label": "IFF",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Lineup"
@@ -816,7 +816,7 @@
               "id": "parking-brake",
               "info": "Left Vertical Panel. Prevents the aircraft from rolling.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SAFE",

@@ -629,7 +629,7 @@
               "id": "apu-master",
               "info": "Overhead Panel. Shut down the APU to save fuel now that engine generators are online.",
               "label": "APU Master",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "AS REQUIRED",
@@ -832,7 +832,7 @@
               "id": "transponder",
               "info": "Pedestal. Switch TCAS to TA/RA for traffic alerting during flight.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -938,6 +938,13 @@
               "id": "flaps",
               "info": "Pedestal. Select flaps 0 at F speed, then slats 0 at S speed.",
               "label": "Flaps",
+              "tier": "quick"
+            },
+            {
+              "label": "Altitude Selector",
+              "action": "SET CRUISE",
+              "id": "altitude-selector",
+              "info": "Glareshield. Once cleared, turn the FCU ALT knob to the cruise altitude, or the autopilot levels off at the initial altitude set before takeoff.",
               "tier": "quick"
             },
             {

@@ -127,11 +127,19 @@ The dividing line: does skipping it break something? Quick. Does skipping it mak
 
 **Reference — what goes where:**
 
-| Tier   | Examples                                                                                                                                                                                                                                                                                                                             |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Quick  | Battery ON, APU START, ADIRU ON, Fuel Pumps ON, FMC PROGRAM, Trim SET, engine start sequence, Flaps SET FOR T/O, takeoff roll, approach config (flaps/gear/speed brake), Fuel Control CUTOFF, Battery OFF                                                                                                                            |
-| Normal | Lights (beacon, strobes, landing, NAV), signs (seat belts), Parking Brake SET, Altimeters SET QNH, Flight Director ON, Autopilot ON, ATIS/clearance, APU OFF after start, Engine Sync ON, Pressurization SET, Oxygen supply ON/OFF (for pressurized aircraft or operations above 12,500 ft)                                          |
-| Full   | All AS REQUIRED conditionals, initial-state verifies (Speed Brake DOWN, Throttles IDLE, Flap Lever AGREE), passive CHECK/VERIFY items, set-and-forget switches (yaw damper, bus tie, generator control, crossfeed, trim air, recirc fans), fire tests, recall checks, individual VERIFY UP/DOWN items after a procedure already done |
+| Tier   | Examples                                                                                                                                                                                                                                                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quick  | Battery ON, APU START, ADIRU ON, Fuel Pumps ON, FMC PROGRAM, Trim SET, engine start sequence, APU OFF after start, Parking Brake RELEASE, Transponder to its flight mode, Flaps SET FOR T/O, takeoff roll, approach config (flaps/gear/speed brake), Parking Brake SET at shutdown, Fuel Control CUTOFF, Battery OFF |
+| Normal | Lights (beacon, strobes, landing, NAV), signs (seat belts), Parking Brake SET before start, Altimeters SET QNH, Flight Director ON, Autopilot ON, ATIS/clearance, Engine Sync ON, Pressurization SET, Oxygen supply ON/OFF (for pressurized aircraft or operations above 12,500 ft)                                  |
+
+**Five Quick-mode rules (settled 4 Dec 2026, PRA-355).** They apply on every aircraft:
+
+- **Cruise altitude:** if Quick engages the autopilot, Quick also sets the altitude it climbs to before takeoff and the cruise altitude after it, so the climb doesn't stop at the first altitude.
+- **Parking brake:** Quick sets it at shutdown only. Setting it before start is Normal, and so is a set-and-release pair around a run-up; the release before taxi is Quick.
+- **Go-around:** still left out (see [What to skip](#what-to-skip)).
+- **APU:** the APU OFF after engine start (or after takeoff, where the APU stays on for takeoff) is Quick, so Quick never runs the APU all flight. If Quick restarts the APU after landing, its shutdown is Quick too.
+- **Transponder:** the item that puts the transponder in its flight mode (ALT, ON, AUTO or TA/RA) is Quick. Setting the code and returning it to STBY after landing stay Normal.
+  | Full | All AS REQUIRED conditionals, initial-state verifies (Speed Brake DOWN, Throttles IDLE, Flap Lever AGREE), passive CHECK/VERIFY items, set-and-forget switches (yaw damper, bus tie, generator control, crossfeed, trim air, recirc fans), fire tests, recall checks, individual VERIFY UP/DOWN items after a procedure already done |
 
 ---
 

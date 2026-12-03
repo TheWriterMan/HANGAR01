@@ -12,7 +12,7 @@
               "action": "Set",
               "id": "parking-brake",
               "info": "Center Pedestal. Prevents the aircraft from rolling during prep.",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "label": "All Switches",
@@ -381,7 +381,7 @@
               "action": "On",
               "id": "transponder-on",
               "info": "Center panel. Switch from standby to active for ATC radar identification.",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "label": "Landing Lights",

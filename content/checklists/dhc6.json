@@ -84,7 +84,7 @@
               "id": "parking-brake",
               "info": "Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Off",
@@ -336,7 +336,7 @@
               "id": "parking-brake-start",
               "info": "Set before engine start.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             }
           ],
           "title": "Pre-Start Flow"
@@ -666,7 +666,7 @@
               "id": "transponder-lineup",
               "info": "On for departure.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",

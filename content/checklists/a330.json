@@ -518,7 +518,7 @@
               "id": "transponder",
               "info": "Center Pedestal. Set the squawk code and ALT RPTG ON. AUTO for taxi.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "RELEASE",
@@ -1310,7 +1310,7 @@
               "id": "parking-brake",
               "info": "Center Pedestal. Prevents the aircraft from rolling while parked.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",

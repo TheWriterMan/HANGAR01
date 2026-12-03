@@ -36,7 +36,7 @@
               "id": "parking-brake",
               "info": "Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             { "action": "On", "id": "battery-master", "label": "Battery Master", "tier": "quick" },
             {
@@ -400,7 +400,7 @@
               "label": "Altimeter",
               "tier": "normal"
             },
-            { "action": "On", "id": "transponder-on", "label": "Transponder", "tier": "normal" },
+            { "action": "On", "id": "transponder-on", "label": "Transponder", "tier": "quick" },
             {
               "action": "On",
               "id": "landing-lights",

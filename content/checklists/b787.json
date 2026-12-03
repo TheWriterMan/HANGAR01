@@ -1176,7 +1176,7 @@
               "id": "parking-brake",
               "info": "Center Pedestal. Set parking brake once aligned at the gate.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CUTOFF",

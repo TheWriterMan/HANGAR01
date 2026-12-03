@@ -966,7 +966,7 @@
               "id": "mcp-altitude",
               "info": "Glareshield. As you approach the initial altitude, turn the MCP altitude knob to the cruise altitude. If VNAV has already levelled off, set the cruise altitude and press ALT INTV to resume the climb.",
               "label": "MCP Altitude",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "STD",
@@ -1533,7 +1533,7 @@
               "id": "parking-brake",
               "info": "Pedestal. Set to keep the aircraft stationary.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CUTOFF",

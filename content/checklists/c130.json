@@ -137,7 +137,7 @@
               "id": "parking-brake",
               "info": "Prevents the aircraft from rolling during prep. With EMER BRAKE SEL at EMER, press the pedals and watch the emergency brake pressure indicator for a pressure drop.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Down",
@@ -377,7 +377,7 @@
               "id": "apu-off",
               "info": "Electrical Control Panel EXT PWR/APU switch OFF, then APU Panel APU control switch STOP.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "On",

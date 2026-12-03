@@ -1181,7 +1181,7 @@
               "id": "parking-brake",
               "info": "Pedestal. Pull the handle to keep the aircraft stationary.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",

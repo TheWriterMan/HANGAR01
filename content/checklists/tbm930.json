@@ -693,7 +693,7 @@
               "id": "transponder",
               "info": "GTC, Transponder screen. Set the squawk code and select ALT. ALT shows white on the ground and turns green once airborne, when altitude reporting starts.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Departure Setting"
@@ -1252,7 +1252,7 @@
               "id": "parking-brake",
               "info": "Pilot's side lower instrument panel. Press the toe brakes, then turn the knob to ON.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",

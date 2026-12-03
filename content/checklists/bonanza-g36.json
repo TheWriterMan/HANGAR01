@@ -617,7 +617,7 @@
               "id": "transponder-on",
               "info": "PFD, XPDR softkey. Set the code, then ALT. Shows GND on the ground.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -1126,7 +1126,7 @@
               "id": "parking-brake-shutdown",
               "info": "Lower left subpanel.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
