@@ -10,42 +10,15 @@ import { waitUntil } from '@vercel/functions';
 // `.js` specifiers: Vercel runs these functions as native ESM.
 import { createRateLimiter, getClientIp, readBody, str } from './_lib/submission.js';
 import { notify } from './_lib/mail.js';
+import { github, isRepoPublic } from './_lib/github.js';
+import { checkWithModel } from './_lib/groq.js';
 import { validateReportForm } from '../src/utils/validation.js';
 import { formatAircraftName } from '../src/utils/aircraft.js';
 
-const REPO = 'TheWriterMan/HANGAR01';
 const SITE = 'https://www.hangar01.space';
-// OpenAI's open policy-checking model first, Qwen if it fails. Both answer in under half a second.
-const MODELS = ['openai/gpt-oss-safeguard-20b', 'qwen/qwen3.8-27b'];
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const limiter = createRateLimiter(30_000);
-
-// ─── GitHub ──────────────────────────────────────────────────────────────────
-
-async function github(path: string, method: string, body?: object) {
-  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-    },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (!res.ok) throw new Error(`GitHub ${method} ${path}: ${res.status} ${await res.text()}`);
-  return res.status === 204 ? null : res.json();
-}
-
-// Reporters only get a link when they can open it. The repo is private until
-// HANGAR01 is open-sourced; after that the link appears on its own.
-let repoPublic: boolean | null = null;
-
-async function isRepoPublic(): Promise<boolean> {
-  if (repoPublic === null) repoPublic = (await github('', 'GET')).private === false;
-  return repoPublic;
-}
 
 // ─── Checking the report ─────────────────────────────────────────────────────
 
@@ -71,46 +44,10 @@ Reply with only a JSON object and nothing else:
 {"verdict": "legit" | "spam" | "unsure", "reason": "<one short sentence>", "title": "<if legit, an issue title under 70 characters naming the problem, e.g. 'Before Start: fuel pumps listed after APU start'; otherwise an empty string>"}`;
 }
 
-async function ask(model: string, prompt: string): Promise<string> {
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    // Groq's free tier counts the answer cap against a 2,000-token-a-minute budget,
-    // so keep it small; the reply is one short JSON object.
-    body: JSON.stringify({
-      model,
-      temperature: 0,
-      max_completion_tokens: 700,
-      ...(model.startsWith('openai/') && { reasoning_effort: 'low' }),
-      messages: [{ role: 'user', content: prompt }],
-    }),
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!res.ok) throw new Error(`${model}: ${res.status} ${await res.text()}`);
-  const json = await res.json();
-  return String(json.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '');
-}
-
 async function verify(aircraft: string, url: string, details: string): Promise<Verdict> {
-  const prompt = verifyPrompt(aircraft, url, details);
-  let text = '';
-  for (const model of MODELS) {
-    try {
-      text = await ask(model, prompt);
-      break;
-    } catch (error) {
-      console.error(error);
-    }
-  }
-  if (!text) throw new Error('No verification model answered.');
-  const match = text.match(/\{[\s\S]*\}/);
-  const parsed = match ? JSON.parse(match[0]) : {};
-  const verdict = ['legit', 'spam', 'unsure'].includes(parsed.verdict) ? parsed.verdict : 'unsure';
+  const parsed = await checkWithModel(verifyPrompt(aircraft, url, details));
   return {
-    verdict,
+    verdict: parsed.verdict,
     reason: String(parsed.reason ?? 'No reason given.'),
     title: String(parsed.title ?? '').slice(0, 80),
   };

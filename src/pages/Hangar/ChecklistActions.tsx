@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, Pencil, RefreshCw, Trash2 } from 'lucide-react';
+import { Download, Pencil, RefreshCw, Send, Trash2 } from 'lucide-react';
 import { checklistToCsv, csvFileName } from '../../utils/checklistCsv';
 import { LocalChecklist, renameLocalChecklist } from '../../utils/localChecklists';
+import SubmitForm from './SubmitForm';
 
 const ACTION_BASE =
   'inline-flex items-center gap-1.5 px-2 py-1.5 text-xs text-muted transition-colors';
@@ -27,7 +28,7 @@ interface ChecklistActionsProps {
   onDelete: (checklist: LocalChecklist) => void;
 }
 
-/** The controls under a checklist's card on /hangar. Rename opens in place. */
+/** The controls under a checklist's card on /hangar. Rename and Submit open in place. */
 const ChecklistActions: React.FC<ChecklistActionsProps> = ({
   checklist,
   onChanged,
@@ -36,10 +37,12 @@ const ChecklistActions: React.FC<ChecklistActionsProps> = ({
 }) => {
   const name = checklist.meta.name;
   const [renaming, setRenaming] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [value, setValue] = useState(name);
   const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const renameButtonRef = useRef<HTMLButtonElement>(null);
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
   const inputId = `rename-${checklist.id}`;
 
   useEffect(() => {
@@ -72,6 +75,18 @@ const ChecklistActions: React.FC<ChecklistActionsProps> = ({
       setError("The name couldn't be saved. Try again.");
     }
   };
+
+  if (submitting) {
+    return (
+      <SubmitForm
+        checklist={checklist}
+        onClose={() => {
+          setSubmitting(false);
+          setTimeout(() => submitButtonRef.current?.focus(), 0);
+        }}
+      />
+    );
+  }
 
   if (renaming) {
     return (
@@ -153,6 +168,16 @@ const ChecklistActions: React.FC<ChecklistActionsProps> = ({
       >
         <RefreshCw size={12} aria-hidden="true" />
         Replace
+      </button>
+      <button
+        ref={submitButtonRef}
+        type="button"
+        onClick={() => setSubmitting(true)}
+        aria-label={`Submit ${name} to HANGAR01`}
+        className={ACTION_CLASS}
+      >
+        <Send size={12} aria-hidden="true" />
+        Submit
       </button>
       <button
         type="button"

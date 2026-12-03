@@ -20,7 +20,8 @@
 ├── api/                 # Vercel Serverless Functions (server-side only)
 │   ├── _lib/            # Shared helpers (not deployed as functions)
 │   ├── contact.ts       # Contact form handler → Discord webhook
-│   └── report.ts        # Report Inaccuracy → GitHub issue, Groq spam check, email to hi@hangar01.space
+│   ├── report.ts        # Report Inaccuracy → GitHub issue, Groq spam check, email to hi@hangar01.space
+│   └── submit.ts        # Submit to HANGAR01 (My Hangar) → GitHub issue with the CSV, same checks
 ├── content/             # Static content (JSON checklists, blog markdown)
 │   ├── aircraft-index.json  # generated before dev/build/typecheck, gitignored
 │   ├── checklists/      # Per-aircraft detail JSON files
@@ -79,6 +80,7 @@ Tokens, type, layout and rules: [DESIGN.md](../DESIGN.md).
 - `/hangar/:id` renders the local checklist with `ChecklistView`'s `local` variant: noindex, no Report, About or related sections, no checklist events (page views send `/hangar/local`, to our counter and, through `beforeSend` in `entry-client.tsx`, to Vercel Analytics and Speed Insights). Ticks use the v2 progress key with the local id as the slug.
 - A file that isn't valid UTF-8 is read as Windows-1252 (Excel's plain "CSV (Comma delimited)"), with a warning in the preview. Phase and group names over 80 characters are cut, with a warning.
 - On `/hangar` each checklist can be renamed, downloaded as CSV (`checklistToCsv`: the import format with ids, a BOM, and a leading `'` on cells starting with `=`, `+`, `-` or `@` against formula injection, which import strips again) and replaced from a new CSV, which keeps the ticks of every `<phaseId>/<itemId>` that still exists under a phase with the same title (`ticksAfterReplace`).
+- **Submit** on a card sends the checklist's CSV, its details, an optional note and email to /api/submit (no Turnstile, like reports: honeypot, 30 s per address, the Groq check on the name, note and first 40 rows). A passing submission becomes a public GitHub issue labelled `checklist-submission` and `needs verification`, with everything the sender typed in code blocks; spam is closed and locked; an unsure one is held and its CSV emailed to the inbox. Pure helpers and tests: `api/_lib/checklistSubmission.ts`, `tests/unit/checklistSubmission.test.ts`.
 - Both routes are prerendered noindex and kept out of the sitemap. `/hangar/:id` has no file per id, so `vercel.json` (and the preview server, in `vite.config.ts`) rewrite it to the prerendered loading shell `/hangar/local`.
 
 ### Usage counts
