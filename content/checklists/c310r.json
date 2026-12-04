@@ -11,7 +11,7 @@
               "label": "Parking Brake",
               "action": "Set",
               "id": "parking-brake",
-              "info": "Center Pedestal. Prevents the aircraft from rolling during prep.",
+              "info": "Knob under the left end of the lower switch panel. Hold the toe brakes, then pull the knob. Prevents the aircraft from rolling during prep.",
               "tier": "normal"
             },
             {
@@ -230,7 +230,7 @@
               "label": "Parking Brake",
               "action": "Release",
               "id": "parking-brake-release",
-              "info": "Center pedestal. Release and begin taxi, checking brakes and steering.",
+              "info": "Knob under the left end of the lower switch panel. Push it in to release, then begin taxi, checking brakes and steering.",
               "tier": "quick"
             },
             {
@@ -256,7 +256,7 @@
               "label": "Parking Brake",
               "action": "Set",
               "id": "parking-brake-runup",
-              "info": "Center pedestal. Hold the aircraft firmly for the high-power engine checks.",
+              "info": "Knob under the left end of the lower switch panel. Hold the toe brakes and pull the knob to hold the aircraft for the run-up.",
               "tier": "full"
             },
             {
@@ -319,7 +319,7 @@
               "label": "Parking Brake",
               "action": "Release",
               "id": "parking-brake-release-2",
-              "info": "Center Pedestal. Release once the run-up is complete.",
+              "info": "Knob under the left end of the lower switch panel. Push it in once the run-up is complete.",
               "tier": "full"
             }
           ]
@@ -338,7 +338,7 @@
               "label": "Flaps",
               "action": "Set for Takeoff",
               "id": "flaps-takeoff",
-              "info": "Center console. UP for normal takeoff, 15 degrees for short field.",
+              "info": "Lower center panel, flap switch. UP for normal takeoff, 15 degrees for short field.",
               "tier": "quick"
             },
             {
@@ -378,9 +378,9 @@
             },
             {
               "label": "Transponder",
-              "action": "On",
+              "action": "Alt",
               "id": "transponder-on",
-              "info": "Center panel. Switch from standby to active for ATC radar identification.",
+              "info": "Center radio stack, bottom unit. Press ALT so the transponder replies with your code and altitude. ON sends the code without altitude.",
               "tier": "quick"
             },
             {
@@ -412,7 +412,7 @@
               "label": "Throttles",
               "action": "Full Power",
               "id": "throttles-full",
-              "info": "Center pedestal. Both levers smoothly to full forward. Check manifold pressure and RPM matched.",
+              "info": "Center pedestal. Both levers smoothly to full forward. Check 2700 RPM and matched manifold pressure. Below 3,000 ft field elevation keep full rich; above it, lean for field elevation.",
               "tier": "quick"
             },
             {
@@ -433,7 +433,7 @@
               "label": "Gear",
               "action": "Up",
               "id": "gear-up",
-              "info": "Center panel. Retract as soon as a positive rate of climb is established.",
+              "info": "Center panel. Once climbing, tap the brakes to stop the wheels spinning, then retract. Retracting spinning wheels can damage the gear.",
               "tier": "quick"
             }
           ]
@@ -458,7 +458,7 @@
               "label": "Climb Speed",
               "action": "115-130 KIAS",
               "id": "climb-speed",
-              "info": "Lower the nose and accelerate from V50 to normal climb speed.",
+              "info": "Airspeed indicator. Lower the nose and accelerate past best rate of climb (107 KIAS) to cruise-climb speed.",
               "tier": "quick"
             },
             {
@@ -472,7 +472,7 @@
               "label": "Flaps",
               "action": "Up",
               "id": "flaps-verify-up",
-              "info": "Center console. Retract if set to 15° for takeoff.",
+              "info": "Lower center panel, flap switch. Retract if set to 15° for takeoff.",
               "tier": "normal"
             },
             {
@@ -604,8 +604,8 @@
               "label": "Power",
               "action": "Set",
               "id": "power-descent",
-              "info": "Center pedestal. Reduce gradually. Target ~1000 fpm above 10,000 ft, ~500 fpm below.",
-              "tier": "normal"
+              "info": "Center pedestal. Reduce throttles gradually to start down. Keep the descent under about 1000 fpm; faster than that for long upsets passengers.",
+              "tier": "quick"
             },
             {
               "label": "Mixtures",
@@ -616,9 +616,9 @@
             },
             {
               "label": "Speed",
-              "action": "170 KIAS",
+              "action": "Below 181 KIAS",
               "id": "descent-speed",
-              "info": "Maintain 170 KIAS or below Vno for smooth speed management into the terminal area.",
+              "info": "Airspeed indicator. Stay out of the yellow arc (181 to 223 KIAS) unless the air is smooth.",
               "tier": "normal"
             }
           ]
@@ -634,17 +634,17 @@
               "tier": "quick"
             },
             {
-              "label": "Fuel Selectors",
-              "action": "Main Tanks",
-              "id": "fuel-selectors-descent",
-              "info": "Center pedestal. Switch back to main tanks for approach and landing.",
-              "tier": "normal"
-            },
-            {
               "label": "Aux Fuel Pumps",
               "action": "Low",
               "id": "aux-pumps-descent",
-              "info": "Lower switch panel. Aux pumps ON for approach.",
+              "info": "Lower switch panel. Set before moving a fuel selector, and leave LOW for approach and landing.",
+              "tier": "normal"
+            },
+            {
+              "label": "Fuel Selectors",
+              "action": "Main Tanks",
+              "id": "fuel-selectors-descent",
+              "info": "Center pedestal. Switch back to main tanks for approach and landing, one side at a time, with that side's aux pump on LOW. Moving a selector with the pump off can starve the engine.",
               "tier": "normal"
             }
           ]
@@ -700,16 +700,16 @@
           "items": [
             {
               "label": "Speed",
-              "action": "Below 150 KIAS",
+              "action": "Below 158 KIAS",
               "id": "speed-reduce",
-              "info": "Begin slowing to allow gear and flap extension within their speed limits.",
+              "info": "Airspeed indicator. Slow below 158 KIAS for flaps 15, then below 138 KIAS for the gear.",
               "tier": "normal"
             },
             {
               "label": "Flaps",
               "action": "15 Degrees",
               "id": "flaps-15",
-              "info": "Center console. First notch of flaps. Vfe for 15 degrees is 158 KIAS.",
+              "info": "Lower center panel, flap switch. First notch of flaps. Vfe for 15 degrees is 158 KIAS.",
               "tier": "quick"
             },
             {
@@ -723,7 +723,7 @@
               "label": "Flaps",
               "action": "35 Degrees",
               "id": "flaps-35",
-              "info": "Center console. Full flaps for landing. Vfe is 138 KIAS. Set on base or within 1 NM on instrument approach.",
+              "info": "Lower center panel, flap switch. Full flaps for landing. Vfe is 138 KIAS. Set on base or within 1 NM on instrument approach.",
               "tier": "quick"
             },
             {
@@ -808,7 +808,7 @@
               "label": "Flaps",
               "action": "Up",
               "id": "flaps-up-landing",
-              "info": "Center console. Retract to prevent ground damage during taxi.",
+              "info": "Lower center panel, flap switch. Retract to prevent ground damage during taxi.",
               "tier": "normal"
             },
             {
@@ -827,21 +827,28 @@
               "label": "Parking Brake",
               "action": "Set",
               "id": "parking-brake-shutdown",
-              "info": "Center pedestal. Hold the aircraft at the gate.",
+              "info": "Knob under the left end of the lower switch panel. Hold the toe brakes, then pull the knob. Leave it off if the brakes are hot.",
               "tier": "quick"
             },
             {
               "label": "Aux Fuel Pumps",
               "action": "Off",
               "id": "aux-pumps-off",
-              "info": "Lower switch panel. No longer needed with engines about to stop.",
-              "tier": "normal"
+              "info": "Lower switch panel. Both aux pump switches to the center (OFF) position.",
+              "tier": "quick"
             },
             {
               "label": "Avionics Master",
               "action": "Off",
               "id": "avionics-off",
-              "info": "Left side panel. Power down radios and GPS before cutting battery.",
+              "info": "Left side panel. Power down radios and GPS before cutting battery, so the next engine start runs with the avionics off.",
+              "tier": "quick"
+            },
+            {
+              "label": "All Switches",
+              "action": "Off",
+              "id": "all-switches",
+              "info": "Left side panel. Lights, pitot heat and de-ice off. Leave the battery, alternators and magnetos for now.",
               "tier": "normal"
             },
             {
