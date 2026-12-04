@@ -1,5 +1,5 @@
 ---
-title: 'Base Training: Flying the Circuit in the Cessna 172'
+title: 'Base Training: Flying the Circuit in a Cessna 172'
 description: 'Circuit training in the MSFS Cessna 172: the five legs of a traffic pattern, the speeds and power settings for each, and a short checklist at every turn.'
 slug: 'base-training-c172-circuit'
 date: '2026-09-28T11:00:00.000Z'
