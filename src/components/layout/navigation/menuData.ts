@@ -69,6 +69,20 @@ export const navigationCategories: NavigationCategory[] = [
     icon: 'flight-school',
     items: [
       {
+        label: 'A320neo: Cold and Dark to Engine Start',
+        description: 'Power up the FlyByWire A32NX and start both engines',
+        to: '/news/a320-cold-and-dark-to-engine-start',
+        image: aircraftImageUrl('a320', 'small'),
+        imageSrcSet: aircraftImageSrcSet('a320'),
+      },
+      {
+        label: 'Cessna 172: Flying the Circuit',
+        description: 'The five legs of a traffic pattern, with speeds and power',
+        to: '/news/base-training-c172-circuit',
+        image: aircraftImageUrl('c172', 'small'),
+        imageSrcSet: aircraftImageSrcSet('c172'),
+      },
+      {
         label: 'Emergency Checklists',
         description: 'Engine failure, fire, and rapid decompression',
         to: '/flight-school/emergency',

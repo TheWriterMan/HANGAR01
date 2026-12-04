@@ -4,7 +4,7 @@ description: 'Circuit training in the MSFS Cessna 172: the five legs of a traffi
 slug: 'base-training-c172-circuit'
 date: '2026-09-28T11:00:00.000Z'
 category: 'Training'
-status: 'draft'
+status: 'published'
 timage: '/images/news/base-training-c172-circuit/c172-featured-cyan.webp'
 bannerImage: '/images/news/base-training-c172-circuit/c172-featured-cyan.webp'
 imageAltText: 'A Cessna 172 on the downwind leg of a rectangular circuit around a runway'

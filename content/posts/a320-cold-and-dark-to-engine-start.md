@@ -4,7 +4,7 @@ description: 'Power up the FlyByWire A32NX in MSFS from cold and dark, align the
 slug: 'a320-cold-and-dark-to-engine-start'
 date: '2026-09-28T10:00:00.000Z'
 category: 'Tutorial'
-status: 'draft'
+status: 'published'
 timage: '/images/news/a320-cold-and-dark-to-engine-start/a320-featured-cyan.webp'
 bannerImage: '/images/news/a320-cold-and-dark-to-engine-start/a320-featured-cyan.webp'
 imageAltText: 'Top view of an A320neo with rings around engine 2 as it starts'

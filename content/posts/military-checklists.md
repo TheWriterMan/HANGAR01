@@ -4,7 +4,7 @@ description: 'HANGAR01 now has a Military category. The first two aircraft are t
 slug: 'military-checklists'
 date: '2026-09-28T12:00:00.000Z'
 category: 'News'
-status: 'draft'
+status: 'published'
 timage: '/images/news/military-checklists/c130j-f35a.webp'
 bannerImage: '/images/news/military-checklists/c130j-f35a.webp'
 imageAltText: 'A US Air Force C-130J Super Hercules with its propellers turning, and an F-35A Lightning II parked behind it'
