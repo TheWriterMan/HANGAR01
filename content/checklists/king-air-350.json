@@ -247,7 +247,7 @@
               "action": "Code SET, STBY",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "quick"
+              "tier": "normal"
             }
           ],
           "title": "After Start Flow"
@@ -617,6 +617,13 @@
               "tier": "quick"
             },
             {
+              "action": "Full Forward",
+              "id": "prop-levers",
+              "info": "Center Pedestal. Props back to high RPM from the cruise setting, so full power and reverse are there if needed.",
+              "label": "Prop Levers",
+              "tier": "quick"
+            },
+            {
               "action": "Set per chart (~110 KIAS for typical weight)",
               "id": "vref",
               "label": "Vref",
@@ -702,22 +709,42 @@
               "tier": "full"
             },
             {
+              "action": "Off",
+              "id": "auto-ignition",
+              "label": "Auto-Ignition",
+              "tier": "full"
+            },
+            {
               "action": "OFF",
               "id": "pitot-heat",
               "label": "Pitot heat",
-              "tier": "full"
+              "tier": "quick"
+            },
+            {
+              "action": "Off",
+              "id": "landing-lights",
+              "info": "Leave the taxi light on until parked.",
+              "label": "Landing Lights",
+              "tier": "quick"
             },
             {
               "action": "OFF (NAV/taxi remain)",
               "id": "strobes",
               "label": "Strobes",
-              "tier": "full"
+              "tier": "quick"
+            },
+            {
+              "action": "Closed",
+              "id": "bleed-air-valves",
+              "info": "Lever-lock switches, pull out before moving. Stops engine bleed air to the cabin before shutdown.",
+              "label": "Bleed Air Valves",
+              "tier": "quick"
             },
             {
               "action": "STBY",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "full"
+              "tier": "normal"
             }
           ],
           "title": "After Landing Flow"
@@ -752,7 +779,7 @@
               "action": "OFF",
               "id": "generators",
               "label": "Generators",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "FUEL CUTOFF",
@@ -764,19 +791,19 @@
               "action": "OFF",
               "id": "boost-pumps",
               "label": "Boost pumps",
-              "tier": "full"
-            },
-            {
-              "action": "OFF",
-              "id": "battery",
-              "label": "Battery",
               "tier": "quick"
             },
             {
               "action": "OFF when props stop",
               "id": "beacon",
               "label": "Beacon",
-              "tier": "full"
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "battery",
+              "label": "Battery",
+              "tier": "quick"
             }
           ],
           "title": "Shutdown & Secure"
