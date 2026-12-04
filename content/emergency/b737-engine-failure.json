@@ -2,7 +2,7 @@
   "id": "b737-engine-failure",
   "aircraftSlug": "b737",
   "title": "737NG engine failure",
-  "description": "Tell an engine fire or severe damage from a plain engine failure in the PMDG 737NG, set one up in the failures menu, and run the Boeing checklists through to a one-engine landing.",
+  "description": "Tell an engine fire from a plain engine failure in the PMDG 737NG, set one up in the failures menu, and run the Boeing checklists to a one-engine landing.",
   "disclaimer": "A sim procedure built from the public sources below, not an operator's QRH; memory items and wording differ between airlines and QRH revisions.",
   "recognition": {
     "intro": "Fly the airplane first, then match what you see to one of these three checklists. Finding the right checklist is one of the most common problems pilots report with the QRH.",

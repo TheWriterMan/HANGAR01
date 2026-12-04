@@ -308,6 +308,11 @@ function validateEmergency(data, file) {
   const path = `emergency/${file}`;
   for (const f of ['id', 'aircraftSlug', 'title', 'description', 'disclaimer'])
     requireString(data, f, path);
+  // The description is the page's meta description too; scripts/seo-check.mjs fails a deploy over 160.
+  if (typeof data.description === 'string' && data.description.length > 160)
+    errors.push(
+      `${path}: description is ${data.description.length} characters (max 160, the SEO check's limit)`,
+    );
   if (data.id !== basename(file, '.json'))
     errors.push(`${path}: id "${data.id}" must match the filename`);
   if (!existsSync(resolve(DETAIL_DIR, `${data.aircraftSlug}.json`)))
