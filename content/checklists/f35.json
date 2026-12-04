@@ -21,9 +21,9 @@
             {
               "action": "REMOVED",
               "id": "ejection-seat-pin",
-              "info": "Seat. Remove and stow the ejection seat safety pin.",
+              "info": "Seat. Remove and stow the ejection seat safety pin. The seat cannot be armed while the pin is in.",
               "label": "Ejection Seat PIN",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "SAFE",
@@ -238,9 +238,9 @@
               "tier": "normal"
             },
             {
-              "action": "OPEN",
+              "action": "VERIFY OPEN",
               "id": "fuel-shutoff-valve",
-              "info": "PCD FUEL page. Main fuel shutoff valve (MSFOV). Open as required.",
+              "info": "PCD FUEL page. Main fuel shutoff valve (MFSOV). Normally open. The MFSOV command closes it in an emergency and needs a confirmation.",
               "label": "Fuel Shutoff Valve",
               "tier": "full"
             },
@@ -280,8 +280,8 @@
             {
               "action": "VERIFY OFF",
               "id": "generator-low",
-              "info": "PCD left side. The GENERATOR LOW message should go out once the engine is running.",
-              "label": "GEN LOW Message",
+              "info": "PCD ICAWS. The GEN FAIL 1 & 2 caution shows until the engine generators come online, and should clear once the engine is running.",
+              "label": "GEN FAIL Caution",
               "tier": "quick"
             }
           ],
@@ -341,7 +341,7 @@
             {
               "action": "CHECK",
               "id": "backup-instruments",
-              "info": "Backup flight instrument. Check it is on and aligned.",
+              "info": "Center Instrument Panel. Backup flight instrument. Check it is on and set its barometric pressure.",
               "label": "Backup Instruments",
               "tier": "full"
             },
@@ -357,6 +357,13 @@
               "id": "nav-waypoints",
               "info": "PCD NAV page. Check the flight plan waypoints are loaded and set the NAV source. Flight plans are entered on the world map.",
               "label": "NAV Waypoints",
+              "tier": "normal"
+            },
+            {
+              "action": "COMPLETE",
+              "id": "vs-bit",
+              "info": "Left Panel, V/S BIT button next to the throttle. The vehicle systems test runs by itself; follow it on the FCS page. Required before takeoff. V/S BIT RUNNING shows during the test and V/S BIT NO GO if it has not been done.",
+              "label": "V/S BIT",
               "tier": "normal"
             },
             {
@@ -387,7 +394,7 @@
             {
               "action": "CHECK",
               "id": "refuel-system",
-              "info": "PCD FUEL page. Click REFUEL SYSTEM and check the refuel door or probe opens (external view). Click REFUEL PRE CNTCT and check it closes.",
+              "info": "PCD FUEL page. Select REFUEL and confirm, then check the refuel door opens (external view). Select REFUEL again to close it. Left open, it triggers OVERSPEED AAR above 400 knots.",
               "label": "Refuel System",
               "tier": "full"
             },
@@ -462,7 +469,7 @@
             {
               "action": "AS REQUIRED",
               "id": "anti-ice",
-              "info": "Pitot and engine anti-ice.",
+              "info": "PCD ENG page. A-ICE for the engine and ADS HT for the air data probes. Each has OFF, AUTO and ON; AUTO turns it on when icing is detected.",
               "label": "Anti-Ice",
               "tier": "full"
             },
@@ -596,7 +603,7 @@
             {
               "action": "CHECK",
               "id": "cabin-press-climb",
-              "info": "Left Panel. Check cabin pressurization.",
+              "info": "PCD status bar, BARO area. Shows cabin pressurization. A CABIN PRESS caution shows if the cabin is not pressurized.",
               "label": "Cabin Pressure",
               "tier": "full"
             },
@@ -684,7 +691,7 @@
               "id": "pattern-entry",
               "info": "Upwind leg. Runway heading at 400 to 500 KIAS.",
               "label": "Pattern Entry",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "3G",
@@ -823,7 +830,7 @@
               "id": "ejection-seat",
               "info": "Seat.",
               "label": "Ejection Seat",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
@@ -835,8 +842,22 @@
             {
               "action": "OFF",
               "id": "throttle",
-              "info": "Left Panel. Full aft. Stops the engine. The IPP shuts down by itself once the engine stops.",
+              "info": "Left Panel. Full aft.",
               "label": "Throttle",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "engine-switch",
+              "info": "Left Panel. With the throttle full aft, stops the engine. The IPP shuts down by itself once the engine stops.",
+              "label": "ENGINE Switch",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "icc-switches",
+              "info": "Left Panel, PTMS panel.",
+              "label": "ICC 1, 2 & 3",
               "tier": "quick"
             },
             {
