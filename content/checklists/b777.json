@@ -421,7 +421,7 @@
               "id": "external-power",
               "info": "Disconnect ground power before pushback if you had it plugged in.",
               "label": "External Power",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
