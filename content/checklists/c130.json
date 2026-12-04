@@ -135,7 +135,7 @@
             {
               "action": "Set",
               "id": "parking-brake",
-              "info": "Prevents the aircraft from rolling during prep. With EMER BRAKE SEL at EMER, press the pedals and watch the emergency brake pressure indicator for a pressure drop.",
+              "info": "Floor, right of the pilot's right footrest. Prevents the aircraft from rolling during prep. With EMER BRAKE SEL at EMER, press the pedals and watch the emergency brake pressure indicator for a pressure drop.",
               "label": "Parking Brake",
               "tier": "normal"
             },
@@ -248,7 +248,7 @@
               "id": "apu-bleed-air",
               "info": "Bleed Air Panel. APU bleed air valve closed before taxi.",
               "label": "APU Bleed Air",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Test",
@@ -302,7 +302,7 @@
             {
               "action": "Released",
               "id": "parking-brake",
-              "info": "Release before taxiing; the aircraft will not roll with it set.",
+              "info": "Floor, right of the pilot's right footrest. Release before taxiing; the aircraft will not roll with it set. With the realistic parking brake option, fully press the brake pedals to release it. With the default option, it toggles.",
               "label": "Parking Brake",
               "tier": "quick"
             }
@@ -384,12 +384,12 @@
               "id": "transponder-iff",
               "info": "CNI-MU IFF page. On and transmitting. TCAS to TA/RA.",
               "label": "IFF",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Test",
               "id": "prop-overspeed-governor",
-              "info": "AMU PREFLIGHT page, PROP OVRSPD GVNR. Aircraft stationary with all four engines running. Power levers to FLT IDLE, then select engines 1 to 4.",
+              "info": "AMU PREFLIGHT page, PROP OVRSPD GVNR. Aircraft stationary with all four engines running. Select engines 1 to 4, then power levers to FLT IDLE.",
               "label": "Prop Overspeed Governor",
               "tier": "full"
             }
@@ -560,7 +560,7 @@
               "id": "power-levers-descent",
               "info": "Throttle Quadrant. FLT IDLE with the gear and flaps up.",
               "label": "Power Levers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "250 KIAS",
@@ -678,14 +678,14 @@
               "id": "ice-protection-after-landing",
               "info": "Ice Protection Panel. Start the after landing flow below 20 knots. PROPELLERS OFF, ENG AUTO, WING/EMP AUTO, ANTI-ICE/DE-ICE to DE-ICE, PITOT and NESA HEAT OFF.",
               "label": "Ice Protection",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Start",
               "id": "external-power-apu",
-              "info": "APU Panel. APU control switch START, then RUN. Electrical Control Panel EXT PWR/APU switch to APU.",
+              "info": "APU Panel. APU control switch START, then RUN. Electrical Control Panel EXT PWR/APU switch to APU. Needed before selecting low speed ground idle at shutdown: the engine generators don't run at LSGI speeds, so AC power is lost without the APU.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
@@ -709,14 +709,14 @@
             {
               "action": "Set",
               "id": "parking-brake-shutdown",
-              "info": "Nosewheel centered, then set the parking brake.",
+              "info": "Floor, right of the pilot's right footrest. Nosewheel centered, then set the parking brake.",
               "label": "Parking Brake",
               "tier": "quick"
             },
             {
               "action": "Gnd Idle Low",
               "id": "power-levers-shutdown",
-              "info": "Throttle Quadrant. GND IDLE with low speed ground idle selected. Run 2 minutes in LSGI before stopping the engines.",
+              "info": "Throttle Quadrant. GND IDLE with low speed ground idle selected.",
               "label": "Power Levers",
               "tier": "quick"
             },
@@ -739,7 +739,14 @@
               "id": "hydraulic-panel-shutdown",
               "info": "Hydraulic Panel. ENGINE PUMP switches ON, SUCTION BOOST PUMP switches OFF, EMER BRAKE SEL to EMER, AUX PUMP OFF.",
               "label": "Hydraulic Panel",
-              "tier": "full"
+              "tier": "normal"
+            },
+            {
+              "action": "Off",
+              "id": "radar",
+              "info": "Radar Panel.",
+              "label": "Radar",
+              "tier": "normal"
             }
           ],
           "title": "Shutdown"
@@ -772,7 +779,7 @@
               "id": "ext-pwr-apu-off",
               "info": "Electrical panel. EXT PWR/APU switch off before stopping the APU.",
               "label": "EXT PWR/APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Stop",
