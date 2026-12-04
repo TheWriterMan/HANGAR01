@@ -366,13 +366,41 @@ For items that appear identically across many aircraft (Parking Brake, Beacon, N
 Always omit regardless of source:
 
 - Walkaround / exterior inspection items
-- Emergency and abnormal procedures
+- Emergency and abnormal procedures (they get their own pages in Flight School: see [Emergency procedures](#emergency-procedures))
 - Go-around procedures (see Issue #62 for future consideration)
 - Speed / weight / flap reference tables
 - Conditional procedures (icing, cold weather, grass runways)
 - Items not modeled in the sim
 - Addon-specific setup pages (PMDG OPTIONS, Newsky tracker, replay tools)
 - EFB workflows as standalone items (fold into info bubbles instead)
+
+---
+
+## Emergency procedures
+
+Emergency pages live in Flight School, not in the aircraft checklists: `content/emergency/<id>.json`, shown at `/flight-school/emergency/<id>` and listed at `/flight-school/emergency`. Normal checklists still leave emergency and abnormal procedures out (see [What to skip](#what-to-skip)). The shape is `EmergencyPageData` in `src/types.ts`, and `scripts/validate-checklists.mjs` checks it.
+
+A page covers one failure on one aircraft, in this order, because picking the right checklist is where real crews go wrong (Boeing's 2003 review of its QRH):
+
+1. **Which checklist?** (`recognition`): the symptoms that tell the candidate checklists apart. A checklist the page doesn't cover can still be an entry (`procedureId: null`), with its memory items, so it can be told apart.
+2. **Set up the failure** (`simSetup`): how to trigger it in the add-on's own failures menu, with an easy first scenario and a realistic one.
+3. **The checklists** (`procedures`).
+4. **After the checklist** (`followUp`, `landingNotes`).
+5. **Sources** (`sources`), numbered on the page.
+
+Three additions to the normal item format, for emergency pages only:
+
+- **Memory flag.** `"memory": true` on the items done from memory. They come first in the procedure, before any other step or branch, and are shown apart under "Memory items".
+- **Condition and objective.** Each procedure has `condition` (when it applies, as the QRH states it) and `objective` (what it achieves), shown above the steps.
+- **Branches.** An "if" step is `{ "id", "if": "<condition>", "steps": [...], "otherwise": [...] }`; `otherwise` is optional. Branches can nest. Item ids are unique within the procedure, branches included.
+
+Other rules:
+
+- **Every step has a source.** `sources` lists ids from the page's `sources`. Use the add-on's own documentation where it gives the procedure, otherwise public training material named on the page; mark unofficial copies `"official": false`. Don't add a step no source gives.
+- **Say it's a sim procedure.** `disclaimer` says the steps come from the listed sources, not an operator's QRH, and that memory items differ between airlines. Where sources disagree, follow the most widely published version and note the choice in the commit.
+- **No tiers and no minimum length.** Emergency procedures are read whole; a short one stays short.
+- **Ticks are not saved.** They last until the page is left.
+- Labels, actions and info bubbles follow the rules above. "Confirm" items keep the word in the action: `CONFIRM, CLOSE`.
 
 ---
 

@@ -84,11 +84,10 @@ export const navigationCategories: NavigationCategory[] = [
       },
       {
         label: 'Emergency Checklists',
-        description: 'Engine failure, fire, and rapid decompression',
+        description: '737NG engine failure: which checklist, the sim setup and the steps',
         to: '/flight-school/emergency',
-        image: aircraftImageUrl('a320', 'small'),
-        imageSrcSet: aircraftImageSrcSet('a320'),
-        comingSoon: true,
+        image: aircraftImageUrl('b737', 'small'),
+        imageSrcSet: aircraftImageSrcSet('b737'),
       },
     ],
     featured: {

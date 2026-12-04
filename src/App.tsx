@@ -22,6 +22,8 @@ const AboutPage = lazyRoute(() => import('./pages/About/AboutPage'));
 const PrivacyPage = lazyRoute(() => import('./pages/Privacy/PrivacyPage'));
 const HangarPage = lazyRoute(() => import('./pages/Hangar/HangarPage'));
 const LocalChecklistPage = lazyRoute(() => import('./pages/Hangar/LocalChecklistPage'));
+const EmergencyIndexPage = lazyRoute(() => import('./pages/FlightSchool/EmergencyIndexPage'));
+const EmergencyPage = lazyRoute(() => import('./pages/FlightSchool/EmergencyPage'));
 /** Remount the checklist per aircraft so no state carries over between slugs. */
 const KeyedChecklistPage: React.FC = () => {
   const { id } = useParams();
@@ -50,6 +52,13 @@ const ROUTES: AppRoute[] = [
   { path: '/privacy', element: <PrivacyPage />, page: PrivacyPage },
   { path: '/aircraft/:id', element: <KeyedChecklistPage />, page: ChecklistPage },
   { path: '/news/:id', element: <BlogPostPage />, page: BlogPostPage },
+  // Flight School's emergency checklists (content/emergency).
+  {
+    path: '/flight-school/emergency',
+    element: <EmergencyIndexPage />,
+    page: EmergencyIndexPage,
+  },
+  { path: '/flight-school/emergency/:id', element: <EmergencyPage />, page: EmergencyPage },
   // My Hangar: the visitor's own checklists, in their browser. Noindex, not in the sitemap.
   { path: '/hangar', element: <HangarPage />, page: HangarPage },
   { path: '/hangar/:id', element: <KeyedLocalChecklistPage />, page: LocalChecklistPage },

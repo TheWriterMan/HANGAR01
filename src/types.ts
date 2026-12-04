@@ -78,3 +78,87 @@ export interface BlogPostSummary {
 export interface BlogPost extends BlogPostSummary {
   content: string;
 }
+
+// ─── Emergency procedures (content/emergency/*.json, Flight School) ─────────
+
+/** One row of an emergency procedure: a ChecklistItem with a memory flag and its sources. */
+export interface EmergencyStepItem {
+  /** Kebab-case, unique within its procedure (branches included). */
+  id: string;
+  label: string;
+  action: string;
+  info?: string;
+  /** A memory item: done from memory before the checklist is read. */
+  memory?: boolean;
+  /** Ids from the page's `sources`. */
+  sources: string[];
+}
+
+/** An "if" step: its steps apply only when the condition is true. */
+export interface EmergencyBranch {
+  id: string;
+  if: string;
+  steps: EmergencyStep[];
+  /** Steps for when the condition is false. */
+  otherwise?: EmergencyStep[];
+  sources?: string[];
+}
+
+export type EmergencyStep = EmergencyStepItem | EmergencyBranch;
+
+export interface EmergencyProcedure {
+  id: string;
+  title: string;
+  /** When the checklist applies. */
+  condition: string;
+  /** What the checklist achieves. */
+  objective: string;
+  steps: EmergencyStep[];
+}
+
+export interface EmergencyNote {
+  text: string;
+  sources: string[];
+}
+
+export interface EmergencyRecognitionEntry {
+  checklist: string;
+  /** The procedure on this page, or null for a checklist named only so it can be told apart. */
+  procedureId: string | null;
+  signs: string[];
+  /** Only for an entry without a procedure on the page. */
+  memoryItems?: string[];
+  note?: string;
+  sources: string[];
+}
+
+export interface EmergencySource {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  /** False for unofficial copies and third-party training material. */
+  official: boolean;
+  note?: string;
+}
+
+export interface EmergencyPageData {
+  /** Kebab-case, the page's URL: /flight-school/emergency/<id>. */
+  id: string;
+  /** The aircraft's checklist slug, for its name, add-on and picture. */
+  aircraftSlug: string;
+  title: string;
+  description: string;
+  disclaimer: string;
+  recognition: { intro: string; entries: EmergencyRecognitionEntry[] };
+  simSetup: {
+    intro: string;
+    steps: EmergencyNote[];
+    scenarios: { title: string; steps: EmergencyNote[] }[];
+    note?: string;
+  };
+  procedures: EmergencyProcedure[];
+  followUp: EmergencyNote[];
+  landingNotes: EmergencyNote[];
+  sources: EmergencySource[];
+}

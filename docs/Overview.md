@@ -83,6 +83,12 @@ Tokens, type, layout and rules: [DESIGN.md](../DESIGN.md).
 - **Submit** on a card sends the checklist's CSV, its details, an optional note and email to /api/submit (no Turnstile, like reports: honeypot, 30 s per address, the Groq check on the name, note and first 40 rows). A passing submission becomes a public GitHub issue labelled `checklist-submission` and `needs verification`, with everything the sender typed in code blocks; spam is closed and locked; an unsure one is held and its CSV emailed to the inbox. Pure helpers and tests: `api/_lib/checklistSubmission.ts`, `tests/unit/checklistSubmission.test.ts`.
 - Both routes are prerendered noindex and kept out of the sitemap. `/hangar/:id` has no file per id, so `vercel.json` (and the preview server, in `vite.config.ts`) rewrite it to the prerendered loading shell `/hangar/local`.
 
+### Emergency checklists (`/flight-school/emergency`)
+
+- Flight School's emergency pages: one JSON file per page in `content/emergency/<id>.json` (shape: `EmergencyPageData` in `src/types.ts`), bundled at build time by `src/services/emergency.ts` and prerendered at `/flight-school/emergency/<id>`, with an index at `/flight-school/emergency`. Both are in the sitemap.
+- Each page runs: which checklist (recognition), how to set the failure up in the add-on, the procedures (memory items apart, condition and objective, "if" branches), follow-up and landing notes, then numbered sources. Ticks are page state only, not saved.
+- Writing rules: the Emergency procedures section of [checklist-guide.md](checklist-guide.md#emergency-procedures). `scripts/validate-checklists.mjs` checks the files.
+
 ### Usage counts
 
 - Read the usage counts before changing a checklist page: the seven events sent by `src/utils/events.ts` are stored as site `hangar01` in the `events` D1 database in the HOBI Cloudflare account, and the private `TheWriterMan/events` repo's README says how to query them.

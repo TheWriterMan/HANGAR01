@@ -14,6 +14,8 @@
  *   - phase ids are kebab-case and unique within the aircraft; item ids are
  *     kebab-case and unique within their phase (they key saved progress)
  *   - content/aircraft-index.json (if generated) matches the detail files
+ *   - content/emergency/*.json (Flight School) has the shape in src/types.ts:
+ *     ids, memory items first, known source ids on every step and note
  *
  * Usage: node scripts/validate-checklists.mjs
  * Exit 0 on pass, exit 1 on any failure.
@@ -233,6 +235,151 @@ if (existsSync(INDEX_PATH)) {
   }
 }
 
+// ─── Emergency pages (content/emergency/*.json, src/types.ts EmergencyPageData) ──
+const EMERGENCY_DIR = resolve(ROOT, 'content/emergency');
+let emergencyPages = 0;
+
+function requireSources(obj, path, sourceIds) {
+  if (!Array.isArray(obj.sources) || obj.sources.length === 0) {
+    errors.push(`${path}: "sources" must be a non-empty array of source ids`);
+    return;
+  }
+  for (const id of obj.sources) {
+    if (!sourceIds.has(id)) errors.push(`${path}: unknown source "${id}"`);
+  }
+}
+
+function requireNotes(list, path, sourceIds) {
+  if (!Array.isArray(list)) {
+    errors.push(`${path}: must be an array`);
+    return;
+  }
+  list.forEach((note, i) => {
+    requireString(note, 'text', `${path}[${i}]`);
+    requireSources(note, `${path}[${i}]`, sourceIds);
+  });
+}
+
+/** Rows and branches; ids unique within the procedure. Memory items may not follow other steps. */
+function validateSteps(steps, path, seen, sourceIds, state) {
+  if (!Array.isArray(steps) || steps.length === 0) {
+    errors.push(`${path}: "steps" must be a non-empty array`);
+    return;
+  }
+  steps.forEach((step, i) => {
+    const sp = `${path}[${i}]`;
+    if (!requireId(step, sp)) return;
+    checkUnique(seen, step.id, sp, 'procedure');
+    if ('if' in step) {
+      requireString(step, 'if', sp);
+      if (step.sources !== undefined) requireSources(step, sp, sourceIds);
+      state.afterMemory = true;
+      validateSteps(step.steps, `${sp}.steps`, seen, sourceIds, state);
+      if (step.otherwise !== undefined)
+        validateSteps(step.otherwise, `${sp}.otherwise`, seen, sourceIds, state);
+      return;
+    }
+    requireString(step, 'label', sp);
+    requireString(step, 'action', sp);
+    optionalString(step, 'info', sp);
+    requireSources(step, sp, sourceIds);
+    if (step.memory !== undefined && typeof step.memory !== 'boolean')
+      errors.push(`${sp}: "memory" must be a boolean when present`);
+    if (step.memory && state.afterMemory)
+      errors.push(`${sp}: memory items come first in a procedure, before other steps and branches`);
+    if (!step.memory) state.afterMemory = true;
+  });
+}
+
+function validateEmergency(data, file) {
+  const path = `emergency/${file}`;
+  for (const f of ['id', 'aircraftSlug', 'title', 'description', 'disclaimer'])
+    requireString(data, f, path);
+  if (data.id !== basename(file, '.json'))
+    errors.push(`${path}: id "${data.id}" must match the filename`);
+  if (!existsSync(resolve(DETAIL_DIR, `${data.aircraftSlug}.json`)))
+    errors.push(`${path}: aircraftSlug "${data.aircraftSlug}" has no checklist file`);
+
+  const sourceIds = new Map();
+  if (!Array.isArray(data.sources) || data.sources.length === 0) {
+    errors.push(`${path}: "sources" must be a non-empty array`);
+  } else {
+    data.sources.forEach((s, i) => {
+      const sp = `${path}.sources[${i}]`;
+      if (!requireId(s, sp)) return;
+      checkUnique(sourceIds, s.id, sp, 'page');
+      for (const f of ['title', 'publisher', 'url']) requireString(s, f, sp);
+      if (typeof s.url === 'string' && !/^https?:\/\//.test(s.url))
+        errors.push(`${sp}: "url" must start with http(s)://`);
+      if (typeof s.official !== 'boolean') errors.push(`${sp}: "official" must be a boolean`);
+      optionalString(s, 'note', sp);
+    });
+  }
+
+  const procedureIds = new Map();
+  if (!Array.isArray(data.procedures) || data.procedures.length === 0) {
+    errors.push(`${path}: "procedures" must be a non-empty array`);
+  } else {
+    data.procedures.forEach((proc, i) => {
+      const pp = `${path}.procedures[${i}]`;
+      if (!requireId(proc, pp)) return;
+      checkUnique(procedureIds, proc.id, pp, 'page');
+      for (const f of ['title', 'condition', 'objective']) requireString(proc, f, pp);
+      validateSteps(proc.steps, `${pp}.steps`, new Map(), sourceIds, { afterMemory: false });
+    });
+  }
+
+  const rec = data.recognition;
+  if (!rec || typeof rec !== 'object') {
+    errors.push(`${path}: "recognition" must be an object`);
+  } else {
+    requireString(rec, 'intro', `${path}.recognition`);
+    if (!Array.isArray(rec.entries) || rec.entries.length === 0)
+      errors.push(`${path}.recognition: "entries" must be a non-empty array`);
+    else
+      rec.entries.forEach((e, i) => {
+        const ep = `${path}.recognition.entries[${i}]`;
+        requireString(e, 'checklist', ep);
+        if (e.procedureId !== null && !procedureIds.has(e.procedureId))
+          errors.push(`${ep}: procedureId "${e.procedureId}" is not a procedure on the page`);
+        if (!Array.isArray(e.signs) || e.signs.length === 0)
+          errors.push(`${ep}: "signs" must be a non-empty array`);
+        requireSources(e, ep, sourceIds);
+      });
+  }
+
+  const setup = data.simSetup;
+  if (!setup || typeof setup !== 'object') {
+    errors.push(`${path}: "simSetup" must be an object`);
+  } else {
+    requireString(setup, 'intro', `${path}.simSetup`);
+    requireNotes(setup.steps, `${path}.simSetup.steps`, sourceIds);
+    if (!Array.isArray(setup.scenarios))
+      errors.push(`${path}.simSetup: "scenarios" must be an array`);
+    else
+      setup.scenarios.forEach((sc, i) => {
+        requireString(sc, 'title', `${path}.simSetup.scenarios[${i}]`);
+        requireNotes(sc.steps, `${path}.simSetup.scenarios[${i}].steps`, sourceIds);
+      });
+  }
+  requireNotes(data.followUp, `${path}.followUp`, sourceIds);
+  requireNotes(data.landingNotes, `${path}.landingNotes`, sourceIds);
+}
+
+if (existsSync(EMERGENCY_DIR)) {
+  for (const file of readdirSync(EMERGENCY_DIR).filter((f) => f.endsWith('.json'))) {
+    let data;
+    try {
+      data = JSON.parse(readFileSync(resolve(EMERGENCY_DIR, file), 'utf8'));
+    } catch (e) {
+      errors.push(`emergency/${file}: invalid JSON (${e.message})`);
+      continue;
+    }
+    validateEmergency(data, file);
+    emergencyPages++;
+  }
+}
+
 // ─── Report ─────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error(`\nVALIDATION FAILED — ${errors.length} error(s):\n`);
@@ -243,5 +390,6 @@ if (errors.length > 0) {
 
 console.log('VALIDATION PASSED');
 console.log(
-  `  aircraft=${grand.aircraft} phases=${grand.phases} groups=${grand.groups} items=${grand.items}`,
+  `  aircraft=${grand.aircraft} phases=${grand.phases} groups=${grand.groups} items=${grand.items}` +
+    `  emergency=${emergencyPages}`,
 );

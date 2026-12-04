@@ -123,6 +123,7 @@ const PAGE_SOURCES = {
   '/changelog': ['CHANGELOG.md'],
   '/about': ['src/pages/About'],
   '/privacy': ['src/pages/Privacy'],
+  '/flight-school/emergency': ['src/pages/FlightSchool', 'content/emergency'],
 };
 
 const routes = getRoutes();
@@ -149,6 +150,13 @@ for (const { slug, status } of routes.posts) {
   const route = `/news/${slug}`;
   write(routeFile(route), await renderPage(route));
   if (status !== 'draft') sitemap.push([route, [postFile(slug)]]);
+  count++;
+}
+
+for (const id of routes.emergency) {
+  const route = `/flight-school/emergency/${id}`;
+  write(routeFile(route), await renderPage(route));
+  sitemap.push([route, ['src/pages/FlightSchool', `content/emergency/${id}.json`]]);
   count++;
 }
 
