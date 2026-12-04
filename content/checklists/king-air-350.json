@@ -159,7 +159,7 @@
             {
               "action": "Monitor — peak below 1000°C",
               "id": "itt",
-              "info": "Start limit 1000°C for 2 seconds. Light-off shows as an ITT rise within 10 seconds of fuel on. In MSFS default, treat ~870°C as practical limit.",
+              "info": "Start limit 1000°C for 2 seconds. Light-off shows as an ITT rise within 10 seconds of fuel on.",
               "label": "ITT",
               "tier": "full"
             },
