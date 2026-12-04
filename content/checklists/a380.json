@@ -200,7 +200,7 @@
               "tier": "normal"
             },
             {
-              "action": "SET",
+              "action": "AUTO",
               "id": "transponder",
               "info": "Main Panel. SURV page on the MFD. Click the SQWK field, type the code from your clearance, press ENTER, then click AUTO.",
               "label": "Transponder",
@@ -220,14 +220,14 @@
             {
               "action": "VERIFY",
               "id": "irs-alignment",
-              "info": "Overhead Panel. Confirm all three ADIRS have completed alignment — no amber ALIGN lights remaining.",
+              "info": "Main Panel. POSITION/IRS page on the MFD. Confirm all three IRs show aligned in NAV before the aircraft moves.",
               "label": "IRS Alignment",
               "tier": "full"
             },
             {
               "action": "CLOSED",
               "id": "windows",
-              "info": "Main Panel. Both sliding windows closed for pressurization.",
+              "info": "Lateral Consoles. Both sliding windows closed and locked for pressurization.",
               "label": "Windows",
               "tier": "full"
             },
@@ -314,16 +314,16 @@
             {
               "action": "NORM",
               "id": "eng-mode-selector-2",
-              "info": "Overhead Panel. Return to NORM after all four engines are stable at idle.",
+              "info": "Overhead Panel. Return to NORM after all four engines are stable at idle. Left in IGN START, the igniters stay on continuously.",
               "label": "ENG Mode Selector",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "OFF",
               "id": "apu-bleed",
-              "info": "Overhead Panel. The engines now supply bleed air — APU bleed no longer needed.",
+              "info": "Overhead Panel. The APU bleed valve closes and the engine bleed valves open, so the engines now supply the air. Do this before the APU goes off.",
               "label": "APU Bleed",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
@@ -335,7 +335,7 @@
             {
               "action": "SET FOR T/O",
               "id": "flaps",
-              "info": "Center Pedestal. Per the MCDU PERF page — typically Config 2 on the A380.",
+              "info": "Center Pedestal. Use the FLAPS value on the T.O PERF page of the MFD, typically 2 on the A380.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -435,7 +435,7 @@
             {
               "action": "RTO",
               "id": "autobrake",
-              "info": "Center Pedestal. Arms maximum braking if you abort the takeoff and bring thrust levers back to idle.",
+              "info": "Main Panel, next to the gear lever. Press the RTO button. Arms maximum braking if you abort the takeoff and bring thrust levers back to idle.",
               "label": "Autobrake",
               "tier": "normal"
             },
@@ -449,7 +449,7 @@
             {
               "action": "VERIFY T/O",
               "id": "flaps",
-              "info": "Center Pedestal. Cross-check the ECAM flap indicator matches the takeoff config set in the MCDU.",
+              "info": "Center Pedestal. Cross-check the flap indicator on the PFD matches the takeoff setting on the T.O PERF page.",
               "label": "Flaps",
               "tier": "full"
             },
@@ -648,14 +648,14 @@
             {
               "action": "CHECK",
               "id": "pressurization",
-              "info": "ECAM. Verify cabin altitude is tracking correctly — the A380 pressurises to about 5,000 ft cabin altitude at FL430.",
+              "info": "Main Panel. PRESS page on the system display. Check cabin altitude and rate are steady and no pressurization alerts are showing.",
               "label": "Pressurization",
               "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "top-of-descent",
-              "info": "Center Pedestal. Rule of thumb: (cruise alt - target alt) / 1000 x 3 + 10 = minimum descent distance in NM. Also visible on the FMS F-PLN page as T/D.",
+              "info": "Main Panel. Shown as a downward arrow on the ND and as T/D on the F-PLN page of the MFD. Rule of thumb: (cruise alt - target alt) / 1000 x 3 + 10 = minimum descent distance in NM.",
               "label": "Top Of Descent",
               "tier": "normal"
             }
@@ -680,21 +680,21 @@
             {
               "action": "PROGRAM",
               "id": "fms-approach",
-              "info": "Center Pedestal. F-PLN page: select destination, pick RWY/APPR/STAR/TRANS. Insert the temporary flight plan. PERF APPR tab: enter wind, OAT, QNH, and minimums.",
+              "info": "Main Panel. F-PLN page on the MFD: select destination, pick RWY/APPR/STAR/TRANS. Insert the temporary flight plan. PERF APPR tab: enter wind, OAT, QNH, and minimums.",
               "label": "FMS Approach",
               "tier": "normal"
             },
             {
               "action": "SET",
               "id": "autobrake",
-              "info": "Center Pedestal. BTV (Brake To Vacate) if desired, or a numeric setting. Match it to runway length and conditions.",
+              "info": "Main Panel, next to the gear lever. BTV (Brake To Vacate) if desired, or LO, 2, 3 or HI. Match it to runway length and conditions.",
               "label": "Autobrake",
               "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "ils-frequency",
-              "info": "Center Pedestal. FMS NAV AID page — verify the ILS for the planned runway is tuned.",
+              "info": "Main Panel. POSITION/NAVAIDS page on the MFD. Verify the ILS for the planned runway is tuned.",
               "label": "ILS Frequency",
               "tier": "normal"
             },
@@ -720,7 +720,7 @@
             {
               "action": "INITIATE",
               "id": "descent",
-              "info": "Glareshield. Push the altitude selector knob at top of descent. The aircraft starts a managed descent following the VNAV profile.",
+              "info": "Glareshield. Set the cleared altitude on the FCU, then push the altitude knob at top of descent for a managed descent (DES). Pull it instead for an open descent at a steady rate.",
               "label": "Descent",
               "tier": "quick"
             },
@@ -787,7 +787,7 @@
             {
               "action": "VERIFY SET",
               "id": "autobrake",
-              "info": "Center Pedestal. Final check that autobrake is armed for landing.",
+              "info": "Main Panel, next to the gear lever. Final check that autobrake is armed for landing.",
               "label": "Autobrake",
               "tier": "full"
             }
@@ -880,7 +880,7 @@
             {
               "action": "ROTATE",
               "id": "flare",
-              "info": "Sidestick. At 40 ft slowly pitch to about 4-5 degrees nose up. The A380 sits low so the flare is gentle.",
+              "info": "Sidestick. At about 40 ft pull back gently for a few degrees more nose up, then hold that attitude until the main gear touches. Don't push the nose down once flared.",
               "label": "Flare",
               "tier": "quick"
             },
@@ -899,10 +899,10 @@
               "tier": "quick"
             },
             {
-              "action": "FWD IDLE",
+              "action": "STOW",
               "id": "thrust-levers-2",
-              "info": "Center Pedestal. At 40 kts bring thrust levers forward out of reverse to forward idle.",
-              "label": "Thrust Levers",
+              "info": "Center Pedestal. At taxi speed push the engine 2 and 3 reverser levers back down to stowed, before leaving the runway.",
+              "label": "Reverser Levers",
               "tier": "full"
             },
             {
