@@ -390,8 +390,8 @@ A page covers one failure on one aircraft, in this order, because picking the ri
 
 Three additions to the normal item format, for emergency pages only:
 
-- **Memory flag.** `"memory": true` on the items done from memory. They come first in the procedure, before any other step or branch, and are shown apart under "Memory items".
-- **Condition and objective.** Each procedure has `condition` (when it applies, as the QRH states it) and `objective` (what it achieves), shown above the steps.
+- **Memory flag.** `"memory": true` on the items done from memory. They open the procedure and are shown apart under "Memory items". An "if" branch made only of memory items (a second fire bottle) belongs with them; a memory item never comes after a read-and-do step.
+- **Condition and objective.** Each procedure has `condition` (when it applies, as the QRH states it) and `objective` (what it achieves), shown above the steps. When the source gives no objective, write a summary of the steps and say so in `objectiveNote`.
 - **Branches.** An "if" step is `{ "id", "if": "<condition>", "steps": [...], "otherwise": [...] }`; `otherwise` is optional. Branches can nest. Item ids are unique within the procedure, branches included.
 
 Other rules:

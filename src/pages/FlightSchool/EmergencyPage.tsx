@@ -5,7 +5,7 @@ import SEO from '../../components/seo/SEO';
 import Breadcrumbs, { breadcrumbSchema, Crumb } from '../../components/layout/Breadcrumbs';
 import ChecklistItem from '../../components/ui/ChecklistItem';
 import NotFoundPage from '../NotFoundPage';
-import { getEmergencyPage, isBranch } from '../../services/emergency';
+import { getEmergencyPage, isBranch, memoryCount } from '../../services/emergency';
 import { getAircraftList } from '../../services/aircraft';
 import { formatAircraftName } from '../../utils/aircraft';
 import { aircraftOgImageUrl } from '../../utils/images';
@@ -26,6 +26,10 @@ function allItems(steps: EmergencyStep[]): EmergencyStepItem[] {
     isBranch(s) ? [...allItems(s.steps), ...allItems(s.otherwise ?? [])] : [s],
   );
 }
+
+/** "The APU is available" → "the APU is available", after a bold "If". Keeps "ENG FAIL" and "APU". */
+const inSentence = (text: string) =>
+  /^[A-Z][a-z]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text;
 
 /** The sources' numbers on this page, in the order of the Sources list. */
 type SourceIndex = Map<string, { n: number; source: EmergencySource }>;
@@ -87,7 +91,7 @@ const Steps: React.FC<StepsProps> = ({ steps, procedureId, ticks, toggle, index 
           <div key={step.id} className="border-b border-border/50 py-3 pl-4 pr-2">
             <p className="type-caption text-primary">
               <span className="mr-1.5 font-medium uppercase text-warning">If</span>
-              {step.if}
+              {inSentence(step.if)}
               <SourceRefs ids={step.sources} index={index} />
             </p>
             <div className="mt-2 border-l-2 border-warning/50 [&>div:last-child]:border-b-0">
@@ -138,8 +142,9 @@ interface ProcedureProps {
 }
 
 const Procedure: React.FC<ProcedureProps> = ({ procedure, ticks, toggle, reset, index }) => {
-  const memory = procedure.steps.filter((s) => !isBranch(s) && s.memory);
-  const rest = procedure.steps.filter((s) => isBranch(s) || !s.memory);
+  const split = memoryCount(procedure.steps);
+  const memory = procedure.steps.slice(0, split);
+  const rest = procedure.steps.slice(split);
   const items = allItems(procedure.steps);
   const done = items.filter((i) => ticks[`${procedure.id}/${i.id}`]).length;
   const headingId = `procedure-${procedure.id}`;
@@ -147,7 +152,7 @@ const Procedure: React.FC<ProcedureProps> = ({ procedure, ticks, toggle, reset, 
   return (
     <section id={procedure.id} aria-labelledby={headingId} className="scroll-mt-24">
       <div className="mb-4 flex items-end justify-between gap-4 border-b-2 border-border pb-3">
-        <h3 id={headingId} className="type-heading text-primary">
+        <h3 id={headingId} className="type-subheading text-primary">
           {procedure.title}
         </h3>
         <div className="flex shrink-0 items-center gap-3">
@@ -175,6 +180,9 @@ const Procedure: React.FC<ProcedureProps> = ({ procedure, ticks, toggle, reset, 
         <div className="border border-border bg-surface/30 px-4 py-3">
           <dt className="text-2xs font-medium uppercase text-muted">Objective</dt>
           <dd className="type-caption mt-1 text-primary">{procedure.objective}</dd>
+          {procedure.objectiveNote && (
+            <dd className="mt-1 text-2xs text-muted">{procedure.objectiveNote}</dd>
+          )}
         </div>
       </dl>
 
@@ -242,7 +250,7 @@ const SectionHeading: React.FC<{ n: number; id: string; children: React.ReactNod
   id,
   children,
 }) => (
-  <h2 id={id} className="type-subheading mb-4 flex items-baseline gap-3 text-primary scroll-mt-24">
+  <h2 id={id} className="type-heading mb-4 flex items-baseline gap-3 text-primary scroll-mt-24">
     <span className="font-mono text-sm text-accent">{String(n).padStart(2, '0')}</span>
     {children}
   </h2>
@@ -327,7 +335,10 @@ const EmergencyView: React.FC<{ page: EmergencyPageData }> = ({ page }) => {
           <SectionHeading n={1} id="which-checklist">
             Which checklist?
           </SectionHeading>
-          <p className="type-body mb-5 max-w-2xl text-muted">{page.recognition.intro}</p>
+          <p className="type-body mb-5 max-w-2xl text-muted">
+            {page.recognition.intro}
+            <SourceRefs ids={page.recognition.sources} index={index} />
+          </p>
           <div className="grid gap-4 lg:grid-cols-3">
             {page.recognition.entries.map((entry) => (
               <div

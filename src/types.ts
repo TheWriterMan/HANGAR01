@@ -113,6 +113,8 @@ export interface EmergencyProcedure {
   condition: string;
   /** What the checklist achieves. */
   objective: string;
+  /** Where the objective comes from, when the source gives none. */
+  objectiveNote?: string;
   steps: EmergencyStep[];
 }
 
@@ -150,7 +152,7 @@ export interface EmergencyPageData {
   title: string;
   description: string;
   disclaimer: string;
-  recognition: { intro: string; entries: EmergencyRecognitionEntry[] };
+  recognition: { intro: string; sources?: string[]; entries: EmergencyRecognitionEntry[] };
   simSetup: {
     intro: string;
     steps: EmergencyNote[];

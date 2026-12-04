@@ -260,23 +260,36 @@ function requireNotes(list, path, sourceIds) {
   });
 }
 
-/** Rows and branches; ids unique within the procedure. Memory items may not follow other steps. */
-function validateSteps(steps, path, seen, sourceIds, state) {
+/** A memory step: a memory item, or a branch whose rows are all memory items (src/services/emergency.ts). */
+function isMemoryStep(step) {
+  if (!step || typeof step !== 'object') return false;
+  if (!('if' in step)) return step.memory === true;
+  const rows = [...(Array.isArray(step.steps) ? step.steps : []), ...(step.otherwise ?? [])];
+  return rows.length > 0 && rows.every(isMemoryStep);
+}
+
+/**
+ * Rows and branches; ids unique within the procedure. Memory items belong to the run of memory
+ * steps that opens the procedure (`top` marks the procedure's own list).
+ */
+function validateSteps(steps, path, seen, sourceIds, inMemory, top = false) {
   if (!Array.isArray(steps) || steps.length === 0) {
     errors.push(`${path}: "steps" must be a non-empty array`);
     return;
   }
+  let prefix = top ? steps.findIndex((s) => !isMemoryStep(s)) : -1;
+  if (top && prefix === -1) prefix = steps.length;
   steps.forEach((step, i) => {
     const sp = `${path}[${i}]`;
+    const memoryHere = top ? i < prefix : inMemory;
     if (!requireId(step, sp)) return;
     checkUnique(seen, step.id, sp, 'procedure');
     if ('if' in step) {
       requireString(step, 'if', sp);
       if (step.sources !== undefined) requireSources(step, sp, sourceIds);
-      state.afterMemory = true;
-      validateSteps(step.steps, `${sp}.steps`, seen, sourceIds, state);
+      validateSteps(step.steps, `${sp}.steps`, seen, sourceIds, memoryHere);
       if (step.otherwise !== undefined)
-        validateSteps(step.otherwise, `${sp}.otherwise`, seen, sourceIds, state);
+        validateSteps(step.otherwise, `${sp}.otherwise`, seen, sourceIds, memoryHere);
       return;
     }
     requireString(step, 'label', sp);
@@ -285,12 +298,12 @@ function validateSteps(steps, path, seen, sourceIds, state) {
     requireSources(step, sp, sourceIds);
     if (step.memory !== undefined && typeof step.memory !== 'boolean')
       errors.push(`${sp}: "memory" must be a boolean when present`);
-    if (step.memory && state.afterMemory)
-      errors.push(`${sp}: memory items come first in a procedure, before other steps and branches`);
-    if (!step.memory) state.afterMemory = true;
+    if (step.memory && !memoryHere)
+      errors.push(
+        `${sp}: memory items open the procedure, alone or in branches of memory items only`,
+      );
   });
 }
-
 function validateEmergency(data, file) {
   const path = `emergency/${file}`;
   for (const f of ['id', 'aircraftSlug', 'title', 'description', 'disclaimer'])
@@ -325,7 +338,8 @@ function validateEmergency(data, file) {
       if (!requireId(proc, pp)) return;
       checkUnique(procedureIds, proc.id, pp, 'page');
       for (const f of ['title', 'condition', 'objective']) requireString(proc, f, pp);
-      validateSteps(proc.steps, `${pp}.steps`, new Map(), sourceIds, { afterMemory: false });
+      optionalString(proc, 'objectiveNote', pp);
+      validateSteps(proc.steps, `${pp}.steps`, new Map(), sourceIds, false, true);
     });
   }
 
@@ -334,6 +348,7 @@ function validateEmergency(data, file) {
     errors.push(`${path}: "recognition" must be an object`);
   } else {
     requireString(rec, 'intro', `${path}.recognition`);
+    if (rec.sources !== undefined) requireSources(rec, `${path}.recognition`, sourceIds);
     if (!Array.isArray(rec.entries) || rec.entries.length === 0)
       errors.push(`${path}.recognition: "entries" must be a non-empty array`);
     else
