@@ -98,7 +98,7 @@
             {
               "action": "On",
               "id": "aux-hyd-pump",
-              "info": "Main Panel.",
+              "info": "Main Panel. AUX hydraulic and transfer pump switches ON. Powers the hydraulics before the engines run, including the aft door.",
               "label": "AUX HYD Pump",
               "tier": "quick"
             }
@@ -369,21 +369,21 @@
               "id": "eng-ignition-2",
               "info": "Overhead Panel. Once both engines are running.",
               "label": "ENG Ignition",
-              "tier": "full"
+              "tier": "quick"
             },
             {
-              "action": "On",
+              "action": "Capt",
               "id": "pitot-static",
-              "info": "Overhead Panel.",
+              "info": "Overhead Panel. Meter selector and heater switch to CAPT. The HEATER CUR gauge shows the captain's pitot heater current.",
               "label": "Pitot/Static Heat",
               "tier": "normal"
             },
             {
               "action": "High",
               "id": "eng-hyd-pumps",
-              "info": "Main Panel. Both ENG HYD pump switches.",
+              "info": "Main Panel. Both ENG HYD pump switches. HI gives 3,000 psi; OFF gives no pressure. Hydraulic pressure about 3,000 psi.",
               "label": "ENG HYD Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Arm",
@@ -652,7 +652,7 @@
               "id": "aux-hyd-climb",
               "info": "Main Panel. AUX hydraulic and transfer pumps.",
               "label": "AUX HYD Pump",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Low",
@@ -796,12 +796,12 @@
               "id": "alt-selector-desc",
               "info": "Glareshield. Select, but do not arm, the descent altitude or 3,000 ft.",
               "label": "ALT Selector",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
               "id": "nav-ils",
-              "info": "ILS frequency in both NAV radios.",
+              "info": "ILS frequency in both NAV radios. Set both COURSE knobs on the glareshield to the final approach course.",
               "label": "NAV 1 & 2 ILS",
               "tier": "quick"
             },
@@ -834,7 +834,7 @@
             {
               "action": "Initiate",
               "id": "descent-start",
-              "info": "Glareshield. With VNAV, verify the descent starts at TOD. Otherwise arm the altitude selector and select VS or IAS mode.",
+              "info": "Glareshield. Pull the ALT knob to arm the selected descent altitude. With VNAV, the descent starts at TOD; if it stays in VNAV LVL, press VNAV. Otherwise select VS or IAS mode.",
               "label": "Descent",
               "tier": "quick"
             },
@@ -928,7 +928,7 @@
             {
               "action": "Extend",
               "id": "slats-extend",
-              "info": "Center Pedestal. Slow to about 170 kts, below the 179 kts slats-out speed (2nd speed bug), then set flaps 0 so the slats extend. Slow to 155 kts (3rd speed bug), then set flaps 15.",
+              "info": "Center Pedestal. Slow below the flaps 0 speed from the landing data (for example 179 kts), then set flaps 0 so the slats extend. Slow to the flaps 15 speed (for example 155 kts), then set flaps 15.",
               "label": "Slats/Flaps",
               "tier": "quick"
             },
@@ -981,7 +981,7 @@
             {
               "action": "Stable",
               "id": "stabilized-app",
-              "info": "Fully configured and stable on LOC and GS by 3 NM. At 3 NM the FMA shows SPD | AUT G/A | AUT LND | AUT LND.",
+              "info": "Fully configured and stable on LOC and GS by 3 NM. With autoland armed, the FMA changes to AUT G/A and AUT LND below 1,500 ft.",
               "label": "Final Approach",
               "tier": "quick"
             },
@@ -997,7 +997,7 @@
               "id": "autothrottle",
               "info": "Glareshield. AUTO THROT switch, together with the autopilot, for a manual landing.",
               "label": "Autothrottle",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Idle",
@@ -1009,7 +1009,7 @@
             {
               "action": "Reverse",
               "id": "reverse-thrust",
-              "info": "After touchdown. Apply reverse thrust down to 80-60 knots.",
+              "info": "Throttles. After touchdown, apply reverse thrust down to 80-60 knots, then stow the reversers and bring the throttles to idle.",
               "label": "Reverse Thrust",
               "tier": "quick"
             },
@@ -1039,7 +1039,7 @@
               "tier": "normal"
             },
             {
-              "action": "Off",
+              "action": "Retract",
               "id": "landing-lights-off",
               "info": "Overhead Panel.",
               "label": "Landing Lights",
@@ -1069,7 +1069,7 @@
               "action": "Disarm",
               "id": "spoilers-off",
               "label": "Spoilers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Up/Ret",
@@ -1082,7 +1082,7 @@
               "action": "Off",
               "id": "eng-ignition-off",
               "label": "ENG Ignition",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Off",
@@ -1169,9 +1169,9 @@
             {
               "action": "Off",
               "id": "fuel-pumps-off",
-              "info": "Overhead Panel. All pumps except right AFT, which feeds the APU.",
+              "info": "Overhead Panel. All pumps off. If the APU is running, leave the right AFT pump on, since it feeds the APU.",
               "label": "Fuel Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "On",
