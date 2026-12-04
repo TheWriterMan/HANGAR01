@@ -35,8 +35,8 @@
             {
               "action": "ON",
               "id": "apu-generators",
-              "info": "Both APU generator switches. Power them on once the APU AVAIL light comes up.",
-              "label": "APU Generators",
+              "info": "Overhead Panel. The single APU GEN switch. With it on, the APU generator takes the electrical load once the APU is running.",
+              "label": "APU Generator",
               "tier": "quick"
             },
             {
@@ -67,7 +67,7 @@
             {
               "action": "ON",
               "id": "adiru",
-              "info": "Air Data Inertial Reference Unit. Needs about 10 minutes to align at typical latitudes — start it early so you are not waiting later.",
+              "info": "Overhead Panel. Air Data Inertial Reference Unit. Takes several minutes to align, so start it early so you are not waiting later.",
               "label": "ADIRU",
               "tier": "quick"
             },
@@ -81,7 +81,7 @@
             {
               "action": "AUTO",
               "id": "pfc-switches",
-              "info": "Three Primary Flight Computers run the 777 fly-by-wire system. Verify all three switches in AUTO and guarded.",
+              "info": "Overhead Panel. The Primary Flight Computers run the 777 fly-by-wire system. Verify the single PRIMARY FLIGHT COMPUTERS switch is in AUTO with the guard closed. DISC drops the controls to direct mode.",
               "label": "PFC Switches",
               "tier": "full"
             },
@@ -95,7 +95,7 @@
             {
               "action": "GUARDED",
               "id": "drive-disconnects",
-              "info": "The DRIVE switches mechanically uncouple a generator from the engine. Guards down — you only pull these for an engine fire or seized generator.",
+              "info": "Overhead Panel. The guarded DRIVE switches uncouple a generator from its engine when pushed. Leave the guards closed.",
               "label": "Drive Disconnects",
               "tier": "full"
             },
@@ -123,14 +123,14 @@
             {
               "action": "TEST",
               "id": "oxygen-masks",
-              "info": "Overhead Panel. Don and test both crew oxygen masks — verify flow, communications, and normal/100% selector function. Confirm oxygen pressure is adequate on the quantity indicator.",
+              "info": "Side console, outboard of each seat. Test both crew oxygen masks with the test switch on the mask box — verify flow, communications, and normal/100% selector function. Confirm oxygen pressure is adequate on the quantity indicator.",
               "label": "Oxygen Masks",
               "tier": "full"
             },
             {
               "action": "AUTO",
               "id": "hyd-demand-pumps",
-              "info": "Left, center, and right demand pumps in AUTO. They come on automatically when the system needs extra pressure.",
+              "info": "Overhead Panel. All four demand pumps (L ELEC, C1 AIR, C2 AIR, R ELEC) in AUTO, starting with the right one. They come on automatically when the system needs extra pressure.",
               "label": "Hyd Demand Pumps",
               "tier": "quick"
             },
@@ -271,9 +271,9 @@
             {
               "action": "ON",
               "id": "flight-director",
-              "info": "The magenta bars on the PFD that command pitch and roll. You hand-fly the bars and the autopilot follows them too.",
+              "info": "Glareshield (MCP). Both F/D switches on. The magenta bars on the PFD that command pitch and roll; without them there is no takeoff guidance for the first few hundred feet.",
               "label": "Flight Director",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ARM",
@@ -299,14 +299,14 @@
             {
               "action": "UP",
               "id": "autopilot-disc-bar",
-              "info": "Guard above the autopilot disconnect button. Up means it is in the way of an accidental disconnect.",
+              "info": "Glareshield (MCP). The DISENGAGE bar below the A/P switches. Pulled down, it disengages the autopilot. Leave it up so the autopilot can be engaged after takeoff.",
               "label": "Autopilot DISC Bar",
               "tier": "full"
             },
             {
               "action": "CHECK",
               "id": "standby-instruments",
-              "info": "The little PFD between the captain and FO seats. Verify it is aligned and reading local QNH.",
+              "info": "Main instrument panel. The small standby attitude display. Verify it is aligned and reading local QNH.",
               "label": "Standby Instruments",
               "tier": "full"
             },
@@ -463,9 +463,9 @@
               "tier": "full"
             },
             {
-              "action": "PULL",
+              "action": "START",
               "id": "engine-2-start",
-              "info": "Real-world Boeing convention is to start engine 2 (right) first so the captain can monitor cross-cockpit. Pull the start selector to START.",
+              "info": "Overhead Panel. Set the right START/IGNITION selector to START. Real-world Boeing convention is to start engine 2 (right) first so the captain can monitor cross-cockpit.",
               "label": "Engine 2 Start",
               "tier": "quick"
             },
@@ -486,7 +486,7 @@
             {
               "action": "START",
               "id": "engine-1",
-              "info": "Same sequence: pull the start selector, then move the fuel control to RUN right away. Wait for engine 2 to stabilise before kicking off engine 1.",
+              "info": "Same sequence: set the left START/IGNITION selector to START, then move the fuel control to RUN right away. Wait for engine 2 to stabilise before kicking off engine 1.",
               "label": "Engine 1",
               "tier": "quick"
             },
@@ -547,7 +547,7 @@
             {
               "action": "CHECK",
               "id": "recall",
-              "info": "Press CANCEL then RECALL on the EICAS to flush old messages and surface any active ones.",
+              "info": "Glareshield. Push the CANCEL/RECALL switch to bring back any active EICAS messages. Only expected messages should show.",
               "label": "Recall",
               "tier": "full"
             }
@@ -586,7 +586,7 @@
             {
               "action": "TEST",
               "id": "brakes",
-              "info": "Test brakes and nosewheel steering at low speed. Max around 30 kts on straights, 8 to 10 in turns — the 777 is heavy and the tires get hot fast.",
+              "info": "Rudder pedals and tiller. Test brakes and nosewheel steering at low speed. Take turns of 90 degrees or more at 10 knots or less; the 777 is long and heavy.",
               "label": "Brakes",
               "tier": "normal"
             },
@@ -683,7 +683,7 @@
             {
               "action": "AT VR",
               "id": "rotate",
-              "info": "Smooth rotation at 2 to 3 degrees per second to about 12 to 15 degrees of pitch. The 777 has a long fuselage, so over-rotating will scrape the tail on the runway.",
+              "info": "Control column. Smooth, continuous rotation at 2 to 2.5 degrees per second toward 15 degrees of pitch, then follow the flight director. The 777 has a long fuselage, so over-rotating will scrape the tail on the runway.",
               "label": "Rotate",
               "tier": "quick"
             },
@@ -708,16 +708,23 @@
             {
               "action": "RETRACT",
               "id": "flaps",
-              "info": "On the speed bugs in sequence: 15 or 20 to 5, then 1, then UP. Usually starts at acceleration altitude, around 1,500 ft AGL.",
+              "info": "Center Pedestal. On the speed bugs in sequence: 15 or 20 to 5, then 1, then UP. Starts at the acceleration height in your takeoff plan.",
               "label": "Flaps",
               "tier": "quick"
             },
             {
               "action": "ON",
               "id": "autopilot",
-              "info": "Engage CMD A at pilot discretion, earliest around 200 ft AGL.",
+              "info": "Glareshield (MCP). Press either A/P switch once above 200 ft and flying the flight director bars. It then follows the armed LNAV and VNAV modes.",
               "label": "Autopilot",
-              "tier": "normal"
+              "tier": "quick"
+            },
+            {
+              "action": "SET",
+              "id": "mcp-altitude",
+              "info": "Glareshield (MCP). Once cleared, dial the cruise altitude into the MCP altitude window and push the knob. VNAV stops at whatever altitude is set there.",
+              "label": "MCP Altitude",
+              "tier": "quick"
             },
             {
               "action": "OFF",
@@ -865,9 +872,9 @@
             {
               "action": "PROGRAM",
               "id": "fmc-approach",
-              "info": "On the INIT REF page, jump to APPROACH. Enter VREF, pick the landing flap setting, and update arrival winds.",
+              "info": "CDU. On the INIT REF page, jump to APPROACH. Enter VREF for the landing flap setting and update arrival winds. VREF is the landing speed you fly on final.",
               "label": "FMC Approach",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -991,7 +998,7 @@
             {
               "action": "SET",
               "id": "flaps-1",
-              "info": "First flap step, taken at UP maneuvering speed.",
+              "info": "Center Pedestal. First flap step, taken at UP maneuvering speed. For each flap step, set the MCP speed to the next lower maneuvering speed on the speed tape as the flaps start to run.",
               "label": "Flaps 1",
               "tier": "quick"
             },
@@ -1025,7 +1032,7 @@
             {
               "action": "SET",
               "id": "landing-flaps",
-              "info": "Flaps 25 or 30 on glideslope. Latest by 1,000 ft AGL — you want a stable approach by then.",
+              "info": "Center Pedestal. Flaps 25 or 30 on glideslope. Latest by 1,000 ft AGL, you want a stable approach by then. Then set the MCP speed to VREF + 5.",
               "label": "Landing Flaps",
               "tier": "quick"
             },
@@ -1055,7 +1062,7 @@
               "id": "autopilot",
               "info": "Control wheel. By minimums for a manual landing. After autoland, disconnect before turning off the runway.",
               "label": "Autopilot",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Configuration"
@@ -1090,11 +1097,11 @@
               "tier": "quick"
             },
             {
-              "action": "IDLE",
+              "action": "STOW",
               "id": "reverse",
-              "info": "Ease to reverse idle by 60 kts. Below that the engines can ingest debris kicked up off the runway.",
+              "info": "Reverse levers on the throttles. Ease to reverse idle by 60 kts, then push the levers fully down to stow the reversers before leaving the runway.",
               "label": "Reverse",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "APPLY",
