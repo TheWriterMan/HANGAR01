@@ -34,7 +34,7 @@
             {
               "action": "Set",
               "id": "parking-brake",
-              "info": "Prevents the aircraft from rolling during prep.",
+              "info": "Parking brake lever, main panel. Down is on. Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
               "tier": "normal"
             },
@@ -178,7 +178,7 @@
             {
               "action": "Select Right",
               "id": "starter-rh",
-              "info": "Starts the RH engine. The LH engine follows.",
+              "info": "Starter switch, overhead panel, under its cover. Push it to the right to crank the RH engine. It should fire almost at once. The LH engine follows.",
               "label": "Starter",
               "tier": "quick"
             },
@@ -225,7 +225,7 @@
               "id": "starter-isolation-2",
               "info": "Electrical switches, main panel. Down is off. Return it to off once both engines are running.",
               "label": "Starter Isolation",
-              "tier": "normal"
+              "tier": "quick"
             },
             { "action": "Off", "id": "fuel-pumps-off", "label": "Fuel Pumps", "tier": "normal" },
             {
@@ -271,9 +271,9 @@
             {
               "action": "GPS",
               "id": "nav-cdi",
-              "info": "Set the CDI to GPS if required.",
+              "info": "CDI button on the GPS. Set it to GPS so the autopilot NAV mode follows the flight plan. The VOR 1 gauge shows a green GPS flag.",
               "label": "NAV / CDI",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Set & Stby",
@@ -283,12 +283,6 @@
               "tier": "normal"
             },
             { "action": "Set QNH", "id": "altimeter", "label": "Altimeter", "tier": "quick" },
-            {
-              "action": "As Required",
-              "id": "cabin-heater",
-              "label": "Cabin Heater",
-              "tier": "full"
-            },
             { "action": "As Required", "id": "de-ice", "label": "De-Ice", "tier": "full" },
             {
               "action": "Check",
@@ -331,8 +325,9 @@
             {
               "action": "Set",
               "id": "parking-brake-runup",
+              "info": "Parking brake lever, main panel. Down is on. Holds the aircraft for the run-up and the carb heat check.",
               "label": "Parking Brake",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Full Forward",
@@ -451,12 +446,19 @@
               "tier": "full"
             },
             { "action": "Check", "id": "electrics", "label": "Electrics", "tier": "full" },
-            { "action": "Off", "id": "cabin-heater", "label": "Cabin Heater", "tier": "full" },
+            {
+              "action": "Set",
+              "id": "autopilot-altitude",
+              "info": "KAP 140, main panel. Turn the outer knob on the right to the first altitude to climb to; the inner knob sets hundreds. The autopilot stays off for takeoff.",
+              "label": "Autopilot Altitude",
+              "tier": "normal"
+            },
             {
               "action": "Release",
               "id": "parking-brake-lineup",
+              "info": "Parking brake lever, main panel. Up is off. Hold the aircraft on the toe brakes for takeoff power.",
               "label": "Parking Brake",
-              "tier": "full"
+              "tier": "normal"
             }
           ],
           "title": "Lineup"
@@ -525,7 +527,7 @@
             },
             { "action": "95 KIAS", "id": "climb-speed", "label": "Climb Speed", "tier": "quick" },
             {
-              "action": "As Required",
+              "action": "On",
               "id": "autopilot",
               "info": "KAP 140, main panel. With the cruise altitude preselected before takeoff, press ALT and ARM, set +800 fpm with the UP/DN buttons (limited to 1,000 fpm up or down), then engage AP and HDG. Switch to NAV once the climb is stable at 90-100 KIAS. Keep at least 90 KIAS.",
               "label": "Autopilot",
@@ -535,9 +537,9 @@
             {
               "action": "Off",
               "id": "fuel-pumps-climb",
-              "info": "At a safe height.",
+              "info": "Port and starboard fuel pump switches, overhead panel. Both off at a safe height after the flaps are up.",
               "label": "Fuel Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "As Required",
@@ -584,12 +586,6 @@
               "label": "Carburetor Heat",
               "tier": "normal"
             },
-            {
-              "action": "As Required",
-              "id": "cabin-heater",
-              "label": "Cabin Heater",
-              "tier": "full"
-            },
             { "action": "As Required", "id": "de-ice", "label": "De-Ice", "tier": "full" }
           ],
           "title": "Cruise"
@@ -607,6 +603,13 @@
               "id": "gps-approach-setup",
               "info": "Set up the avionics, GPS and autopilot for the arrival.",
               "label": "GPS / Autopilot",
+              "tier": "normal"
+            },
+            {
+              "action": "Set",
+              "id": "autopilot-descent",
+              "info": "KAP 140, main panel. At the top of descent, set the lower target altitude with the knob on the right, then set the descent rate with the UP/DN buttons, up to 1,000 fpm down. Control the speed with the throttles.",
+              "label": "Autopilot Descent",
               "tier": "normal"
             },
             {
@@ -669,7 +672,6 @@
               "tier": "normal"
             },
             { "action": "On", "id": "fuel-pumps-app", "label": "Fuel Pumps", "tier": "quick" },
-            { "action": "Off", "id": "cabin-heater-app", "label": "Cabin Heater", "tier": "full" },
             {
               "action": "Off",
               "id": "carb-heat-app",
@@ -758,14 +760,14 @@
             {
               "action": "Idle",
               "id": "throttle-threshold",
-              "info": "At the runway threshold with obstacles clear. Flare slowly.",
+              "info": "Power control levers. Hold a slightly nose-up attitude over the threshold and close the throttles at about 5 ft AGL, then flare.",
               "label": "Throttle",
               "tier": "quick"
             },
             {
               "action": "Mainwheels",
               "id": "touchdown",
-              "info": "Touch down on the mainwheels first. Landing distance about 1,200 ft at sea level.",
+              "info": "Touch down on the mainwheels first, just under the approach speed. Let the nosewheel down gently and steer with the rudder pedals.",
               "label": "Touchdown",
               "tier": "quick"
             }
@@ -781,7 +783,7 @@
         {
           "items": [
             { "action": "Retract", "id": "flaps-after", "label": "Flaps", "tier": "normal" },
-            { "action": "Off", "id": "fuel-pumps-after", "label": "Fuel Pumps", "tier": "normal" },
+            { "action": "Off", "id": "fuel-pumps-after", "label": "Fuel Pumps", "tier": "quick" },
             {
               "action": "Off",
               "id": "de-ice-pitot-after",
@@ -827,7 +829,7 @@
               "tier": "normal"
             },
             { "action": "Off", "id": "magnetos-shut", "label": "Magnetos", "tier": "quick" },
-            { "action": "Off", "id": "generators-shut", "label": "Generators", "tier": "normal" },
+            { "action": "Off", "id": "generators-shut", "label": "Generators", "tier": "quick" },
             { "action": "Off", "id": "all-lights-shut", "label": "All Lights", "tier": "normal" },
             {
               "action": "Off",
