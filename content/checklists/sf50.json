@@ -8,6 +8,34 @@
           "title": "Power-Up",
           "items": [
             {
+              "label": "Door",
+              "action": "Latched",
+              "id": "door",
+              "info": "Cabin door.",
+              "tier": "full"
+            },
+            {
+              "label": "Fuel Control",
+              "action": "Auto",
+              "id": "fuel-control",
+              "info": "Center Pedestal, FUEL CONTROL selector. Three positions: LEFT, AUTO and RIGHT.",
+              "tier": "full"
+            },
+            {
+              "label": "Landing Gear",
+              "action": "Down",
+              "id": "landing-gear",
+              "info": "Between the PFD and MFD, gear handle.",
+              "tier": "full"
+            },
+            {
+              "label": "Engine Knob",
+              "action": "Off",
+              "id": "engine-knob",
+              "info": "Engine start panel, left of the PFD.",
+              "tier": "full"
+            },
+            {
               "label": "Parking Brake",
               "action": "Set",
               "id": "parking-brake",
@@ -18,22 +46,36 @@
               "label": "BAT 1 / BAT 2",
               "action": "On",
               "id": "bat-1-bat-2",
-              "info": "Overhead Panel. Two independent lithium-ion battery switches. Both ON to bring up the avionics bus and FADEC power.",
+              "info": "Bolster Switch Panel. Two lithium-ion batteries. BAT 2 powers up the PFD and touch controllers 1 and 2. BAT 1 then powers up the MFD and touch controller 3.",
               "tier": "quick"
+            },
+            {
+              "label": "Oxygen Master",
+              "action": "On",
+              "id": "oxygen-master",
+              "info": "Bolster Switch Panel. Supplies the crew masks and the passenger oxygen system. It stays on until shutdown.",
+              "tier": "normal"
             },
             {
               "label": "GEN 1 / GEN 2",
               "action": "On",
               "id": "gen-1-gen-2",
-              "info": "Overhead Panel. GEN 1 is a generator that feeds the ESS, MAIN and EMER buses. GEN 2 is an alternator that feeds only the ESS and EMER buses. Switch both ON so they come online after engine start.",
+              "info": "Bolster Switch Panel. GEN 1 is a generator that feeds the ESS, MAIN and EMER buses. GEN 2 is an alternator that feeds only the ESS and EMER buses. Switch both ON so they come online after engine start.",
               "tier": "quick"
+            },
+            {
+              "label": "FADEC Channel",
+              "action": "Check",
+              "id": "fadec-channel",
+              "info": "MFD, engine display. The active FADEC channel shows below the % thrust indication.",
+              "tier": "full"
             },
             {
               "label": "Strobe Lights",
               "action": "On",
               "id": "strobe-lights",
-              "info": "Overhead Panel. The anti-collision lights on each wingtip and the tail. The SF50 has no separate beacon. Required before engine start so people on the ramp know the engine is about to spool.",
-              "tier": "quick"
+              "info": "Bolster Switch Panel. The anti-collision lights on each wingtip and the tail. The SF50 has no separate beacon. Required before engine start so people on the ramp know the engine is about to spool.",
+              "tier": "normal"
             },
             {
               "label": "CAS Messages",
@@ -55,32 +97,18 @@
               "tier": "quick"
             },
             {
-              "label": "Altimeters",
+              "label": "Altimeter",
               "action": "Set QNH",
               "id": "altimeters-preflight",
-              "info": "PFD. Set barometric reference to current field QNH on both PFD baro knobs.",
+              "info": "Between the PFD and MFD, BARO knob. Set the current field QNH.",
               "tier": "normal"
             },
             {
               "label": "Transponder",
               "action": "Set",
               "id": "transponder-preflight",
-              "info": "MFD. Enter the assigned squawk code. Leave in STBY until lineup.",
+              "info": "Touch controller below the displays. Enter the assigned squawk code. Leave in STBY until lineup.",
               "tier": "normal"
-            },
-            {
-              "label": "Passengers",
-              "action": "Brief",
-              "id": "passengers-brief",
-              "info": "Cabin. Brief occupants on seat belts, emergency exits, and CAPS operation before engine start.",
-              "tier": "normal"
-            },
-            {
-              "label": "Seat Belts",
-              "action": "Secured",
-              "id": "seat-belts-preflight",
-              "info": "Cabin. Confirm all occupants are belted before start.",
-              "tier": "full"
             }
           ]
         }
@@ -111,7 +139,7 @@
               "label": "Engine Knob",
               "action": "Run",
               "id": "engine-knob-run",
-              "info": "Center Pedestal. Two positions: RUN and OFF. Move to RUN to arm the FADEC and turn on the electric fuel pump. The separate ENGINE START/STOP button starts the engine.",
+              "info": "Engine start panel, left of the PFD. Two positions: RUN and OFF. Move to RUN to arm the FADEC and turn on the electric fuel pump. The separate ENGINE START/STOP button starts the engine.",
               "tier": "quick"
             },
             {
@@ -120,6 +148,13 @@
               "id": "fuel-pump-check",
               "info": "PFD. Verify the FUEL PUMP ON CAS advisory is displayed after the Engine Knob goes to RUN, confirming the electric boost pump is running.",
               "tier": "quick"
+            },
+            {
+              "label": "Engine Start CAS",
+              "action": "Check",
+              "id": "engine-start-cas",
+              "info": "PFD, CAS messages on the right. ENGINE START BAT TEMP and ENGINE START VOLTS must not be showing before you press the Engine button.",
+              "tier": "normal"
             }
           ]
         },
@@ -130,7 +165,7 @@
               "label": "Engine Start/Stop",
               "action": "Press",
               "id": "engine-start-stop",
-              "info": "Overhead Panel. Momentary button. Press to engage the starter motor. Monitor N2: expect light-off within 8 seconds. At roughly 25% N2 the FADEC should indicate positive N1. Monitor ITT — abort if no light-off by 8 sec or if ITT exceeds limits.",
+              "info": "Engine start panel, left of the PFD. Press once and the FADEC runs the start. Expect light-off within 8 seconds and positive N1 by 25% N2. Abort if there is no light-off in 8 seconds, no N1 by 25% N2, ITT passes the red line, or oil pressure is low after start.",
               "tier": "quick"
             },
             {
@@ -144,7 +179,7 @@
               "label": "EIS",
               "action": "Check Normal",
               "id": "eis-check",
-              "info": "MFD. Engine Indication System. Once stabilized at idle, all parameters should show green — N1, N2, ITT, oil pressure, fuel flow.",
+              "info": "MFD. Engine Indication System. Once stabilized at idle, all parameters should show green: N1, N2, ITT, oil pressure, fuel flow.",
               "tier": "normal"
             }
           ]
@@ -153,11 +188,18 @@
           "title": "After Start Flow",
           "items": [
             {
+              "label": "ECS Control Panel",
+              "action": "Set",
+              "id": "ecs-control-panel",
+              "info": "Environmental control panel. Set cabin temperature and airflow as desired for occupant comfort.",
+              "tier": "full"
+            },
+            {
               "label": "Oxygen Master",
-              "action": "On",
+              "action": "Verify On",
               "id": "oxygen-master",
-              "info": "Overhead Panel. Opens the oxygen supply to the crew masks. Required for flight above 12,500 ft MSL. Set after engine start when normal electrical power is stable.",
-              "tier": "normal"
+              "info": "Bolster Switch Panel. Should still be on from preflight. Supplies the crew masks and the passenger oxygen system.",
+              "tier": "full"
             },
             {
               "label": "Avionics Init",
@@ -167,25 +209,32 @@
               "tier": "normal"
             },
             {
-              "label": "BLEED Switch",
-              "action": "Bleed",
-              "id": "bleed-air-after-start",
-              "info": "Overhead Panel. Two positions: BLEED and FRESH. Don't set BLEED until BAT 1 and BAT 2 have been ON for 2 minutes or more. BLEED routes engine bleed air into the cabin for pressurization.",
-              "tier": "normal"
-            },
-            {
-              "label": "ECS Control Panel",
-              "action": "Set",
-              "id": "ecs-control-panel",
-              "info": "Overhead Panel. Environmental Control System. Set cabin temperature and airflow as desired for occupant comfort.",
-              "tier": "full"
-            },
-            {
               "label": "CAPS Pin",
               "action": "Remove & Stow",
               "id": "caps-pin",
               "info": "Overhead (ceiling) CAPS handle. Remove and stow after engine start. A CAPS PIN CAS advisory clears once removed.",
-              "tier": "quick"
+              "tier": "normal"
+            },
+            {
+              "label": "Passengers",
+              "action": "Brief",
+              "id": "passengers",
+              "info": "Cabin. Brief occupants on seat belts, the exits and CAPS.",
+              "tier": "normal"
+            },
+            {
+              "label": "Seat Belts",
+              "action": "Secured",
+              "id": "seat-belts",
+              "info": "Cabin. Confirm all occupants are belted.",
+              "tier": "full"
+            },
+            {
+              "label": "BLEED Switch",
+              "action": "Bleed",
+              "id": "bleed-air-after-start",
+              "info": "Bolster Switch Panel. Two positions: BLEED and FRESH. Don't set BLEED until BAT 1 and BAT 2 have been ON for 2 minutes or more. BLEED routes engine bleed air into the cabin for pressurization.",
+              "tier": "normal"
             }
           ]
         }
@@ -213,10 +262,24 @@
               "tier": "normal"
             },
             {
-              "label": "Altimeters",
+              "label": "Altimeter",
               "action": "Set QNH",
               "id": "altimeters-taxi",
-              "info": "PFD. Confirm baro setting matches current ATIS. Cross-check both PFD baro knobs.",
+              "info": "Between the PFD and MFD, BARO knob. Check the setting matches the current ATIS.",
+              "tier": "normal"
+            },
+            {
+              "label": "Heading & Altitude",
+              "action": "Set",
+              "id": "heading-altitude",
+              "info": "Autopilot panel, HDG and ALT knobs. Set the runway or assigned heading and the initial cleared altitude.",
+              "tier": "normal"
+            },
+            {
+              "label": "Flight Controls",
+              "action": "Free & Correct",
+              "id": "flight-controls",
+              "info": "Sidestick and rudder pedals. Move through full travel and verify correct deflection on the PFD control surface indicators.",
               "tier": "normal"
             },
             {
@@ -230,15 +293,36 @@
               "label": "Flaps",
               "action": "50%",
               "id": "flaps-taxi",
-              "info": "Overhead Panel flap switch or center pedestal. 50% flap (half extension) is the normal takeoff setting for the SF50. VFE at 50% is 190 KIAS.",
+              "info": "Center Pedestal, flap selector. 50% flap (half extension) is the normal takeoff setting for the SF50. VFE at 50% is 190 KIAS.",
               "tier": "quick"
             },
             {
-              "label": "Flight Controls",
-              "action": "Free & Correct",
-              "id": "flight-controls",
-              "info": "Sidestick and rudder pedals. Move through full travel and verify correct deflection on the PFD control surface indicators.",
+              "label": "Roll Trim",
+              "action": "Set",
+              "id": "roll-trim",
+              "info": "Side stick, 4-way trim switch. Check the roll trim on the trim indicator on the MFD.",
+              "tier": "full"
+            },
+            {
+              "label": "TO/GA Button",
+              "action": "Press",
+              "id": "toga-button",
+              "info": "Thrust lever, the thumb button on the side of the handle. Sets the flight director to takeoff pitch. Check it shows 10 degrees nose-up on the PFD.",
               "tier": "normal"
+            },
+            {
+              "label": "CAS Messages",
+              "action": "Check",
+              "id": "cas-messages-taxi",
+              "info": "PFD. Verify no unexpected advisory or caution messages before takeoff. A TAKEOFF EMER BAT message before lineup is a no-go item.",
+              "tier": "normal"
+            },
+            {
+              "label": "Seats",
+              "action": "Upright",
+              "id": "seats",
+              "info": "Cabin. All seats in the normal upright position for taxi and takeoff.",
+              "tier": "full"
             },
             {
               "label": "Parking Brake",
@@ -253,20 +337,6 @@
               "id": "brakes-taxi",
               "info": "Rudder Pedals. Apply briefly during initial taxi roll to confirm normal stopping power.",
               "tier": "normal"
-            },
-            {
-              "label": "TO/GA Button",
-              "action": "Press",
-              "id": "toga-button",
-              "info": "Thrust lever, the thumb button on the side of the handle. Sets the flight director to takeoff pitch. ROL appears on the PFD mode annunciator when it is pressed.",
-              "tier": "normal"
-            },
-            {
-              "label": "CAS Messages",
-              "action": "Check",
-              "id": "cas-messages-taxi",
-              "info": "PFD. Verify no unexpected advisory or caution messages before takeoff. A TAKEOFF EMER BAT message before lineup is a no-go item.",
-              "tier": "normal"
             }
           ]
         },
@@ -274,32 +344,39 @@
           "title": "Lineup",
           "items": [
             {
-              "label": "Probe Heat",
-              "action": "On",
-              "id": "probe-heat",
-              "info": "Overhead Panel. Heats pitot and static probes to prevent ice blockage. Switch on before entering the runway.",
-              "tier": "quick"
+              "label": "Departure Briefing",
+              "action": "Complete",
+              "id": "departure-briefing",
+              "info": "Cockpit. Review the runway, rotation speed, initial heading and altitude, and the departure route.",
+              "tier": "normal"
             },
             {
               "label": "Landing Lights",
               "action": "On",
               "id": "landing-lights-lineup",
-              "info": "Overhead Panel. Forward-facing landing lights. ON when entering the runway.",
+              "info": "Bolster Switch Panel. Forward-facing landing lights. ON when entering the runway.",
               "tier": "normal"
             },
             {
-              "label": "Transponder",
-              "action": "ALT",
-              "id": "transponder-lineup",
-              "info": "MFD. Switch from STBY to ALT at runway entry. The Vision Jet's traffic system (TCAS I) gives traffic advisories only, with no resolution advisories.",
-              "tier": "quick"
+              "label": "Probe Heat",
+              "action": "On",
+              "id": "probe-heat",
+              "info": "Bolster Switch Panel. Heats the pitot and static probes to prevent ice blockage. Switch on before entering the runway. Above 5°C, leave it on no more than 5 minutes at a time on the ground.",
+              "tier": "normal"
             },
             {
-              "label": "Flaps",
-              "action": "Verify 50%",
-              "id": "flaps-lineup",
-              "info": "Overhead Panel. Confirm 50% flap setting has not changed since taxi. VFE 50% is 190 KIAS.",
-              "tier": "quick"
+              "label": "Engine IPS",
+              "action": "As Required",
+              "id": "engine-ips",
+              "info": "Bolster Switch Panel. On if the OAT is 5°C or below with visible moisture or visibility under 1 mile.",
+              "tier": "full"
+            },
+            {
+              "label": "Wing / Stab IPS",
+              "action": "Off",
+              "id": "wing-stab-ips",
+              "info": "Bolster Switch Panel. Off for takeoff.",
+              "tier": "full"
             },
             {
               "label": "Pitch Trim",
@@ -309,11 +386,25 @@
               "tier": "normal"
             },
             {
+              "label": "Flaps",
+              "action": "Verify 50%",
+              "id": "flaps-lineup",
+              "info": "Center Pedestal, flap selector. Confirm 50% flap setting has not changed since taxi. VFE 50% is 190 KIAS.",
+              "tier": "quick"
+            },
+            {
               "label": "CAS Messages",
               "action": "No Takeoff Warning",
               "id": "cas-no-takeoff-warning",
               "info": "PFD. The specific check here is confirming no TAKEOFF EMER BAT message is present. Any other caution or advisory should be understood before proceeding.",
               "tier": "normal"
+            },
+            {
+              "label": "Transponder",
+              "action": "ALT",
+              "id": "transponder-lineup",
+              "info": "Touch controller below the displays. Switch from STBY to ALT at runway entry.",
+              "tier": "quick"
             }
           ]
         }
@@ -337,7 +428,7 @@
               "label": "Thrust Lever",
               "action": "T/O",
               "id": "thrust-lever-takeoff",
-              "info": "Center Pedestal. Advance to the T/O detent. The FADEC limits thrust automatically — no manual ITT management required. Verify the EIS shows expected N1 and ITT.",
+              "info": "Center Pedestal. Advance to the T/O stop. Check the % thrust (N1) indication lines up with the T bug on the MFD.",
               "tier": "quick"
             },
             {
@@ -365,14 +456,14 @@
               "label": "Gear",
               "action": "Up",
               "id": "gear-up",
-              "info": "Instrument Panel. Retract at positive rate of climb. VLO retract is 150 KIAS.",
+              "info": "Between the PFD and MFD, gear handle. Retract at positive rate of climb. VLO retract is 150 KIAS.",
               "tier": "quick"
             },
             {
               "label": "Flaps",
               "action": "Up",
               "id": "flaps-up-takeoff",
-              "info": "Overhead Panel. Retract above 115 KIAS, clear of obstacles.",
+              "info": "Center Pedestal, flap selector. Retract above 115 KIAS, clear of obstacles.",
               "tier": "quick"
             }
           ]
@@ -384,7 +475,7 @@
       "id": "after-takeoff-climb",
       "groups": [
         {
-          "title": "Initial Climb",
+          "title": "Climb",
           "items": [
             {
               "label": "Thrust Lever",
@@ -404,7 +495,7 @@
               "label": "Autopilot",
               "action": "On",
               "id": "autopilot-climb",
-              "info": "Glareshield AP button. Engage at own discretion once the aircraft is established in the climb with gear and flaps up.",
+              "info": "Autopilot panel, AP button. Engage at own discretion once the aircraft is established in the climb with gear and flaps up.",
               "tier": "normal"
             },
             {
@@ -418,26 +509,14 @@
               "label": "Ice Protection",
               "action": "As Required",
               "id": "ice-protection-climb",
-              "info": "Overhead Panel. Activate ENGINE IPS and WING/STAB IPS if operating in visible moisture at temperatures at or below +5°C.",
+              "info": "Bolster Switch Panel. ENGINE IPS on at 5°C or below in visible moisture. WING/STAB IPS on at the first sign of ice.",
               "tier": "full"
-            }
-          ]
-        },
-        {
-          "title": "Passing 10,000 ft",
-          "items": [
-            {
-              "label": "Altimeters",
-              "action": "Set Std",
-              "id": "altimeters-std",
-              "info": "PFD baro knobs. Set both to STD (29.92 in Hg / 1013 hPa) when passing transition altitude.",
-              "tier": "quick"
             },
             {
-              "label": "Landing Lights",
-              "action": "Off",
-              "id": "landing-lights-climb",
-              "info": "Overhead Panel. Not required above 10,000 ft.",
+              "label": "Altimeter",
+              "action": "Set Std",
+              "id": "altimeters-std",
+              "info": "Between the PFD and MFD, BARO knob. Set STD (29.92 in Hg / 1013 hPa) passing the transition altitude.",
               "tier": "normal"
             }
           ]
@@ -462,14 +541,14 @@
               "label": "Thrust Lever",
               "action": "MCT",
               "id": "thrust-cruise",
-              "info": "Center Pedestal. Click the spot at the back of the thrust lever handle to snap to MCT, or let the autothrottle manage thrust in FMS mode. Max cruise is 311 KTAS at FL280.",
+              "info": "Center Pedestal. Click the spot at the back of the thrust lever handle to snap to MCT, or let the autothrottle manage thrust in FMS mode. Typical cruise at MCT is about 311 KTAS.",
               "tier": "normal"
             },
             {
               "label": "Ice Protection",
               "action": "As Required",
               "id": "ice-protection-cruise",
-              "info": "Overhead Panel. Enable ENGINE IPS and WING/STAB IPS if in icing conditions. Max operating altitude is 31,000 ft.",
+              "info": "Bolster Switch Panel. ENGINE IPS on at 5°C or below in visible moisture. WING/STAB IPS on at the first sign of ice. Max operating altitude is 31,000 ft.",
               "tier": "full"
             }
           ]
@@ -517,17 +596,17 @@
               "tier": "normal"
             },
             {
-              "label": "Altimeters",
+              "label": "Altimeter",
               "action": "Set QNH",
               "id": "altimeters-qnh",
-              "info": "PFD baro knobs. Set local QNH when passing transition flight level on descent.",
-              "tier": "quick"
+              "info": "Between the PFD and MFD, BARO knob. Set local QNH passing the transition level on descent.",
+              "tier": "normal"
             },
             {
-              "label": "Landing Lights",
-              "action": "On",
-              "id": "landing-lights-descent",
-              "info": "Overhead Panel. On below 10,000 ft.",
+              "label": "Seat Belts",
+              "action": "Secure",
+              "id": "seat-belts",
+              "info": "Cabin. Seats upright and all occupants belted for landing.",
               "tier": "normal"
             }
           ]
@@ -552,7 +631,7 @@
               "label": "Flaps",
               "action": "50%",
               "id": "flaps-approach",
-              "info": "Overhead Panel. Set initial 50% flap for the approach. Maximum speed with flaps at 50% is 190 KIAS. Maintain below 140 KIAS before adding full flap.",
+              "info": "Center Pedestal, flap selector. Set initial 50% flap for the approach. Maximum speed with flaps at 50% is 190 KIAS. Maintain below 140 KIAS before adding full flap.",
               "tier": "quick"
             },
             {
@@ -571,14 +650,14 @@
               "label": "Landing Gear",
               "action": "Down",
               "id": "landing-gear-down",
-              "info": "Instrument Panel. Extend gear below 210 KIAS. Confirm three green gear-down indications on the MFD.",
+              "info": "Between the PFD and MFD, gear handle. Extend gear below 210 KIAS. Confirm three green gear-down indications on the MFD.",
               "tier": "quick"
             },
             {
               "label": "Flaps",
               "action": "50%–100%",
               "id": "flaps-final",
-              "info": "Overhead Panel. Select 100% for normal conditions, 50% maximum if there is ice on the airframe. Maximum speed with flaps at 100% is 150 KIAS.",
+              "info": "Center Pedestal, flap selector. Select 100% for normal conditions, 50% maximum if there is ice on the airframe. Maximum speed with flaps at 100% is 150 KIAS.",
               "tier": "quick"
             },
             {
@@ -592,28 +671,28 @@
               "label": "Autopilot",
               "action": "Off",
               "id": "autopilot-off",
-              "info": "Glareshield AP button. Disconnect before final approach. Exact timing is pilot discretion, but off before short final is standard.",
-              "tier": "quick"
+              "info": "Side stick, AP DISC button. Disconnect before final approach. Check the roll trim first. If it is far from center, the aircraft rolls when the autopilot disconnects.",
+              "tier": "normal"
             },
             {
               "label": "Windshield IPS",
               "action": "Off",
               "id": "windshield-ips-off",
-              "info": "Overhead Panel. Fluid spray reduces visibility, so turn windshield ice protection off before landing.",
+              "info": "Bolster Switch Panel. Fluid spray reduces visibility, so turn windshield ice protection off before landing.",
               "tier": "normal"
             },
             {
               "label": "Airspeed",
-              "action": "VAPP",
+              "action": "VREF+10",
               "id": "airspeed-vref",
-              "info": "PFD. Target approach speed is VAPP — approximately 97 KIAS (VRef 87 KIAS plus ~10 kt wind correction). Stall speed with flaps is 67 KIAS.",
+              "info": "PFD. Fly VREF to VREF+10 on final, then slow to VREF once landing is assured. VREF changes with landing weight. Stall speed with flaps is 67 knots.",
               "tier": "quick"
             },
             {
               "label": "Landing Lights",
               "action": "Verify On",
               "id": "landing-lights-approach",
-              "info": "Overhead Panel. Confirm landing lights are illuminated on final approach.",
+              "info": "Bolster Switch Panel. Confirm landing lights are illuminated on final approach.",
               "tier": "normal"
             }
           ]
@@ -631,14 +710,14 @@
               "label": "Thrust Lever",
               "action": "Idle",
               "id": "thrust-lever-idle-landing",
-              "info": "Center Pedestal. Retard to idle over the threshold for touchdown. The SF50 has no thrust reversers — braking is entirely via wheel brakes.",
+              "info": "Center Pedestal. Retard to idle over the threshold for touchdown. The SF50 has no thrust reversers, so braking is entirely via wheel brakes.",
               "tier": "quick"
             },
             {
               "label": "Brakes",
               "action": "Apply",
               "id": "brakes-landing",
-              "info": "Rudder Pedals. Apply brakes after mains touch. The SF50 has no thrust reversers or spoilers, so brake early and consistently. Landing ground roll is approximately 1,628 ft.",
+              "info": "Rudder Pedals. Apply brakes after mains touch. The SF50 has no thrust reversers or spoilers, so brake early and consistently.",
               "tier": "quick"
             }
           ]
@@ -656,35 +735,35 @@
               "label": "Flaps",
               "action": "Up",
               "id": "flaps-after-landing",
-              "info": "Overhead Panel. Retract flaps after clearing the runway.",
+              "info": "Center Pedestal, flap selector. Retract flaps after clearing the runway.",
               "tier": "quick"
             },
             {
               "label": "Landing Lights",
               "action": "Off",
               "id": "landing-lights-off",
-              "info": "Overhead Panel. Off after clearing the active runway.",
+              "info": "Bolster Switch Panel. Off after clearing the active runway.",
               "tier": "normal"
             },
             {
               "label": "Probe Heat",
               "action": "Off",
               "id": "probe-heat-off",
-              "info": "Overhead Panel. No longer required once clear of the runway.",
+              "info": "Bolster Switch Panel. No longer required once clear of the runway. Above 5°C, it may stay on no more than 5 minutes on the ground.",
               "tier": "normal"
             },
             {
               "label": "Wing / Stab IPS",
               "action": "Off",
               "id": "wing-stab-ips-off",
-              "info": "Overhead Panel. Ice protection systems off after landing.",
+              "info": "Bolster Switch Panel. Ice protection systems off after landing.",
               "tier": "normal"
             },
             {
               "label": "Engine IPS",
               "action": "Off",
               "id": "engine-ips-off-landing",
-              "info": "Overhead Panel. Engine inlet ice protection off after clearing the runway.",
+              "info": "Bolster Switch Panel. Engine inlet ice protection off after clearing the runway.",
               "tier": "normal"
             },
             {
@@ -703,42 +782,49 @@
               "label": "Thrust Lever",
               "action": "Idle",
               "id": "thrust-lever-idle-shutdown",
-              "info": "Center Pedestal. Allow the engine to run at idle for at least 2 minutes before shutdown.",
-              "tier": "quick"
-            },
-            {
-              "label": "Parking Brake",
-              "action": "Set",
-              "id": "parking-brake-shutdown",
-              "info": "Below the PFD. Set after the idle cooldown is complete.",
+              "info": "Center Pedestal. Pull the thrust lever fully back to IDLE.",
               "tier": "quick"
             },
             {
               "label": "Bleed",
               "action": "Fresh",
               "id": "bleed-fresh",
-              "info": "Overhead Panel. Two positions: BLEED and FRESH. Set FRESH before shutting the engine down.",
+              "info": "Bolster Switch Panel. Two positions: BLEED and FRESH. Set FRESH before shutting the engine down.",
+              "tier": "normal"
+            },
+            {
+              "label": "Oxygen Master",
+              "action": "Off",
+              "id": "oxygen-master-off",
+              "info": "Bolster Switch Panel. Shuts off oxygen to the crew masks and the passenger system.",
+              "tier": "normal"
+            },
+            {
+              "label": "Lights",
+              "action": "Off",
+              "id": "lights-off",
+              "info": "Bolster Switch Panel. Strobe and landing lights off. The navigation lights go off with BAT 1.",
               "tier": "normal"
             },
             {
               "label": "GEN 1 / GEN 2",
               "action": "Off",
               "id": "gen-1-gen-2-off",
-              "info": "Overhead Panel. Turn off both before the Engine Knob goes to OFF.",
+              "info": "Bolster Switch Panel. Turn off both before the Engine Knob goes to OFF.",
               "tier": "quick"
             },
             {
               "label": "Engine Knob",
               "action": "Off",
               "id": "engine-knob-off",
-              "info": "Center Pedestal. Two positions: RUN and OFF. Move to OFF to close the FADEC fuel metering valve and stop the electric fuel pump.",
+              "info": "Engine start panel, left of the PFD. Two positions: RUN and OFF. Move to OFF, then press the ENGINE START/STOP button.",
               "tier": "quick"
             },
             {
               "label": "Engine Start/Stop",
               "action": "Press",
               "id": "engine-stop",
-              "info": "Overhead Panel. Press the Engine START/STOP button to complete the shutdown sequence after the Engine Knob is in OFF.",
+              "info": "Engine start panel, left of the PFD. Press the ENGINE START/STOP button with the Engine Knob at OFF to stop the engine.",
               "tier": "quick"
             },
             {
@@ -746,7 +832,7 @@
               "action": "Below 24%",
               "id": "n2",
               "info": "MFD. Wait for N2 to drop below 24% before removing aircraft power. Switching the batteries off earlier can log FADEC faults.",
-              "tier": "normal"
+              "tier": "quick"
             }
           ]
         },
@@ -761,24 +847,17 @@
               "tier": "normal"
             },
             {
-              "label": "Lights",
-              "action": "Off",
-              "id": "lights-off",
-              "info": "Overhead Panel. Turn off all external and interior lights: strobe, landing, navigation and cabin.",
-              "tier": "normal"
-            },
-            {
-              "label": "Oxygen Master",
-              "action": "Off",
-              "id": "oxygen-master-off",
-              "info": "Overhead Panel. Close the oxygen supply valve after all occupants have deplaned.",
-              "tier": "normal"
-            },
-            {
               "label": "BAT 1 / BAT 2",
               "action": "Off",
               "id": "bat-1-bat-2-off",
-              "info": "Overhead Panel. Master battery switches off last. Powers down the avionics bus and all remaining systems.",
+              "info": "Bolster Switch Panel. Battery switches off once N2 is below 24%. Powers down the avionics and all remaining systems.",
+              "tier": "quick"
+            },
+            {
+              "label": "Parking Brake",
+              "action": "Set",
+              "id": "parking-brake-shutdown",
+              "info": "Below the PFD; the click spot is just right of the handle. Prevents the aircraft from rolling while parked.",
               "tier": "quick"
             }
           ]
