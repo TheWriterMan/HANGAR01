@@ -21,9 +21,9 @@
             {
               "action": "ON",
               "id": "external-power",
-              "info": "Overhead Panel. Both left and right ground power switches used when a GPU is connected.",
+              "info": "Overhead Panel. Both left and right ground power switches, if a GPU is connected. The APU can power the aircraft on its own.",
               "label": "External Power",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "START",
@@ -123,9 +123,9 @@
             {
               "action": "ON",
               "id": "hyd-edps",
-              "info": "Overhead Panel. The engine-driven hydraulic pumps. They pressurise the hydraulics once the engines run.",
+              "info": "Overhead Panel. The engine-driven hydraulic pumps. They pressurise the hydraulics once the engines run. The flight controls need hydraulic pressure.",
               "label": "Hyd EDPs",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -175,6 +175,13 @@
             },
             {
               "action": "ON",
+              "id": "isolation-valves",
+              "info": "Overhead Panel. Opens the valves that join the left and right halves of the bleed air duct.",
+              "label": "Isolation Valves",
+              "tier": "full"
+            },
+            {
+              "action": "ON",
               "id": "engine-bleeds",
               "info": "Overhead Panel. Engine bleed air switches on during cockpit preparation.",
               "label": "Engine Bleeds",
@@ -202,7 +209,7 @@
             {
               "action": "PROGRAM",
               "id": "fmc-preflight",
-              "info": "Pedestal. Program the Flight Management Computer with route, weights, and performance data.",
+              "info": "Pedestal. Enter the IRS position on the POS INIT page first, then program the route, weights, and performance data.",
               "label": "FMC Preflight",
               "tier": "quick"
             },
@@ -258,14 +265,14 @@
               "id": "flight-director",
               "info": "MCP. Displays guidance cues on the Primary Flight Display for the pilot to follow.",
               "label": "Flight Director",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ARM",
               "id": "autothrust",
-              "info": "MCP. Arms the autothrottle system to manage engine thrust automatically.",
+              "info": "MCP. Arms the autothrottle system to manage engine thrust automatically. The TOGA switches do not set takeoff thrust unless it is armed.",
               "label": "Autothrust",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -377,7 +384,7 @@
             {
               "action": "CLOSED",
               "id": "doors",
-              "info": "Overhead Panel. EICAS indication confirms all cabin and cargo doors are secured.",
+              "info": "Forward Panel. EICAS indication confirms all cabin and cargo doors are secured.",
               "label": "Doors",
               "tier": "normal"
             },
@@ -403,7 +410,7 @@
               "tier": "quick"
             },
             {
-              "action": "ON",
+              "action": "BOTH",
               "id": "beacon",
               "info": "Overhead Panel. Red flashing lights on the top and bottom of the fuselage. Turned on before engine start to warn ground crew.",
               "label": "Beacon",
@@ -534,7 +541,7 @@
             {
               "action": "SET FOR T/O",
               "id": "flaps",
-              "info": "Pedestal. Extend the trailing edge flaps and leading edge slats to the required takeoff position.",
+              "info": "Pedestal. Extend the flaps and slats to the takeoff setting, flaps 10 or 20.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -580,7 +587,7 @@
             {
               "action": "TEST",
               "id": "brakes",
-              "info": "Pedestal. Gently apply toe brakes during initial taxi to verify stopping capability.",
+              "info": "Rudder Pedals. Gently apply toe brakes during initial taxi to verify stopping capability.",
               "label": "Brakes",
               "tier": "normal"
             },
@@ -673,7 +680,7 @@
             {
               "action": "TOGA",
               "id": "throttles",
-              "info": "Pedestal. Press the Takeoff/Go-Around switches to command takeoff thrust.",
+              "info": "Pedestal. Advance the thrust levers to about 45% N1 and let the engines stabilise, then press a TOGA switch on the levers. The autothrottle sets takeoff thrust.",
               "label": "Throttles",
               "tier": "quick"
             },
@@ -705,7 +712,7 @@
             {
               "action": "RETRACT",
               "id": "flaps",
-              "info": "Forward Panel. Verify the EICAS shows flaps are fully retracted.",
+              "info": "Pedestal. Select the next flap position each time the speed reaches the numbered flap bug on the speed tape, until flaps are up.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -867,7 +874,7 @@
               "id": "ils-frequency",
               "info": "Pedestal. Tune the Instrument Landing System localizer frequency.",
               "label": "ILS Frequency",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -895,7 +902,7 @@
               "id": "approach-altitude",
               "info": "MCP. Set the altitude for the initial approach fix.",
               "label": "Approach Altitude",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Descent Prep"
@@ -907,7 +914,7 @@
               "id": "descent",
               "info": "MCP. Initiate the descent via VNAV or flight level change.",
               "label": "Descent",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -1049,17 +1056,17 @@
               "tier": "normal"
             },
             {
-              "action": "IDLE",
-              "id": "throttles",
-              "info": "Pedestal. Verify thrust levers are at idle.",
-              "label": "Throttles",
+              "action": "AT 30 FT",
+              "id": "flare",
+              "info": "Yoke. When the main gear is about 30 feet above the runway, raise the pitch attitude about 2 to 3 degrees to slow the descent. Don't hold it off or let it float.",
+              "label": "Flare",
               "tier": "quick"
             },
             {
-              "action": "AT 50 FT",
-              "id": "flare",
-              "info": "Yoke. Pitch the nose up slightly to about 5-6 degrees just before touchdown to reduce the descent rate.",
-              "label": "Flare",
+              "action": "IDLE",
+              "id": "throttles",
+              "info": "Pedestal. Once the flare has started, bring the thrust levers smoothly to idle so they reach it at touchdown.",
+              "label": "Throttles",
               "tier": "quick"
             },
             {
@@ -1072,14 +1079,14 @@
             {
               "action": "IDLE",
               "id": "reverse",
-              "info": "Pedestal. Stow the reversers as the aircraft slows to taxi speed to prevent engine compressor stalls.",
+              "info": "Pedestal. Bring the reverse levers back to idle reverse before taxi speed, then stow them fully down.",
               "label": "Reverse",
               "tier": "quick"
             },
             {
               "action": "APPLY",
               "id": "brakes",
-              "info": "Pedestal. Apply manual braking once the autobrake is disengaged.",
+              "info": "Rudder Pedals. Apply manual braking once the autobrake is disengaged.",
               "label": "Brakes",
               "tier": "quick"
             }
@@ -1201,7 +1208,7 @@
               "action": "OFF",
               "id": "hydraulic-pumps",
               "info": "Overhead Panel. Turned off post-flight to depressurise the system.",
-              "label": "Hydraulic Pumps",
+              "label": "Hyd Demand Pumps",
               "tier": "normal"
             },
             {
@@ -1216,6 +1223,13 @@
               "id": "beacon",
               "info": "Overhead Panel. Turned off once engines have spooled down.",
               "label": "Beacon",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "taxi-lights-2",
+              "info": "Overhead Panel. Turned off once parked at the gate.",
+              "label": "Taxi Lights",
               "tier": "normal"
             }
           ],
@@ -1292,16 +1306,23 @@
               "tier": "full"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "OFF",
+              "id": "emergency-lights",
+              "info": "Overhead Panel. Lift the guard and switch off so the emergency lights don't drain the batteries.",
+              "label": "Emergency Lights",
+              "tier": "full"
+            },
+            {
+              "action": "OFF",
               "id": "apu-2",
-              "info": "Overhead Panel. Leave running or connect external power at the gate.",
+              "info": "Overhead Panel. Shuts down the APU before the battery goes off.",
               "label": "APU",
               "tier": "normal"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "OFF",
               "id": "external-power",
-              "info": "Overhead Panel. Reconnects ground power upon arrival at the gate.",
+              "info": "Overhead Panel. Disconnects ground power before the battery goes off.",
               "label": "External Power",
               "tier": "normal"
             },
