@@ -26,9 +26,9 @@
               "tier": "full"
             },
             {
-              "action": "IN",
+              "action": "DOWN",
               "id": "lift-dump-lever",
-              "info": "Pedestal, lever at the left throttle. Forward.",
+              "info": "Pedestal, handle on the captain's right-hand throttle. Arm light out, glareshield indicators show IN.",
               "label": "Lift Dump Lever",
               "tier": "full"
             },
@@ -117,7 +117,7 @@
             {
               "action": "PERFORM",
               "id": "apu-fire-test",
-              "info": "Pedestal. Hold the APU fire test switch left, verify the warning, then reset.",
+              "info": "Secondary instrument panel. Hold the APU fire extinguisher test switch to TEST for about 5 sec. EXTING TEST and APU FIRE lights come on. Then hold it briefly to RESET.",
               "label": "APU Fire Test",
               "tier": "full"
             },
@@ -164,9 +164,9 @@
             {
               "action": "BOTH ON",
               "id": "radio-masters",
-              "info": "Pedestal.",
+              "info": "Aft pedestal, first officer's side. Powers the radios and transponder. Master Radio 2 also powers the autopilot, which needs a 60-second gyro run-up before it will engage.",
               "label": "Radio Masters",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "PROGRAM",
@@ -241,14 +241,14 @@
               "id": "altitude-controller",
               "info": "Left instrument panel. Baro to local QNH, preselect cruise or cleared altitude, V/S 1,500 fpm.",
               "label": "Altitude Controller",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
               "id": "thrust-index",
-              "info": "Center instrument panel, inner gauges third from the top. The addon sets the maximum rating for current temperature and altitude. Lower it for a derate per the manual.",
+              "info": "Center instrument panel, engine thrust indicators. Turn the knob at the lower left of each gauge to the thrust index for the airport temperature and pressure altitude, from the thrust index tables. 100% then reads full takeoff thrust. For a reduced-thrust takeoff, set the index for the assumed temperature instead.",
               "label": "Thrust Index",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "STBY",
@@ -409,7 +409,7 @@
               "id": "starter-master-off",
               "info": "Overhead, engines panel. Starter valve light off.",
               "label": "Starter Master",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF/RESET",
@@ -621,7 +621,7 @@
             {
               "action": "UP",
               "id": "gear-up",
-              "info": "Right instrument panel. At positive rate of climb. Then hold at least V2+10 (yellow bug +10), max 200 KIAS and 15° pitch.",
+              "info": "Center instrument panel, lever between the pilots. At positive rate of climb. Then hold at least V2+10 (yellow bug +10), max 200 KIAS and 15° pitch.",
               "label": "Gear",
               "tier": "quick"
             }
@@ -665,14 +665,14 @@
             {
               "action": "ENGAGE",
               "id": "autopilot",
-              "info": "Pedestal, autopilot controller. A/P switch IN, then HDG and IAS on the glareshield mode selector.",
+              "info": "Pedestal, autopilot controller. Roll and pitch channel switches IN, then A/P switch IN. HDG and IAS on the glareshield mode selector. Press AUTO on the altitude controller so the climb levels off at the preselected altitude.",
               "label": "Autopilot",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CHECK UP",
               "id": "gear-check",
-              "info": "Right instrument panel.",
+              "info": "Center instrument panel, lever between the pilots.",
               "label": "Landing Gear",
               "tier": "normal"
             },
@@ -751,7 +751,7 @@
             {
               "action": "ON",
               "id": "alt-hold",
-              "info": "Flight director Alt Hold switch, at cruise altitude. For automatic capture, select ALERT and AUTO on the altitude controller. The autopilot then switches to ALT mode.",
+              "info": "Glareshield center, flight director panel. Once the autopilot has levelled off in ALT at cruise altitude. The flight director bars then show level-flight guidance.",
               "label": "Alt Hold",
               "tier": "normal"
             },
@@ -792,7 +792,7 @@
               "id": "altitude-controller-des",
               "info": "Left instrument panel. Preselect the platform altitude (minimum altitude at the final fix), or the last waypoint before the runway without charts. Preselect V/S for the profile. Do not engage V/S mode yet.",
               "label": "Altitude Controller",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -830,7 +830,7 @@
             {
               "action": "INITIATE",
               "id": "descent-initiate",
-              "info": "Left instrument panel. At TOD, check altitude and V/S are preselected, then activate V/S and AUTO on the altitude controller. A V/S of about 5 times groundspeed gives a 3° path.",
+              "info": "Left instrument panel. At TOD, check altitude and V/S are preselected, then activate V/S and AUTO on the altitude controller. A V/S of about 5 times groundspeed gives a 3° path. Bring the throttles back to hold speed, to idle below FL250.",
               "label": "Descent",
               "tier": "quick"
             },
@@ -913,7 +913,7 @@
               "id": "approach-mode",
               "info": "Glareshield. APPR on the remote datum selector, BEAM and GLIDE on the mode selector, FD mode selector to GS AUTO.",
               "label": "Approach Mode",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Initial Approach"
@@ -923,14 +923,14 @@
             {
               "action": "11°",
               "id": "flaps-11",
-              "info": "Pedestal. At 20 NM slow to 200 KIAS. At 15 NM set flaps 11°, slow to 160 KIAS and check the ILS signal is in range.",
+              "info": "Pedestal. At or below 200 KIAS, then slow to 160 KIAS. Check the ILS signal is in range.",
               "label": "Flaps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "DOWN",
               "id": "gear-down",
-              "info": "Right instrument panel. One dot below the glideslope, latest 3,000 ft AGL. 5 green.",
+              "info": "Center instrument panel, lever between the pilots. One dot below the glideslope, latest 3,000 ft AGL. 5 green.",
               "label": "Gear",
               "tier": "quick"
             },
@@ -962,7 +962,7 @@
             {
               "action": "DOWN 5 GREEN",
               "id": "gear-confirm",
-              "info": "Right instrument panel.",
+              "info": "Center instrument panel, indicator right of the gear lever.",
               "label": "Landing Gear",
               "tier": "quick"
             },
@@ -995,7 +995,7 @@
             {
               "action": "DISENGAGE",
               "id": "autopilot-off",
-              "info": "Latest at 200 ft AGL.",
+              "info": "Cut-out button on the control wheel. Latest at 100 ft on a coupled ILS.",
               "label": "Autopilot",
               "tier": "quick"
             },
@@ -1069,9 +1069,9 @@
             {
               "action": "RETRACT",
               "id": "lift-dump-ldg",
-              "info": "Pedestal. Lever forward.",
+              "info": "Pedestal. Lift dumper handle at normal, then press the arm button to disarm. Arm light out, glareshield indicators show IN.",
               "label": "Lift Dumpers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "UP",
@@ -1139,14 +1139,14 @@
               "id": "booster-pumps-off",
               "info": "Pedestal.",
               "label": "Booster Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ALL OFF",
               "id": "exterior-lights-off",
-              "info": "Pedestal.",
+              "info": "Pedestal, light switches aft of the throttles. Anti-collision lights included.",
               "label": "Exterior Lights",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
@@ -1191,9 +1191,9 @@
             {
               "action": "OFF",
               "id": "radio-masters-off",
-              "info": "Pedestal.",
+              "info": "Aft pedestal, first officer's side.",
               "label": "Radio Masters",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ENGAGE",
