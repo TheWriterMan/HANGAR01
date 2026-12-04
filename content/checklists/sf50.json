@@ -93,7 +93,7 @@
               "label": "FMS Preflight",
               "action": "Program",
               "id": "fms-preflight",
-              "info": "Garmin Perspective Touch+ touchscreen. Walk through the FPL page: enter departure/destination, load or build the route, set SID and STAR. Then open PERF for cruise altitude and V-speeds. CAPS PIN must still be in at this point.",
+              "info": "Touch controllers below the displays. Walk through the FPL page: enter departure/destination, load or build the route, set SID and STAR. Then open PERF for cruise altitude and V-speeds. CAPS PIN must still be in at this point.",
               "tier": "quick"
             },
             {
@@ -125,7 +125,7 @@
               "label": "Thrust Lever",
               "action": "Idle",
               "id": "thrust-lever-idle",
-              "info": "Center Pedestal. Confirm the thrust lever is fully aft in the IDLE detent before starting. Introducing power during start causes a hot start.",
+              "info": "Center Pedestal. Confirm the thrust lever is fully aft at IDLE before starting. The FADEC runs the start from idle.",
               "tier": "quick"
             },
             {
@@ -205,14 +205,14 @@
               "label": "Avionics Init",
               "action": "Complete",
               "id": "avionics-init",
-              "info": "PFD / MFD. Allow the Garmin Perspective Touch+ suite to complete initialization. Verify both PFD and MFD show valid data, no red X flags.",
+              "info": "Center touch controller, Initialization pages. They open once BAT 1 is on and can be reopened from Utilities. Work through each page: database status, preflight test, initial fuel with an FOB sync on level ground, and weight and balance. Then accept.",
               "tier": "normal"
             },
             {
               "label": "CAPS Pin",
               "action": "Remove & Stow",
               "id": "caps-pin",
-              "info": "Overhead (ceiling) CAPS handle. Remove and stow after engine start. A CAPS PIN CAS advisory clears once removed.",
+              "info": "Overhead (ceiling) CAPS handle. Remove and stow after engine start so the parachute handle can be pulled in flight.",
               "tier": "normal"
             },
             {
@@ -279,7 +279,7 @@
               "label": "Flight Controls",
               "action": "Free & Correct",
               "id": "flight-controls",
-              "info": "Sidestick and rudder pedals. Move through full travel and verify correct deflection on the PFD control surface indicators.",
+              "info": "Sidestick and rudder pedals. Move through full travel and check the controls move freely and in the right direction.",
               "tier": "normal"
             },
             {
@@ -390,7 +390,7 @@
               "action": "Verify 50%",
               "id": "flaps-lineup",
               "info": "Center Pedestal, flap selector. Confirm 50% flap setting has not changed since taxi. VFE 50% is 190 KIAS.",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "label": "CAS Messages",
@@ -592,8 +592,8 @@
               "label": "Thrust Lever",
               "action": "Reduce",
               "id": "thrust-lever",
-              "info": "Center Pedestal. Pull back as needed to start down and hold the descent speed.",
-              "tier": "normal"
+              "info": "Center Pedestal. Pull back as needed to start down and hold the descent speed. Slow below 190 KIAS before the first flap setting.",
+              "tier": "quick"
             },
             {
               "label": "Altimeter",
@@ -655,7 +655,7 @@
             },
             {
               "label": "Flaps",
-              "action": "50%–100%",
+              "action": "100%",
               "id": "flaps-final",
               "info": "Center Pedestal, flap selector. Select 100% for normal conditions, 50% maximum if there is ice on the airframe. Maximum speed with flaps at 100% is 150 KIAS.",
               "tier": "quick"
