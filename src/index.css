@@ -49,9 +49,8 @@
 
 @theme {
   /* ─── Typefaces ──────────────────────────────────────────────────────── */
-  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-mono: 'IBM Plex Mono', 'Menlo', monospace;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Menlo', monospace;
 
   /* ─── Font Size Scale ────────────────────────────────────────────────── 
    * Explicitly defined to prevent collision with --color-base etc.
@@ -201,7 +200,7 @@
   body {
     background-color: var(--color-base);
     color: var(--color-primary);
-    font-family: var(--font-family-sans);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -289,7 +288,7 @@
   }
 
   .type-mono {
-    font-family: var(--font-family-mono);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 400;
     line-height: 1.5;

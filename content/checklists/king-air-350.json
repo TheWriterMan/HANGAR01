@@ -61,8 +61,8 @@
               "action": "SET",
               "id": "parking-brake",
               "label": "Parking brake",
-              "tier": "quick",
-              "info": "Center Pedestal. Prevents the aircraft from rolling during prep."
+              "tier": "normal",
+              "info": "Pilot's left subpanel, lower edge. Prevents the aircraft from rolling during prep."
             },
             {
               "action": "IDLE",
@@ -92,13 +92,21 @@
               "action": "ON",
               "id": "beacon",
               "label": "Beacon",
-              "tier": "full"
+              "tier": "normal"
             },
             {
-              "action": "ON",
+              "action": "On",
+              "id": "nav-lights",
+              "info": "Red, green and white position lights on the wingtips and tail.",
+              "label": "Nav Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
               "id": "fuel-pumps-boost",
-              "label": "Fuel pumps (boost)",
-              "tier": "quick"
+              "label": "Standby fuel pumps",
+              "tier": "full",
+              "info": "Not needed for a normal start. They are a backup for low fuel pressure."
             },
             {
               "action": "OFF",
@@ -113,9 +121,9 @@
               "tier": "full"
             },
             {
-              "action": "Set field elev + 500 ft",
+              "action": "Set",
               "id": "pressurization",
-              "info": "Auto-managed in MSFS Asobo default",
+              "info": "Pedestal, pressurization controller. Set the ACFT ALT scale to the planned cruise altitude plus 1,000 ft. The CABIN ALT scale should then read at least 500 ft above field pressure altitude.",
               "label": "Pressurization",
               "tier": "full"
             }
@@ -137,10 +145,11 @@
               "tier": "quick"
             },
             {
-              "action": "Monitor N1 to ~13–14% before introducing fuel",
+              "action": "12% Minimum",
               "id": "monitor-n1-to-12",
               "label": "Monitor N1 to ~12%",
-              "tier": "full"
+              "tier": "full",
+              "info": "Move the condition lever to LOW IDLE once N1 is stable and at least 12%, with ITT below 200°C."
             },
             {
               "action": "LOW IDLE",
@@ -151,15 +160,23 @@
             {
               "action": "Monitor — peak below 1000°C",
               "id": "itt",
-              "info": "Real PT6A-60A limit 1090°C momentary; in MSFS default, treat ~870°C as practical limit.",
+              "info": "Start limit 1000°C for 2 seconds. Light-off shows as an ITT rise within 10 seconds of fuel on.",
               "label": "ITT",
               "tier": "full"
             },
             {
-              "action": "N1 ~52%, ITT in green",
+              "action": "Off",
+              "id": "ignition-start-right",
+              "info": "Off at 50% N1 or above, once the engine keeps accelerating on its own.",
+              "label": "Ignition / Start — Right",
+              "tier": "quick"
+            },
+            {
+              "action": "N1 ~62%",
               "id": "stabilize-at-low-idle",
               "label": "Stabilize at LOW IDLE",
-              "tier": "full"
+              "tier": "full",
+              "info": "LOW IDLE minimum is 62% N1. ITT in the green, below 750°C at idle."
             },
             {
               "action": "HIGH IDLE",
@@ -178,7 +195,8 @@
               "action": "Same procedure",
               "id": "repeat-for-left",
               "label": "Repeat for Left",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Set the right condition lever back to LOW IDLE once the left engine is running. The left one stays at LOW IDLE."
             }
           ],
           "title": "Start Right then Left"
@@ -201,7 +219,8 @@
               "action": "OPEN",
               "id": "bleed-air-valves",
               "label": "Bleed air valves",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Copilot's subpanel, left and right switches. Three positions: OPEN, ENVIR OFF and PNEU & ENVIR OFF. OPEN feeds engine bleed air to the cabin and the pneumatic system."
             },
             {
               "action": "TAKEOFF",
@@ -231,7 +250,7 @@
               "action": "Code SET, STBY",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "quick"
+              "tier": "normal"
             }
           ],
           "title": "After Start Flow"
@@ -239,10 +258,17 @@
         {
           "items": [
             {
+              "action": "Released",
+              "id": "parking-brake",
+              "info": "Pilot's left subpanel, lower edge. Release before taxi.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
               "action": "ON",
               "id": "taxi-light",
               "label": "Taxi light",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "TEST",
@@ -251,10 +277,11 @@
               "tier": "full"
             },
             {
-              "action": "GROUND IDLE for taxi",
+              "action": "IDLE / GROUND FINE",
               "id": "power-levers",
               "label": "Power levers",
-              "tier": "full"
+              "tier": "full",
+              "info": "Center Pedestal. Lift the levers over the IDLE gate to reach GROUND FINE, which slows the taxi. The default model may go straight into reverse below IDLE."
             },
             {
               "action": "Cross-check",
@@ -274,15 +301,16 @@
         {
           "items": [
             {
-              "action": "1500 ft-lb torque",
+              "action": "1,500 prop RPM",
               "id": "power-levers",
               "label": "Power levers",
-              "tier": "full"
+              "tier": "full",
+              "info": "Center Pedestal. Propeller levers full forward, then raise power to 1,500 prop RPM for the propeller checks. Torque reads in percent."
             },
             {
               "action": "Each engine",
               "id": "prop-feather-check",
-              "info": "May not respond reliably in Asobo default; works on Carenado.",
+              "info": "May not respond reliably in Asobo default.",
               "label": "Prop feather check",
               "tier": "full"
             },
@@ -331,13 +359,14 @@
               "action": "ALT",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "full"
+              "tier": "quick"
             },
             {
-              "action": "Verify on",
+              "action": "Open",
               "id": "bleed-air",
-              "label": "Bleed air",
-              "tier": "full"
+              "label": "Bleed Air Valves",
+              "tier": "full",
+              "info": "Copilot's subpanel. Both switches OPEN so the cabin pressurizes in the climb."
             },
             {
               "action": "Verify rate set",
@@ -363,10 +392,11 @@
               "tier": "quick"
             },
             {
-              "action": "Smoothly to TAKEOFF torque (~2230 ft-lb)",
+              "action": "100% Torque",
               "id": "power-levers",
               "label": "Power levers",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Center Pedestal. Advance smoothly. Takeoff limits are 100% torque, 1,700 prop RPM and 820°C ITT. Stop at whichever comes first."
             },
             {
               "action": "Within limits",
@@ -375,15 +405,23 @@
               "tier": "full"
             },
             {
-              "action": "VR ~100–105 KIAS (weight dependent)",
+              "action": "VR ~105 KIAS",
               "id": "rotate",
               "label": "Rotate",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Rotate to about 10° nose up."
             },
             {
               "action": "GEAR UP",
               "id": "positive-climb",
               "label": "Positive climb",
+              "tier": "quick"
+            },
+            {
+              "action": "Up",
+              "id": "flaps",
+              "info": "Retract at 125 KIAS or above if set to APPROACH for takeoff. APPROACH flap limit is 202 KIAS.",
+              "label": "Flaps",
               "tier": "quick"
             },
             {
@@ -410,22 +448,31 @@
         {
           "items": [
             {
-              "action": "MAX CLIMB (1820 ft-lb / 1700 RPM)",
+              "action": "Climb Power",
               "id": "power",
               "label": "Power",
-              "tier": "quick"
-            },
-            {
-              "action": "OFF above 400 AGL or as required",
-              "id": "autofeather",
-              "label": "Autofeather",
-              "tier": "full"
+              "tier": "quick",
+              "info": "Center Pedestal. Set climb torque, keeping ITT at or below 785°C and torque at or below 100%. Props at 1,600 RPM, or as desired."
             },
             {
               "action": "140 KIAS or as briefed",
               "id": "climb-speed",
               "label": "Climb speed",
               "tier": "quick"
+            },
+            {
+              "action": "On",
+              "id": "autopilot",
+              "info": "Engage once established in the climb.",
+              "label": "Autopilot",
+              "tier": "normal"
+            },
+            {
+              "action": "Std",
+              "id": "altimeters",
+              "info": "Set standard pressure (29.92 inHg / 1013 hPa) passing the transition altitude.",
+              "label": "Altimeters",
+              "tier": "normal"
             },
             {
               "action": "Verify schedule",
@@ -443,6 +490,13 @@
               "id": "power-2",
               "label": "Power",
               "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "autofeather",
+              "label": "Autofeather",
+              "tier": "full",
+              "info": "Pilot's left subpanel. Off once level in cruise."
             },
             {
               "action": "1500 RPM (lower for noise)",
@@ -480,12 +534,6 @@
               "tier": "full"
             },
             {
-              "action": "Set destination QNH at TL",
-              "id": "altimeters",
-              "label": "Altimeters",
-              "tier": "full"
-            },
-            {
               "action": "ARM",
               "id": "auto-ignition",
               "label": "Auto-ignition",
@@ -505,6 +553,24 @@
             }
           ],
           "title": "Descent Prep"
+        },
+        {
+          "items": [
+            {
+              "action": "Initiate",
+              "id": "descent",
+              "info": "Start down at the planned top of descent.",
+              "label": "Descent",
+              "tier": "quick"
+            },
+            {
+              "action": "Set destination QNH at TL",
+              "id": "altimeters",
+              "label": "Altimeters",
+              "tier": "normal"
+            }
+          ],
+          "title": "Descent"
         }
       ],
       "id": "descent",
@@ -527,10 +593,24 @@
               "tier": "quick"
             },
             {
+              "action": "Arm",
+              "id": "approach-mode",
+              "info": "Arms the autopilot to capture the localizer and glideslope or the RNAV approach path.",
+              "label": "Approach Mode",
+              "tier": "normal"
+            },
+            {
               "action": "OFF below 200 AGL",
               "id": "yaw-damper",
               "label": "Yaw damper",
               "tier": "full"
+            },
+            {
+              "action": "ARM",
+              "id": "autofeather",
+              "info": "Pilot's left subpanel. Arm again before landing.",
+              "label": "Autofeather",
+              "tier": "normal"
             },
             {
               "action": "On schedule",
@@ -539,10 +619,11 @@
               "tier": "quick"
             },
             {
-              "action": "Extend below 184 KIAS (Vlo); 181 KIAS (Vle) once down",
+              "action": "Below 184 KIAS",
               "id": "gear-down",
               "label": "Gear DOWN",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Gear extension and gear-extended limits are both 184 KIAS."
             },
             {
               "action": "On final, below 158 KIAS",
@@ -551,10 +632,25 @@
               "tier": "quick"
             },
             {
-              "action": "Set per chart (~110 KIAS for typical weight)",
+              "action": "Full Forward",
+              "id": "prop-levers",
+              "info": "Center Pedestal. Props back to high RPM from the cruise setting, so full power and reverse are there if needed.",
+              "label": "Prop Levers",
+              "tier": "quick"
+            },
+            {
+              "action": "Set per chart (100-109 KIAS)",
               "id": "vref",
               "label": "Vref",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Full flaps. About 100 KIAS at 12,000 lb or less, 105 KIAS at 14,000 lb and 109 KIAS at 15,000 lb."
+            },
+            {
+              "action": "Off",
+              "id": "autopilot",
+              "info": "Disconnect no later than minimums and hand-fly the landing.",
+              "label": "Autopilot",
+              "tier": "normal"
             }
           ],
           "title": "Approach"
@@ -568,6 +664,13 @@
         {
           "items": [
             {
+              "action": "Idle",
+              "id": "power-levers",
+              "info": "Center Pedestal. Bring both power levers to idle in the flare.",
+              "label": "Power Levers",
+              "tier": "quick"
+            },
+            {
               "action": "Hold nose off",
               "id": "mains-touch-first",
               "label": "Mains touch first",
@@ -576,8 +679,9 @@
             {
               "action": "As required",
               "id": "reverse-beta-then-reverse",
-              "label": "Reverse (Beta then reverse)",
-              "tier": "full"
+              "label": "Ground Fine / Reverse",
+              "tier": "full",
+              "info": "Center Pedestal. After touchdown, lift the power levers over the IDLE gate into GROUND FINE, then further back into REVERSE if needed."
             },
             {
               "action": "Smooth application",
@@ -586,10 +690,11 @@
               "tier": "full"
             },
             {
-              "action": "By 40 kts",
+              "action": "Out of reverse",
               "id": "reverse-to-ground-idle",
-              "label": "Reverse to GROUND IDLE",
-              "tier": "full"
+              "label": "Power Levers",
+              "tier": "full",
+              "info": "Center Pedestal. Move forward to GROUND FINE or IDLE as the aircraft slows to taxi speed."
             }
           ],
           "title": "Touchdown & Rollout"
@@ -617,27 +722,47 @@
             {
               "action": "ON",
               "id": "anti-ice",
-              "info": "Center Pedestal. Engine anti-ice ON after landing — leave on while taxiing in.",
+              "info": "Pilot's left subpanel. Engine anti-ice stays ON for all ground operations to keep debris out of the engines.",
               "label": "Anti-ice",
+              "tier": "full"
+            },
+            {
+              "action": "Off",
+              "id": "auto-ignition",
+              "label": "Auto-Ignition",
               "tier": "full"
             },
             {
               "action": "OFF",
               "id": "pitot-heat",
               "label": "Pitot heat",
-              "tier": "full"
+              "tier": "quick"
+            },
+            {
+              "action": "Off",
+              "id": "landing-lights",
+              "info": "Leave the taxi light on until parked.",
+              "label": "Landing Lights",
+              "tier": "quick"
             },
             {
               "action": "OFF (NAV/taxi remain)",
               "id": "strobes",
               "label": "Strobes",
-              "tier": "full"
+              "tier": "quick"
+            },
+            {
+              "action": "ENVIR OFF",
+              "id": "bleed-air-valves",
+              "info": "Copilot's subpanel. The middle position. Stops engine bleed air to the cabin before shutdown.",
+              "label": "Bleed Air Valves",
+              "tier": "quick"
             },
             {
               "action": "STBY",
               "id": "transponder",
               "label": "Transponder",
-              "tier": "full"
+              "tier": "normal"
             }
           ],
           "title": "After Landing Flow"
@@ -657,10 +782,11 @@
               "tier": "quick"
             },
             {
-              "action": "GROUND IDLE for ~1 min cooldown",
+              "action": "IDLE for 1 min",
               "id": "power-levers",
               "label": "Power levers",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Center Pedestal. Let ITT settle at its lowest for one minute before fuel cutoff."
             },
             {
               "action": "OFF",
@@ -672,7 +798,7 @@
               "action": "OFF",
               "id": "generators",
               "label": "Generators",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "FUEL CUTOFF",
@@ -681,22 +807,22 @@
               "tier": "quick"
             },
             {
-              "action": "OFF",
+              "action": "Confirm OFF",
               "id": "boost-pumps",
-              "label": "Boost pumps",
+              "label": "Standby fuel pumps",
               "tier": "full"
+            },
+            {
+              "action": "OFF when props stop",
+              "id": "beacon",
+              "label": "Beacon",
+              "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "battery",
               "label": "Battery",
               "tier": "quick"
-            },
-            {
-              "action": "OFF when props stop",
-              "id": "beacon",
-              "label": "Beacon",
-              "tier": "full"
             }
           ],
           "title": "Shutdown & Secure"
@@ -706,7 +832,7 @@
       "title": "Shutdown"
     }
   ],
-  "description": "A pressurized, highly versatile cabin-class aircraft that became the gold standard of corporate turboprops.",
+  "description": "A pressurized twin turboprop with seating for up to nine passengers, from the best-selling family of business turboprops.",
   "manufacturer": "Beechcraft",
   "model": "King Air",
   "slug": "king-air-350",

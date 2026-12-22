@@ -10,6 +10,9 @@ export const LIMITS = {
   subject: { min: 5, max: 150 },
   message: { min: 10, max: 2000 },
   reportDetails: { min: 10, max: 2000 },
+  submissionNote: { max: 1000 },
+  /** GitHub caps an issue body at 65,536 characters; this leaves room for the rest of it. */
+  submissionCsv: { max: 60_000 },
 } as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -77,5 +80,25 @@ export function validateReportForm(data: ReportFormData): ReportFormErrors {
 
   if (email && !isValidEmail(email)) errors.email = 'Please enter a valid email or leave it blank.';
 
+  return errors;
+}
+
+// ─── Submit to HANGAR01 (My Hangar) ──────────────────────────────────────────
+
+export interface SubmissionFormData {
+  /** Optional. Where the steps come from, or anything else the maker should know. */
+  note: string;
+  /** Optional. An empty string means "no follow-up". */
+  email: string;
+}
+
+export type SubmissionFormErrors = Partial<Record<keyof SubmissionFormData, string>>;
+
+export function validateSubmissionForm(data: SubmissionFormData): SubmissionFormErrors {
+  const errors: SubmissionFormErrors = {};
+  const email = data.email.trim();
+  if (data.note.trim().length > LIMITS.submissionNote.max)
+    errors.note = 'Please keep the note under 1,000 characters.';
+  if (email && !isValidEmail(email)) errors.email = 'Please enter a valid email or leave it blank.';
   return errors;
 }

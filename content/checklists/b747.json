@@ -21,9 +21,9 @@
             {
               "action": "ON",
               "id": "external-power",
-              "info": "Overhead Panel. Both left and right ground power switches used when a GPU is connected.",
+              "info": "Overhead Panel. Both left and right ground power switches, if a GPU is connected. The APU can power the aircraft on its own.",
               "label": "External Power",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "START",
@@ -35,8 +35,8 @@
             {
               "action": "ON",
               "id": "apu-generator",
-              "info": "Overhead Panel. Connects the APU generator to the electrical buses.",
-              "label": "APU Generator",
+              "info": "Overhead Panel. Connects the APU generators to the electrical buses once the AVAIL light shows.",
+              "label": "APU Generators",
               "tier": "quick"
             },
             {
@@ -122,6 +122,13 @@
             },
             {
               "action": "ON",
+              "id": "hyd-edps",
+              "info": "Overhead Panel. The engine-driven hydraulic pumps. They pressurise the hydraulics once the engines run. The flight controls need hydraulic pressure.",
+              "label": "Hyd EDPs",
+              "tier": "quick"
+            },
+            {
+              "action": "ON",
               "id": "utility-l-r",
               "info": "Overhead Panel. Powers galleys, in-seat outlets, and other passenger amenities.",
               "label": "Utility L & R",
@@ -167,9 +174,16 @@
               "tier": "quick"
             },
             {
-              "action": "OFF",
+              "action": "ON",
+              "id": "isolation-valves",
+              "info": "Overhead Panel. Opens the valves that join the left and right halves of the bleed air duct.",
+              "label": "Isolation Valves",
+              "tier": "full"
+            },
+            {
+              "action": "ON",
               "id": "engine-bleeds",
-              "info": "Overhead Panel. Engine bleeds OFF for APU-assisted engine start.",
+              "info": "Overhead Panel. Engine bleed air switches on during cockpit preparation.",
               "label": "Engine Bleeds",
               "tier": "full"
             },
@@ -195,7 +209,7 @@
             {
               "action": "PROGRAM",
               "id": "fmc-preflight",
-              "info": "Pedestal. Program the Flight Management Computer with route, weights, and performance data.",
+              "info": "Pedestal. Enter the IRS position on the POS INIT page first, then program the route, weights, and performance data.",
               "label": "FMC Preflight",
               "tier": "quick"
             },
@@ -251,14 +265,14 @@
               "id": "flight-director",
               "info": "MCP. Displays guidance cues on the Primary Flight Display for the pilot to follow.",
               "label": "Flight Director",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ARM",
               "id": "autothrust",
-              "info": "MCP. Arms the autothrottle system to manage engine thrust automatically.",
+              "info": "MCP. Arms the autothrottle system to manage engine thrust automatically. The TOGA switches do not set takeoff thrust unless it is armed.",
               "label": "Autothrust",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -370,15 +384,15 @@
             {
               "action": "CLOSED",
               "id": "doors",
-              "info": "Overhead Panel. EICAS indication confirms all cabin and cargo doors are secured.",
+              "info": "Forward Panel. EICAS indication confirms all cabin and cargo doors are secured.",
               "label": "Doors",
               "tier": "normal"
             },
             {
               "action": "AUTO",
               "id": "hydraulic-pumps",
-              "info": "Overhead Panel. Controls the engine-driven and demand hydraulic pumps.",
-              "label": "Hydraulic Pumps",
+              "info": "Overhead Panel. In AUTO the demand pumps back up the engine-driven pumps when needed.",
+              "label": "Hyd Demand Pumps",
               "tier": "normal"
             },
             {
@@ -389,14 +403,14 @@
               "tier": "normal"
             },
             {
-              "action": "ALL ON",
+              "action": "ON",
               "id": "fuel-pumps",
               "info": "Overhead Panel. Main and override pumps on before engine start. Center and stab pumps on only if those tanks have fuel.",
               "label": "Fuel Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
-              "action": "ON",
+              "action": "BOTH",
               "id": "beacon",
               "info": "Overhead Panel. Red flashing lights on the top and bottom of the fuselage. Turned on before engine start to warn ground crew.",
               "label": "Beacon",
@@ -427,6 +441,13 @@
               "info": "Pedestal. Released for pushback or set at the gate.",
               "label": "Parking Brake",
               "tier": "full"
+            },
+            {
+              "action": "OFF",
+              "id": "pack-1-2-3",
+              "info": "Overhead Panel. Packs off so the APU bleed air goes to the engine starters.",
+              "label": "Pack 1+2+3",
+              "tier": "normal"
             },
             {
               "action": "PULL",
@@ -485,8 +506,8 @@
             {
               "action": "OFF",
               "id": "apu-generator",
-              "info": "Overhead Panel. Disconnects the APU generator.",
-              "label": "APU Generator",
+              "info": "Overhead Panel. Disconnects the APU generators.",
+              "label": "APU Generators",
               "tier": "quick"
             },
             {
@@ -494,6 +515,13 @@
               "id": "apu",
               "info": "Overhead Panel. Shuts down the APU once engine generators are running.",
               "label": "APU",
+              "tier": "quick"
+            },
+            {
+              "action": "ON",
+              "id": "pack-1-2-3-2",
+              "info": "Overhead Panel. Packs back on once all four engines are running.",
+              "label": "Pack 1+2+3",
               "tier": "normal"
             },
             {
@@ -513,7 +541,7 @@
             {
               "action": "SET FOR T/O",
               "id": "flaps",
-              "info": "Pedestal. Extend the trailing edge flaps and leading edge slats to the required takeoff position.",
+              "info": "Pedestal. Extend the flaps and slats to the takeoff setting, flaps 10 or 20.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -536,6 +564,13 @@
         {
           "items": [
             {
+              "action": "RELEASED",
+              "id": "parking-brake",
+              "info": "Pedestal. Release before taxi so the aircraft can move.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
               "action": "ON",
               "id": "taxi-lights",
               "info": "Overhead Panel. Illuminates the taxiway ahead.",
@@ -552,7 +587,7 @@
             {
               "action": "TEST",
               "id": "brakes",
-              "info": "Pedestal. Gently apply toe brakes during initial taxi to verify stopping capability.",
+              "info": "Rudder Pedals. Gently apply toe brakes during initial taxi to verify stopping capability.",
               "label": "Brakes",
               "tier": "normal"
             },
@@ -594,7 +629,7 @@
               "id": "transponder",
               "info": "Pedestal. Sets Traffic Advisory and Resolution Advisory to enable full TCAS functionality.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "AS REQUIRED",
@@ -638,14 +673,14 @@
             {
               "action": "RELEASED",
               "id": "brakes",
-              "info": "Pedestal. Release toe brakes when cleared for takeoff.",
+              "info": "Rudder Pedals. Feet off the toe brakes as thrust comes up.",
               "label": "Brakes",
               "tier": "quick"
             },
             {
               "action": "TOGA",
               "id": "throttles",
-              "info": "Pedestal. Press the Takeoff/Go-Around switches to command takeoff thrust.",
+              "info": "Pedestal. Advance the thrust levers to about 45% N1 and let the engines stabilise, then press a TOGA switch on the levers. The autothrottle sets takeoff thrust.",
               "label": "Throttles",
               "tier": "quick"
             },
@@ -677,7 +712,7 @@
             {
               "action": "RETRACT",
               "id": "flaps",
-              "info": "Forward Panel. Verify the EICAS shows flaps are fully retracted.",
+              "info": "Pedestal. Select the next flap position each time the speed reaches the numbered flap bug on the speed tape, until flaps are up.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -698,7 +733,7 @@
             {
               "action": "AS REQUIRED",
               "id": "anti-ice",
-              "info": "Overhead Panel. Manual override if icing conditions exist on the ground.",
+              "info": "Overhead Panel. Manual override if icing conditions exist in flight. Otherwise leave in AUTO.",
               "label": "Anti-Ice",
               "tier": "full"
             },
@@ -707,7 +742,7 @@
               "id": "taxi-lights",
               "info": "Overhead Panel. Turned off after takeoff or upon arriving at the gate.",
               "label": "Taxi Lights",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "OFF",
@@ -745,7 +780,7 @@
             {
               "action": "OFF",
               "id": "logo-lights",
-              "info": "Overhead Panel. Turned off after landing during daytime or post-flight.",
+              "info": "Overhead Panel. Illuminates the airline logo on the tail. Can go off in daylight once above 10,000 feet.",
               "label": "Logo Lights",
               "tier": "full"
             },
@@ -829,10 +864,17 @@
             },
             {
               "action": "SET",
+              "id": "vref",
+              "info": "Pedestal. Enter VREF for the landing flap setting (25 or 30) on the FMC APPROACH REF page.",
+              "label": "VREF",
+              "tier": "quick"
+            },
+            {
+              "action": "SET",
               "id": "ils-frequency",
               "info": "Pedestal. Tune the Instrument Landing System localizer frequency.",
               "label": "ILS Frequency",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -860,7 +902,7 @@
               "id": "approach-altitude",
               "info": "MCP. Set the altitude for the initial approach fix.",
               "label": "Approach Altitude",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Descent Prep"
@@ -868,11 +910,11 @@
         {
           "items": [
             {
-              "action": "CHECK",
+              "action": "START",
               "id": "descent",
               "info": "MCP. Initiate the descent via VNAV or flight level change.",
               "label": "Descent",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -949,7 +991,7 @@
             {
               "action": "SET",
               "id": "flaps-1",
-              "info": "Pedestal. Extends leading edge slats and trails edge flaps slightly.",
+              "info": "Pedestal. Extends leading edge slats and trailing edge flaps slightly.",
               "label": "Flaps 1",
               "tier": "quick"
             },
@@ -1007,17 +1049,24 @@
         {
           "items": [
             {
-              "action": "IDLE",
-              "id": "throttles",
-              "info": "Pedestal. Verify thrust levers are at idle.",
-              "label": "Throttles",
+              "action": "DISCONNECT",
+              "id": "autopilot",
+              "info": "Yoke. Disconnect before the flare for a manual landing. Leave engaged for autoland.",
+              "label": "Autopilot",
+              "tier": "normal"
+            },
+            {
+              "action": "AT 30 FT",
+              "id": "flare",
+              "info": "Yoke. When the main gear is about 30 feet above the runway, raise the pitch attitude about 2 to 3 degrees to slow the descent. Don't hold it off or let it float.",
+              "label": "Flare",
               "tier": "quick"
             },
             {
-              "action": "AT 50 FT",
-              "id": "flare",
-              "info": "Yoke. Pitch the nose up slightly to about 5-6 degrees just before touchdown to reduce the descent rate.",
-              "label": "Flare",
+              "action": "IDLE",
+              "id": "throttles",
+              "info": "Pedestal. Once the flare has started, bring the thrust levers smoothly to idle so they reach it at touchdown.",
+              "label": "Throttles",
               "tier": "quick"
             },
             {
@@ -1030,14 +1079,14 @@
             {
               "action": "IDLE",
               "id": "reverse",
-              "info": "Pedestal. Stow the reversers as the aircraft slows to taxi speed to prevent engine compressor stalls.",
+              "info": "Pedestal. Bring the reverse levers back to idle reverse before taxi speed, then stow them fully down.",
               "label": "Reverse",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "APPLY",
               "id": "brakes",
-              "info": "Pedestal. Apply manual braking once the autobrake is disengaged.",
+              "info": "Rudder Pedals. Apply manual braking once the autobrake is disengaged.",
               "label": "Brakes",
               "tier": "quick"
             }
@@ -1062,7 +1111,7 @@
             {
               "action": "OFF",
               "id": "landing-lights",
-              "info": "Overhead Panel. Turned off above 10,000 feet.",
+              "info": "Overhead Panel. Turned off when vacating the runway.",
               "label": "Landing Lights",
               "tier": "normal"
             },
@@ -1085,7 +1134,14 @@
               "id": "speed-brake",
               "info": "Pedestal. Lever is fully forward to retract the spoilers.",
               "label": "Speed Brake",
-              "tier": "full"
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "autobrake",
+              "info": "Forward Panel. Turned off after vacating the runway.",
+              "label": "Autobrake",
+              "tier": "normal"
             },
             {
               "action": "UP",
@@ -1095,9 +1151,9 @@
               "tier": "normal"
             },
             {
-              "action": "STBY",
+              "action": "XPDR",
               "id": "transponder",
-              "info": "Pedestal. Turned off post-flight.",
+              "info": "Pedestal. TCAS off. The transponder keeps replying while you taxi in.",
               "label": "Transponder",
               "tier": "normal"
             },
@@ -1132,6 +1188,13 @@
               "id": "parking-brake",
               "info": "Pedestal. Pull the handle to keep the aircraft stationary.",
               "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
+              "action": "ON",
+              "id": "apu-generators",
+              "info": "Overhead Panel. Moves the electrical load to the APU before the engines shut down.",
+              "label": "APU Generators",
               "tier": "normal"
             },
             {
@@ -1143,16 +1206,9 @@
             },
             {
               "action": "OFF",
-              "id": "engine-bleeds",
-              "info": "Overhead Panel. Engine bleeds OFF after shutdown.",
-              "label": "Engine Bleeds",
-              "tier": "normal"
-            },
-            {
-              "action": "OFF",
               "id": "hydraulic-pumps",
               "info": "Overhead Panel. Turned off post-flight to depressurise the system.",
-              "label": "Hydraulic Pumps",
+              "label": "Hyd Demand Pumps",
               "tier": "normal"
             },
             {
@@ -1167,6 +1223,13 @@
               "id": "beacon",
               "info": "Overhead Panel. Turned off once engines have spooled down.",
               "label": "Beacon",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "taxi-lights-2",
+              "info": "Overhead Panel. Turned off once parked at the gate.",
+              "label": "Taxi Lights",
               "tier": "normal"
             }
           ],
@@ -1196,11 +1259,11 @@
               "tier": "full"
             },
             {
-              "action": "OFF",
+              "action": "STBY",
               "id": "transponder-2",
-              "info": "Pedestal. Turned off post-flight.",
+              "info": "Pedestal. Set to standby at the gate.",
               "label": "Transponder",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "OFF",
@@ -1231,7 +1294,7 @@
             {
               "action": "OFF",
               "id": "pack-1-2-3",
-              "info": "Overhead Panel. Packs OFF for engine start.",
+              "info": "Overhead Panel. Turned off when securing the aircraft.",
               "label": "Pack 1+2+3",
               "tier": "full"
             },
@@ -1243,16 +1306,23 @@
               "tier": "full"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "OFF",
+              "id": "emergency-lights",
+              "info": "Overhead Panel. Lift the guard and switch off so the emergency lights don't drain the batteries.",
+              "label": "Emergency Lights",
+              "tier": "full"
+            },
+            {
+              "action": "OFF",
               "id": "apu-2",
-              "info": "Overhead Panel. Leave running or connect external power at the gate.",
+              "info": "Overhead Panel. Shuts down the APU before the battery goes off.",
               "label": "APU",
               "tier": "normal"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "OFF",
               "id": "external-power",
-              "info": "Overhead Panel. Reconnects ground power upon arrival at the gate.",
+              "info": "Overhead Panel. Disconnects ground power before the battery goes off.",
               "label": "External Power",
               "tier": "normal"
             },
@@ -1271,7 +1341,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "The Queen of the Skies, instantly recognizable by its iconic upper-deck that defined aviation for generations.",
+  "description": "The Queen of the Skies, instantly recognizable by the hump of its upper deck. The 747-8 is the final version of the 747.",
   "manufacturer": "Boeing",
   "model": "747",
   "slug": "b747",
@@ -1280,5 +1350,7 @@
   "systemsType": "airliner",
   "addon": "Microsoft",
   "flightsim": "MSFS",
+  "imageCredit": "Gerard van der Schaaf, CC BY 4.0, via Wikimedia Commons, cropped",
+  "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:D-ABYH_landing_at_FRA,_18_Aug_2025.jpg",
   "simDepth": "High Fidelity"
 }

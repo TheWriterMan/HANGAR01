@@ -14,7 +14,7 @@
             {
               "action": "POS",
               "id": "position-lights",
-              "info": "Glareshield. POS/Strobe switch to POS.",
+              "info": "Overhead Panel. POS/Strobe switch to POS.",
               "label": "Position Lights",
               "tier": "normal"
             },
@@ -42,9 +42,23 @@
             {
               "action": "Start",
               "id": "apu",
-              "info": "Overhead Panel. Start Pump ON. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT 200-400°. L and R APU bus switches ON, one at a time. Right AFT fuel pump ON. Start Pump OFF. APU AIR ON.",
+              "info": "Overhead Panel. Right AFT fuel pump ON and Start Pump ON first. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT steady. L and R APU bus switches ON, one at a time. APU AIR ON. Leave the Start Pump on until both engines are running.",
               "label": "APU",
               "tier": "quick"
+            },
+            {
+              "action": "On",
+              "id": "yaw-damper",
+              "info": "Overhead Panel. Damps out dutch roll, the wallowing yaw-roll oscillation swept-wing jets are prone to. Set and forget.",
+              "label": "Yaw Damper",
+              "tier": "full"
+            },
+            {
+              "action": "Arm",
+              "id": "anti-skid",
+              "info": "Overhead Panel. OFF / ARM / TEST switch. Armed before pushback.",
+              "label": "Anti-Skid",
+              "tier": "normal"
             },
             {
               "action": "Arm",
@@ -84,7 +98,7 @@
             {
               "action": "On",
               "id": "aux-hyd-pump",
-              "info": "Main Panel.",
+              "info": "Main Panel. AUX hydraulic and transfer pump switches ON. Powers the hydraulics before the engines run, including the aft door.",
               "label": "AUX HYD Pump",
               "tier": "quick"
             }
@@ -96,15 +110,15 @@
             {
               "action": "Program",
               "id": "fmc-preflight",
-              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index 35, TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
+              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index (10-50 is typical), TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
               "label": "FMC Preflight",
               "tier": "quick"
             },
             {
               "action": "Set",
               "id": "trc-art",
-              "info": "TO FLEX only on dry, clear runways with no anti-ice: ART OFF, set the FLEX temperature. Normal T.O. mode: verify ART AUTO.",
-              "label": "TRC/ART",
+              "info": "Main Panel, beside the engine displays. For a FLEX takeoff on a dry, clear runway: ART OFF, press TO FLX and set the FLEX temperature. For a full-thrust T.O.: ART AUTO.",
+              "label": "TRP/ART",
               "tier": "quick"
             }
           ],
@@ -117,7 +131,7 @@
               "id": "parking-brake",
               "info": "Captain side. Hydraulic pressure above 1,000 psi. PARKING BRAKE ON light illuminates.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "As Required",
@@ -135,14 +149,14 @@
             {
               "action": "Test",
               "id": "autoland-test",
-              "info": "Glareshield. Set both VHF NAV radios to an ILS frequency (for example 109.50). Push the AUTOLAND button. NO AUTOLAND flashes and the FMA reads AUTO LND PRE FLT TEST.",
+              "info": "Glareshield. Set both VHF NAV radios to an ILS frequency (for example 109.50). Push the AUTOLAND button. NO AUTOLAND flashes and the FMA reads AUTO LND PRE FLT TEST. After about 50 seconds the FMA goes blank (or back to its previous display) and NO AUTOLAND goes out, which means the test passed.",
               "label": "Autoland Test",
               "tier": "full"
             },
             {
               "action": "Set",
               "id": "fgcp-speed",
-              "info": "Glareshield. SPD/MACH readout to 250 KIAS, or as the SID requires.",
+              "info": "Glareshield. SPD/MACH readout to V2+10 (for example 158 kts with V2 at 148).",
               "label": "FGCP Speed",
               "tier": "normal"
             },
@@ -158,7 +172,7 @@
               "id": "fgcp-altitude",
               "info": "Glareshield. Cruise altitude or first cleared altitude. Click the rotary selector to arm, then check the FMA.",
               "label": "FGCP Altitude",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
@@ -239,6 +253,13 @@
               "id": "parking-brake-start",
               "info": "Captain side.",
               "label": "Parking Brake",
+              "tier": "normal"
+            },
+            {
+              "action": "Set",
+              "id": "flap-to-selector",
+              "info": "Center Pedestal. Dial the takeoff flap angle (for example 11). The trim readout updates from it.",
+              "label": "Flap T.O. Selector",
               "tier": "quick"
             },
             {
@@ -249,11 +270,11 @@
               "tier": "quick"
             },
             {
-              "action": "Set",
-              "id": "flap-to-selector",
-              "info": "Center Pedestal. Set when required.",
-              "label": "Flap T.O. Selector",
-              "tier": "full"
+              "action": "Open",
+              "id": "pneumatic-x-feed",
+              "info": "Center Pedestal. Both levers up. Routes APU air to both engine starters.",
+              "label": "Pneumatic X-Feed",
+              "tier": "quick"
             },
             {
               "action": "Off",
@@ -273,7 +294,15 @@
               "action": "SYS A or B",
               "id": "eng-ignition",
               "label": "ENG Ignition",
-              "tier": "normal"
+              "tier": "quick",
+              "info": "Overhead Panel."
+            },
+            {
+              "action": "Idle",
+              "id": "throttles",
+              "info": "Center Pedestal. Fully aft before the starter.",
+              "label": "Throttles",
+              "tier": "full"
             },
             {
               "action": "On",
@@ -291,7 +320,7 @@
             {
               "action": "On",
               "id": "beacon",
-              "info": "Glareshield. Anti-collision light.",
+              "info": "Overhead Panel. Anti-collision light.",
               "label": "Beacon",
               "tier": "normal"
             },
@@ -310,51 +339,51 @@
             {
               "action": "Start",
               "id": "engine-2",
-              "info": "Hold the ENG 2 start switch ON (mouse wheel). At 20% N2, fuel lever ON. At 40% N2, release the start switch.",
+              "info": "Hold the ENG 2 start switch ON (mouse wheel). R START VALVE OPEN shows on the warning panel. At 20% N2, fuel lever ON. At 40% N2 the generator comes on. Release the start switch once the engine settles at about 25% N1 and 55% N2.",
               "label": "Engine 2",
               "tier": "quick"
             },
             {
               "action": "Start",
               "id": "engine-1",
-              "info": "Same as engine 2. Fuel lever ON at 20% N2, release the start switch at 40% N2.",
+              "info": "Same as engine 2. L START VALVE OPEN shows. Fuel lever ON at 20% N2, release the start switch once stable at about 55% N2.",
               "label": "Engine 1",
               "tier": "quick"
             },
             {
               "action": "Off",
               "id": "apu-shutdown",
-              "info": "Overhead Panel. APU bus switches OFF, APU Air OFF, APU Master OFF.",
+              "info": "Overhead Panel. Start Pump OFF once both engines are running. Then APU bus switches OFF, APU Air OFF, APU Master OFF. The APU shuts down after a 60-second cooldown.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Auto",
               "id": "air-cond-restore",
-              "info": "Overhead Panel. Both Air Condition Supply switches AUTO.",
+              "info": "Overhead Panel. Left Air Condition Supply switch AUTO, wait a few seconds for air pressure to build, then the right one AUTO. Left OFF, the cabin does not pressurize in the climb.",
               "label": "Air Cond Supply",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Off",
               "id": "eng-ignition-2",
-              "info": "Or as required.",
+              "info": "Overhead Panel. Once both engines are running.",
               "label": "ENG Ignition",
-              "tier": "full"
+              "tier": "quick"
             },
             {
-              "action": "On",
+              "action": "Capt",
               "id": "pitot-static",
-              "info": "Overhead Panel.",
+              "info": "Overhead Panel. Meter selector and heater switch to CAPT. The HEATER CUR gauge shows the captain's pitot heater current.",
               "label": "Pitot/Static Heat",
               "tier": "normal"
             },
             {
               "action": "High",
               "id": "eng-hyd-pumps",
-              "info": "Main Panel. Both ENG HYD pump switches.",
+              "info": "Main Panel. Both ENG HYD pump switches. HI gives 3,000 psi; OFF gives no pressure. Hydraulic pressure about 3,000 psi.",
               "label": "ENG HYD Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Arm",
@@ -410,7 +439,7 @@
             {
               "action": "On",
               "id": "nose-lights",
-              "info": "Glareshield. Nose (taxi) lights.",
+              "info": "Overhead Panel. Nose (taxi) lights.",
               "label": "Nose Lights",
               "tier": "normal"
             },
@@ -478,34 +507,27 @@
               "id": "tcas-to",
               "info": "Center Pedestal.",
               "label": "ATC/TCAS",
-              "tier": "normal"
-            },
-            {
-              "action": "Arm",
-              "id": "autothrottle",
-              "info": "Glareshield. AUTO THROT switch.",
-              "label": "Autothrottle",
               "tier": "quick"
             },
             {
               "action": "On",
               "id": "wing-ldg-lights",
-              "info": "Glareshield.",
+              "info": "Overhead Panel.",
               "label": "Wing LDG Lights",
               "tier": "normal"
             },
             {
               "action": "Both",
               "id": "strobe-lights",
-              "info": "Glareshield. POS/Strobe switch.",
+              "info": "Overhead Panel. POS/Strobe switch.",
               "label": "POS/Strobe Lights",
               "tier": "normal"
             },
             {
               "action": "Verify",
               "id": "trc-verify",
-              "info": "TRC shows T.O. or TOFLX.",
-              "label": "TRC Mode",
+              "info": "TRP shows T.O. or TOFLX.",
+              "label": "TRP Mode",
               "tier": "quick"
             }
           ],
@@ -522,8 +544,15 @@
             {
               "action": "1.4 EPR",
               "id": "throttle-set",
-              "info": "Set 1.4 EPR, then press TOGA. Check the autothrottle advances the levers and T.O. thrust is set.",
+              "info": "Center Pedestal. Press TOGA, then hold the brakes and set 1.4 EPR.",
               "label": "Throttles",
+              "tier": "quick"
+            },
+            {
+              "action": "On",
+              "id": "autothrottle",
+              "info": "Glareshield. AUTO THROT switch, once the engines are stable at 1.4 EPR. The levers then move to takeoff thrust on their own.",
+              "label": "Autothrottle",
               "tier": "quick"
             },
             {
@@ -568,8 +597,8 @@
             {
               "action": "CL",
               "id": "trc-climb",
-              "info": "Verify or set the TRC CL button.",
-              "label": "TRC",
+              "info": "Verify or set the TRP CL button.",
+              "label": "TRP",
               "tier": "quick"
             },
             {
@@ -623,7 +652,7 @@
               "id": "aux-hyd-climb",
               "info": "Main Panel. AUX hydraulic and transfer pumps.",
               "label": "AUX HYD Pump",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Low",
@@ -645,9 +674,35 @@
               "info": "Main Panel. 1013/29.92 at transition altitude.",
               "label": "Altimeters",
               "tier": "normal"
+            },
+            {
+              "label": "ALT Selector",
+              "action": "Set Cruise",
+              "id": "alt-selector-cruise",
+              "info": "Glareshield. Once cleared, dial the cruise altitude and click the rotary selector to arm it, or the autopilot levels off at the first altitude set before takeoff. The armed altitude shows in orange on the FMA.",
+              "tier": "quick"
             }
           ],
           "title": "Climb"
+        },
+        {
+          "items": [
+            {
+              "action": "Retract",
+              "id": "wing-ldg-lights",
+              "info": "Overhead Panel.",
+              "label": "Wing LDG Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "Off",
+              "id": "nose-lights",
+              "info": "Overhead Panel.",
+              "label": "Nose Lights",
+              "tier": "normal"
+            }
+          ],
+          "title": "Passing 10,000 ft"
         }
       ],
       "id": "after-takeoff-climb",
@@ -660,7 +715,7 @@
             {
               "action": "CR",
               "id": "trc-cruise",
-              "label": "TRC",
+              "label": "TRP",
               "tier": "quick"
             },
             {
@@ -741,12 +796,12 @@
               "id": "alt-selector-desc",
               "info": "Glareshield. Select, but do not arm, the descent altitude or 3,000 ft.",
               "label": "ALT Selector",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
               "id": "nav-ils",
-              "info": "ILS frequency in both NAV radios.",
+              "info": "ILS frequency in both NAV radios. Set both COURSE knobs on the glareshield to the final approach course.",
               "label": "NAV 1 & 2 ILS",
               "tier": "quick"
             },
@@ -779,7 +834,7 @@
             {
               "action": "Initiate",
               "id": "descent-start",
-              "info": "Glareshield. With VNAV, verify the descent starts at TOD. Otherwise arm the altitude selector and select VS or IAS mode.",
+              "info": "Glareshield. Pull the ALT knob to arm the selected descent altitude. With VNAV, the descent starts at TOD; if it stays in VNAV LVL, press VNAV. Otherwise select VS or IAS mode.",
               "label": "Descent",
               "tier": "quick"
             },
@@ -800,7 +855,7 @@
             {
               "action": "On",
               "id": "landing-lights-desc",
-              "info": "Glareshield. Passing 10,000 ft.",
+              "info": "Overhead Panel. Passing 10,000 ft.",
               "label": "Landing Lights",
               "tier": "normal"
             },
@@ -840,7 +895,7 @@
               "action": "GA",
               "id": "trc-ga",
               "info": "About 25-20 NM out.",
-              "label": "TRC",
+              "label": "TRP",
               "tier": "normal"
             },
             {
@@ -851,15 +906,29 @@
               "tier": "normal"
             },
             {
+              "action": "Arm",
+              "id": "approach-mode",
+              "info": "Glareshield. VOR/LOC, then ILS once the localizer is tracked.",
+              "label": "Approach Mode",
+              "tier": "quick"
+            },
+            {
               "action": "Both",
               "id": "eng-ignition-app",
               "label": "ENG Ignition",
               "tier": "normal"
             },
             {
+              "action": "Down",
+              "id": "gear-down",
+              "info": "Main Panel. Below 250 kts, once the glideslope is captured and before the slats go out. Verify 3 green.",
+              "label": "Gear",
+              "tier": "quick"
+            },
+            {
               "action": "Extend",
               "id": "slats-extend",
-              "info": "Slow to Vman 0/EXT (2nd speed bug). Extend slats at Vman UP/RET (1st speed bug). About 18-15 NM out, flaps 15 at Vman 0/EXT, then slow to Vman 15/EXT (3rd speed bug).",
+              "info": "Center Pedestal. Slow below the flaps 0 speed from the landing data (for example 179 kts), then set flaps 0 so the slats extend. Slow to the flaps 15 speed (for example 155 kts), then set flaps 15.",
               "label": "Slats/Flaps",
               "tier": "quick"
             },
@@ -871,16 +940,9 @@
               "tier": "normal"
             },
             {
-              "action": "Down",
-              "id": "gear-down",
-              "info": "Main Panel. After GS capture. Slow to Vref (4th speed bug). Verify 3 green.",
-              "label": "Gear",
-              "tier": "quick"
-            },
-            {
-              "action": "Full",
+              "action": "28/40",
               "id": "flaps-landing",
-              "info": "28 or 40, as desired.",
+              "info": "Center Pedestal. With flaps 15 set, SPD selector to approach speed: Vref for the landing flap plus 5 kts (146 kts when the flaps 28 Vref is 141). Once slowed to it, flap lever to 28, or 40 if preferred.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -894,7 +956,7 @@
             {
               "action": "On",
               "id": "nose-lights-app",
-              "info": "Glareshield.",
+              "info": "Overhead Panel.",
               "label": "Nose Lights",
               "tier": "normal"
             },
@@ -919,21 +981,35 @@
             {
               "action": "Stable",
               "id": "stabilized-app",
-              "info": "Fully configured and stable on LOC and GS by 3 NM. At 3 NM the FMA shows SPD | AUT G/A | AUT LND | AUT LND.",
+              "info": "Fully configured and stable on LOC and GS by 3 NM. With autoland armed, the FMA changes to AUT G/A and AUT LND below 1,500 ft.",
               "label": "Final Approach",
+              "tier": "quick"
+            },
+            {
+              "action": "Disconnect",
+              "id": "autopilot",
+              "info": "Glareshield. By minimums unless autoland is armed.",
+              "label": "Autopilot",
+              "tier": "quick"
+            },
+            {
+              "action": "Off",
+              "id": "autothrottle",
+              "info": "Glareshield. AUTO THROT switch, together with the autopilot, for a manual landing.",
+              "label": "Autothrottle",
               "tier": "quick"
             },
             {
               "action": "Idle",
               "id": "throttle-idle",
-              "info": "Pull your hardware throttle to IDLE when flying with the autothrottle.",
-              "label": "Hardware Throttle",
-              "tier": "normal"
+              "info": "Center Pedestal. At 50 ft. If the autothrottle is still on, RETD flashes on the FMA. Pull the throttles, and any hardware throttle, to IDLE.",
+              "label": "Throttles",
+              "tier": "quick"
             },
             {
               "action": "Reverse",
               "id": "reverse-thrust",
-              "info": "After touchdown. Apply reverse thrust down to 80-60 knots.",
+              "info": "Throttles. After touchdown, apply reverse thrust down to 80-60 knots, then stow the reversers and bring the throttles to idle.",
               "label": "Reverse Thrust",
               "tier": "quick"
             },
@@ -958,21 +1034,21 @@
             {
               "action": "On",
               "id": "nose-lights-ldg",
-              "info": "Glareshield.",
+              "info": "Overhead Panel.",
               "label": "Nose Lights",
               "tier": "normal"
             },
             {
-              "action": "Off",
+              "action": "Retract",
               "id": "landing-lights-off",
-              "info": "Glareshield.",
+              "info": "Overhead Panel.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "POS",
               "id": "strobe-pos",
-              "info": "Glareshield. POS/Strobe switch.",
+              "info": "Overhead Panel. POS/Strobe switch.",
               "label": "POS/Strobe Lights",
               "tier": "normal"
             },
@@ -993,19 +1069,20 @@
               "action": "Disarm",
               "id": "spoilers-off",
               "label": "Spoilers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
-              "action": "15/EXT",
+              "action": "Up/Ret",
               "id": "flaps-after-ldg",
-              "label": "Flaps",
+              "info": "Center Pedestal. Once off the runway, retract the flaps and slats.",
+              "label": "Flaps/Slats",
               "tier": "normal"
             },
             {
               "action": "Off",
               "id": "eng-ignition-off",
               "label": "ENG Ignition",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Off",
@@ -1050,15 +1127,16 @@
             {
               "action": "Off",
               "id": "nose-lights-off",
-              "info": "Glareshield.",
+              "info": "Overhead Panel.",
               "label": "Nose Lights",
               "tier": "normal"
             },
             {
-              "action": "Up",
+              "action": "Verify Up",
               "id": "flaps-up",
+              "info": "Center Pedestal.",
               "label": "Flaps",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "On",
@@ -1091,9 +1169,9 @@
             {
               "action": "Off",
               "id": "fuel-pumps-off",
-              "info": "Overhead Panel. All pumps except right AFT, which feeds the APU.",
+              "info": "Overhead Panel. All pumps off. If the APU is running, leave the right AFT pump on, since it feeds the APU.",
               "label": "Fuel Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "On",
@@ -1105,7 +1183,7 @@
             {
               "action": "Off",
               "id": "beacon-off",
-              "info": "Glareshield. Anti-collision light.",
+              "info": "Overhead Panel. Anti-collision light.",
               "label": "Beacon",
               "tier": "normal"
             },
@@ -1152,7 +1230,7 @@
             {
               "action": "Off",
               "id": "pos-lights-off",
-              "info": "Glareshield. POS/Strobe switch.",
+              "info": "Overhead Panel. POS/Strobe switch.",
               "label": "POS/Strobe Lights",
               "tier": "normal"
             },
@@ -1185,7 +1263,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "Twin-jet airliner flown on EPR, with thrust ratings set on the TRC, automatic reserve thrust (ART) and an autoland-capable flight guidance panel.",
+  "description": "Twin-jet airliner flown on EPR, with a thrust rating panel (TRP), automatic reserve thrust (ART) and an autoland-capable flight guidance system.",
   "isNew": true,
   "manufacturer": "McDonnell Douglas",
   "model": "MD-82",

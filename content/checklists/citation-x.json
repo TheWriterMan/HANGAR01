@@ -7,9 +7,9 @@
             {
               "action": "Set",
               "id": "parking-brake",
-              "info": "Pedestal, parking brake handle. Pull to set, then check the parking brake indication on EICAS.",
+              "info": "Aft pedestal, parking brake handle. Pull up to set. Once EICAS has power, a cyan PARK BRAKE ON message confirms it.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Armed",
@@ -21,7 +21,7 @@
             {
               "action": "On",
               "id": "stby-power",
-              "info": "Main panel. Standby power. To test it first: hold TEST and check the green light, then ON and check the red light.",
+              "info": "Main panel. Standby power. To test it first: hold TEST and check the green light, then ON and check the amber light.",
               "label": "Stby Power",
               "tier": "normal"
             },
@@ -56,14 +56,14 @@
             {
               "action": "Align Then NAV",
               "id": "irs",
-              "info": "Pedestal, IRS controls. Set both to ALIGN, then NAV. Align time can be set in the FFX EFB.",
+              "info": "IRS controls. Set both to ALIGN, then NAV. Align time can be set in the FFX EFB.",
               "label": "IRS",
               "tier": "quick"
             },
             {
               "action": "Start",
               "id": "apu",
-              "info": "Right wall, APU switches. Starter Disengage NORMAL, APU Master ON, hold APU Test and check the APU warning lights (APU panel and right main panel), APU Generator ON, APU Bleed OFF, check at least 22 V DC, then Start switch to START. Wait for 101% RPM and check APU amps below 300 on the right main panel gauge.",
+              "info": "APU control panel, forward of the right circuit breaker panel. Check LH Fuel Boost NORM. Starter Disengage NORMAL, APU Master ON, push APU Test and check the APU warning lights, APU Generator ON, APU Bleed OFF, check at least 22 V DC. Hold the Start switch up to START until the APU RELAY ENGAGED light comes on; this can take up to 5 seconds, and the switch springs back to NORM. RELAY ENGAGED goes out before READY TO LOAD comes on. Then Load Shed NORM, and check APU amps below 300 on the right meter panel.",
               "label": "APU",
               "tier": "quick"
             },
@@ -155,13 +155,6 @@
               "tier": "normal"
             },
             {
-              "action": "As Required",
-              "id": "ats",
-              "info": "Main panel, ATS button. Off or armed. ATS can be enabled or disabled in the FFX EFB options.",
-              "label": "ATS",
-              "tier": "full"
-            },
-            {
               "action": "Closed",
               "id": "doors",
               "info": "Doors and windows closed and locked.",
@@ -196,7 +189,7 @@
             {
               "action": "Set",
               "id": "v-speeds",
-              "info": "PFD. Set and confirm V-speeds from the FMS takeoff data.",
+              "info": "PFD. Set and confirm V-speeds from the FMS takeoff data. They appear on the PFD once the flaps are set for takeoff.",
               "label": "V-Speeds",
               "tier": "normal"
             },
@@ -205,7 +198,7 @@
               "id": "pac-isol-valve",
               "info": "Main panel. Closed is vertical.",
               "label": "PAC Isol Valve",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Gnd Rec",
@@ -243,7 +236,7 @@
             {
               "action": "Idle",
               "id": "thrust-lever-r",
-              "info": "Pedestal. At 10% N2, click the right lever to IDLE. Verify ignition at about 33% N2 and starter disengage by about 57% N2.",
+              "info": "Pedestal. At 10% N2, click the right lever to IDLE. Ignition comes on at about 14% N2 and fuel at about 33% N2. The start ends by 57% N2, when the START and DISENGAGE lights go out.",
               "label": "Thrust Lever (R)",
               "tier": "quick"
             },
@@ -283,9 +276,16 @@
             {
               "action": "Check",
               "id": "hydraulic-panel",
-              "info": "Hyd B about 3,000 PSI. Hyd A pressure will fluctuate.",
+              "info": "EICAS > FUEL HYD page. Hyd A and B both about 3,000 PSI.",
               "label": "Hydraulic Pressure",
               "tier": "normal"
+            },
+            {
+              "action": "On",
+              "id": "generators",
+              "info": "DC power panel, left of the pedestal. LH and RH GEN switches to GEN. The GEN OFF L-R message clears.",
+              "label": "Generators",
+              "tier": "quick"
             },
             {
               "action": "Check",
@@ -322,11 +322,11 @@
               "tier": "full"
             },
             {
-              "action": "Norm",
+              "action": "Set Field Elev",
               "id": "pressurization",
-              "info": "Main panel. Leave all switches in NORM for fully automatic pressurization. Manual mode needs cabin altitude set for cruise and landing.",
+              "info": "Main panel. Set the landing field elevation and leave the switches in NORM. NORM schedules the cabin automatically and uses the landing field elevation for the descent. ALT SEL needs the target cabin altitude set by hand. MANUAL means working the outflow valves by hand, for when the automatic mode fails.",
               "label": "Pressurization",
-              "tier": "full"
+              "tier": "normal"
             }
           ],
           "title": "After Start Flow"
@@ -342,7 +342,7 @@
             {
               "action": "On",
               "id": "taxi-light",
-              "info": "Pedestal. Max taxi speed 20 to 30 kts, 5 kts in turns.",
+              "info": "Pedestal.",
               "label": "Taxi Lights",
               "tier": "normal"
             },
@@ -385,6 +385,13 @@
               "info": "FGCP. Meant to stay on all the time.",
               "label": "Mach Trim",
               "tier": "full"
+            },
+            {
+              "action": "Arm",
+              "id": "ats",
+              "info": "Main panel, ATS button. Push to arm it on the ground (amber light on the button). N1 TO then engages when you press TO/GA. ATS can be enabled or disabled in the FFX EFB options.",
+              "label": "ATS",
+              "tier": "normal"
             },
             {
               "action": "Preselect",
@@ -432,7 +439,7 @@
               "action": "TA/RA",
               "id": "radar-tcas",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "As Desired",
@@ -479,9 +486,9 @@
         {
           "items": [
             {
-              "action": "40% N1",
-              "id": "thrust-levers",
-              "info": "Pedestal. Hold the brakes and set 40% N1.",
+              "action": "TO/MC",
+              "id": "thrust-levers-to",
+              "info": "Pedestal. Hold the brakes and advance to the TO/MC detent. The FADEC mode indicator shows a green T/O. TO/MC thrust is limited to 5 minutes.",
               "label": "Thrust Levers",
               "tier": "quick"
             },
@@ -489,14 +496,8 @@
               "action": "Release",
               "id": "brakes",
               "label": "Brakes",
-              "tier": "quick"
-            },
-            {
-              "action": "TO/MC",
-              "id": "thrust-levers-to",
-              "info": "Pedestal. Advance to the TO/MC detent. If you use ATS, activate it now with the ATS button. TO/MC thrust is limited to 5 minutes.",
-              "label": "Thrust Levers",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Toe brakes. Release once TO/MC is set. On a rolling takeoff they can be released before setting thrust, but the runway needed is longer."
             },
             {
               "action": "At VR",
@@ -526,7 +527,7 @@
             {
               "action": "Set",
               "id": "fgcp-modes",
-              "info": "FGCP. At acceleration altitude, 1,000 ft AGL. LNAV for a GPS flight plan, VNAV + FLC for the climb.",
+              "info": "FGCP. LNAV for a GPS flight plan, VNAV + FLC for the climb.",
               "label": "FGCP Modes",
               "tier": "normal"
             },
@@ -547,14 +548,14 @@
             {
               "action": "CLB",
               "id": "thrust-levers",
-              "info": "Pedestal. CLB detent once flaps are up. Activate ATS now if you use it. 250 KIAS below 10,000 ft.",
+              "info": "Pedestal. CLB detent once flaps are up. The FMS default limit is 250 kts below 10,000 ft.",
               "label": "Thrust Levers",
               "tier": "quick"
             },
             {
               "action": "Off",
               "id": "taxi-lights",
-              "info": "Pedestal.",
+              "info": "Pedestal. The taxi lights already went out at liftoff, since weight-on-wheels switches keep them off in flight. This sets the switch off.",
               "label": "Taxi Lights",
               "tier": "normal"
             },
@@ -568,9 +569,9 @@
             {
               "action": "Off",
               "id": "apu-climb",
-              "info": "Right wall, APU switches. Shut down before FL310: APU Bleed OFF, Start switch STOP, APU Master OFF.",
+              "info": "APU control panel, forward of the right circuit breaker panel. Shut down before climbing above FL310: Start switch STOP, APU Bleed OFF, check READY TO LOAD off, APU Master OFF.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Initial Climb"
@@ -578,16 +579,16 @@
         {
           "items": [
             {
-              "action": "Off",
+              "action": "As Desired",
               "id": "exterior-lights-climb",
-              "info": "Pedestal. At 10,000 ft.",
+              "info": "Pedestal. Passing FL180.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "As Required",
               "id": "cabin-signs-climb",
-              "info": "At 10,000 ft.",
+              "info": "Passenger advisory lights.",
               "label": "Passenger Signs",
               "tier": "full"
             },
@@ -599,7 +600,7 @@
               "tier": "normal"
             }
           ],
-          "title": "Passing 10,000 ft"
+          "title": "Climb"
         }
       ],
       "id": "after-takeoff-climb",
@@ -633,7 +634,7 @@
             {
               "action": "Cross-Check",
               "id": "tod",
-              "info": "FMS PROG page 2/3 shows distance and time to TOD.",
+              "info": "FMS PERF > DESCENT page shows the time to TOD.",
               "label": "Top of Descent",
               "tier": "normal"
             },
@@ -664,7 +665,7 @@
             {
               "action": "Set",
               "id": "landing-data",
-              "info": "FMS. Latest 50 NM before TOD. Confirm runway and weather, set NAV > Approach and PERF > Landing. VREF and VAPP can also be set with the MFD softkeys.",
+              "info": "FMS. Confirm runway and weather, set NAV > Approach and PERF > Landing. VREF and VAPP can also be set with the MFD softkeys.",
               "label": "Landing Data",
               "tier": "normal"
             },
@@ -682,11 +683,11 @@
               "tier": "normal"
             },
             {
-              "action": "As Required",
+              "action": "Set Landing Elev",
               "id": "pressurization-desc",
-              "info": "Main panel. Leave all switches in NORM for fully automatic pressurization.",
+              "info": "Main panel. Check the landing field elevation is set for the destination. In ALT SEL, set the cabin altitude to the field elevation.",
               "label": "Pressurization",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Complete",
@@ -697,7 +698,7 @@
             {
               "action": "Initiate",
               "id": "descent",
-              "info": "At TOD. In VNAV the AP should switch to VPATH at TOD. Manage speed with the thrust levers, 0.80 / 300 / 250.",
+              "info": "At TOD. In VNAV the AP should switch to VPATH at TOD. Manage speed with the thrust levers. The FMS default limit is 250 kts below 10,000 ft.",
               "label": "Descent",
               "tier": "normal"
             },
@@ -720,13 +721,6 @@
         {
           "items": [
             {
-              "action": "Set QNH",
-              "id": "altimeters-appr",
-              "info": "At transition level, if it is below FL 100.",
-              "label": "Altimeters",
-              "tier": "full"
-            },
-            {
               "action": "Norm",
               "id": "ignition-appr",
               "info": "Main panel, LH and RH.",
@@ -747,22 +741,23 @@
               "tier": "normal"
             },
             {
-              "action": "Seat Belts",
+              "action": "Pass Safety",
               "id": "passenger-signs",
               "label": "Passenger Signs",
-              "tier": "normal"
+              "tier": "normal",
+              "info": "Passenger advisory lights."
             },
             {
               "action": "On",
               "id": "exterior-lights-appr",
-              "info": "Pedestal. At 10,000 ft.",
+              "info": "Pedestal. Passing FL180 on the descent.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "On",
               "id": "taxi-lights",
-              "info": "Pedestal.",
+              "info": "Pedestal. Weight-on-wheels switches keep the taxi lights off in flight, so they come on at touchdown.",
               "label": "Taxi Lights",
               "tier": "normal"
             },
@@ -774,9 +769,16 @@
               "tier": "normal"
             },
             {
+              "label": "Pressurization",
+              "action": "Zero Diff",
+              "id": "pressurization-appr",
+              "info": "Main panel. The cabin should reach zero differential pressure at touchdown.",
+              "tier": "full"
+            },
+            {
               "action": "As Required",
               "id": "apu-appr",
-              "info": "Right wall, APU switches. The APU can run in flight up to 31,000 ft.",
+              "info": "APU control panel, forward of the right circuit breaker panel. The APU can run in flight up to 31,000 ft.",
               "label": "APU",
               "tier": "full"
             }
@@ -788,7 +790,7 @@
             {
               "action": "Flaps 15",
               "id": "flaps-appr",
-              "info": "Pedestal. At 12 to 15 NM out, slow to 150 to 160 KIAS and select flaps 15 at 170 KIAS. Max 210 KIAS.",
+              "info": "Pedestal. After the initial approach fix or near the airport, slow below 210 KIAS and select flaps 15. Keep at least VREF + 20 KIAS with flaps 15.",
               "label": "Flaps",
               "tier": "quick"
             },
@@ -802,16 +804,23 @@
             {
               "action": "Down",
               "id": "gear-appr",
-              "info": "Main panel, landing gear handle. Latest 1,500 ft AGL on the glideslope. Check 3 green. Max 210 KIAS.",
+              "info": "Main panel, landing gear handle. Approaching the final approach fix, or one dot from glideslope intercept on an ILS. Max 210 KIAS. Check 3 green.",
               "label": "Gear",
               "tier": "quick"
             },
             {
               "action": "Full",
               "id": "flaps-landing",
-              "info": "Pedestal. Max 180 KIAS. Hold at least VREF + 10 KIAS. Be stable by 1,000 ft (IMC) or 500 ft (VMC).",
+              "info": "Pedestal. Below 180 KIAS, as the final descent begins. Then hold VREF to VREF + 10 KIAS.",
               "label": "Flaps",
               "tier": "quick"
+            },
+            {
+              "label": "Speed Brakes",
+              "action": "Retracted",
+              "id": "speed-brakes-appr",
+              "info": "Pedestal. Zero %, handle full forward.",
+              "tier": "full"
             },
             {
               "action": "Check",
@@ -833,7 +842,7 @@
             {
               "action": "Disengage",
               "id": "autopilot",
-              "info": "Latest 200 ft AGL. Cross the threshold at VREF.",
+              "info": "Off by 170 ft AGL on an ILS, 400 ft AGL on other approaches. Cross the threshold at VREF.",
               "label": "Autopilot",
               "tier": "quick"
             },
@@ -845,9 +854,9 @@
               "tier": "quick"
             },
             {
-              "action": "5° Pitch",
+              "action": "Slight",
               "id": "flare",
-              "info": "At 10 ft.",
+              "info": "Touch down on the main wheels.",
               "label": "Flare",
               "tier": "quick"
             },
@@ -859,9 +868,16 @@
               "tier": "quick"
             },
             {
+              "label": "Brakes",
+              "action": "Apply",
+              "id": "brakes",
+              "info": "Toe brakes. After the nosewheel is on the runway. Hold forward elevator pressure to keep it there.",
+              "tier": "quick"
+            },
+            {
               "action": "As Required",
               "id": "thrust-reversers",
-              "info": "Max 70 KIAS.",
+              "info": "Deploy after nosewheel contact. Idle reverse by 65 KIAS.",
               "label": "Thrust Reversers",
               "tier": "normal"
             }
@@ -881,13 +897,6 @@
               "id": "exterior-lights-al",
               "info": "Pedestal. After vacating the runway.",
               "label": "Landing Lights",
-              "tier": "normal"
-            },
-            {
-              "action": "On",
-              "id": "taxi-lights",
-              "info": "Pedestal. Max taxi speed 20 to 30 kts, 5 kts in turns.",
-              "label": "Taxi Lights",
               "tier": "normal"
             },
             {
@@ -1044,9 +1053,9 @@
             {
               "action": "Off",
               "id": "apu-shut",
-              "info": "Right wall, APU switches. APU Bleed OFF, Start switch STOP, APU Master OFF. Can stay running at the gate if desired.",
+              "info": "APU control panel, forward of the right circuit breaker panel. Start switch STOP, APU Bleed OFF, check READY TO LOAD off, APU Master OFF. Can stay running at the gate if desired.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Off",

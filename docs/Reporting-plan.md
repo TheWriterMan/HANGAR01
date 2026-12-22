@@ -2,7 +2,7 @@
 
 Reference doc for the contact form (Discord) and checklist issue reporting (GitHub issues, checked by a model, emailed to the inbox). **This system is fully implemented.**
 
-Shared code lives in `api/_lib/submission.ts` (IP, rate limit, Discord delivery, handler flow). Validation rules and length limits live in `src/utils/validation.ts` and are used by both the browser forms and the functions.
+Shared code lives in `api/_lib/submission.ts` (IP, rate limit, Discord delivery, handler flow), `api/_lib/github.ts` (issues) and `api/_lib/groq.ts` (the model check). `api/submit.ts` (Submit to HANGAR01 on My Hangar) follows the report flow: see [Overview](Overview.md#my-hangar-hangar). Validation rules and length limits live in `src/utils/validation.ts` and are used by both the browser forms and the functions.
 
 **Contact request flow:** method check → validation → honeypot → rate limit → webhook env check → Discord send → count towards rate limit.
 

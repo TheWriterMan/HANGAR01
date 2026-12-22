@@ -6,6 +6,7 @@ import App, { preloadAllRoutes } from './App';
 import { InitialChecklistContext } from './services/initialChecklist';
 import { getAircraftList } from './services/aircraft';
 import { getAllPosts } from './utils/posts';
+import { getEmergencyPages } from './services/emergency';
 import { BASE_URL } from './components/seo/SEO';
 import { Aircraft } from './types';
 
@@ -33,11 +34,30 @@ export async function render(url: string, checklist: Aircraft | null = null): Pr
   return html;
 }
 
+/**
+ * The page a My Hangar checklist (/hangar/:id) is served from: its loading state, which is also
+ * the first render at any id. vercel.json and the preview server rewrite /hangar/:id to it.
+ */
+export const LOCAL_CHECKLIST_SHELL = '/hangar/local';
+
 /** Every public route. Drafts are only in the bundle on dev previews, and stay out of the sitemap and feed. */
 export function getRoutes() {
   return {
     baseUrl: BASE_URL,
-    pages: ['/', '/aircraft', '/news', '/contact', '/changelog', '/about', '/privacy'],
+    pages: [
+      '/',
+      '/aircraft',
+      '/news',
+      '/contact',
+      '/changelog',
+      '/about',
+      '/privacy',
+      '/flight-school/emergency',
+    ],
+    /** Flight School's emergency pages, /flight-school/emergency/<id>. */
+    emergency: getEmergencyPages().map((p) => p.id),
+    /** Prerendered so they load with a 200, but noindex and never in the sitemap (My Hangar). */
+    noindexPages: ['/hangar', LOCAL_CHECKLIST_SHELL],
     aircraft: getAircraftList().map((ac) => ({
       slug: ac.slug,
       status: ac.status,

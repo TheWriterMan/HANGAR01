@@ -54,11 +54,13 @@ Checklists are written from reference material that is not part of the repo. Wor
 
 ### Metadata fields
 
-| Field       | Required | Values                                                                                                                                                                                                                              |
-| ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addon`     | Yes      | Developer name. Use `"Microsoft"` for default/bundled aircraft. Third-party examples: `"PMDG"`, `"FlyByWire"`, `"Milviz"`, `"FlightFX"`, `"Headwind"`, `"iniBuilds"`, `"Working Title"`, `"Black Square"`, `"Horizon Simulations"`. |
-| `flightsim` | Yes      | `"MSFS"` (currently the only supported sim).                                                                                                                                                                                        |
-| `simDepth`  | Yes      | `"Standard"` (basic default aircraft), `"High Fidelity"` (detailed systems but not full study-level), `"Study Level"` (accurate to real-world procedures, deep system modeling).                                                    |
+| Field            | Required | Values                                                                                                                                                                                                                              |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addon`          | Yes      | Developer name. Use `"Microsoft"` for default/bundled aircraft. Third-party examples: `"PMDG"`, `"FlyByWire"`, `"Milviz"`, `"FlightFX"`, `"Headwind"`, `"iniBuilds"`, `"Working Title"`, `"Black Square"`, `"Horizon Simulations"`. |
+| `flightsim`      | Yes      | `"MSFS"` (currently the only supported sim).                                                                                                                                                                                        |
+| `simDepth`       | Yes      | `"Standard"` (basic default aircraft), `"High Fidelity"` (detailed systems but not full study-level), `"Study Level"` (accurate to real-world procedures, deep system modeling).                                                    |
+| `imageCredit`    | No       | Credit for a photo that is not ours, shown in "About this checklist": `"<name>, <licence>, via Wikimedia Commons"` (add `, cropped` if you cropped it).                                                                             |
+| `imageCreditUrl` | No       | Link to the photo's source page.                                                                                                                                                                                                    |
 
 ### Phase
 
@@ -127,11 +129,19 @@ The dividing line: does skipping it break something? Quick. Does skipping it mak
 
 **Reference — what goes where:**
 
-| Tier   | Examples                                                                                                                                                                                                                                                                                                                             |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Quick  | Battery ON, APU START, ADIRU ON, Fuel Pumps ON, FMC PROGRAM, Trim SET, engine start sequence, Flaps SET FOR T/O, takeoff roll, approach config (flaps/gear/speed brake), Fuel Control CUTOFF, Battery OFF                                                                                                                            |
-| Normal | Lights (beacon, strobes, landing, NAV), signs (seat belts), Parking Brake SET, Altimeters SET QNH, Flight Director ON, Autopilot ON, ATIS/clearance, APU OFF after start, Engine Sync ON, Pressurization SET, Oxygen supply ON/OFF (for pressurized aircraft or operations above 12,500 ft)                                          |
-| Full   | All AS REQUIRED conditionals, initial-state verifies (Speed Brake DOWN, Throttles IDLE, Flap Lever AGREE), passive CHECK/VERIFY items, set-and-forget switches (yaw damper, bus tie, generator control, crossfeed, trim air, recirc fans), fire tests, recall checks, individual VERIFY UP/DOWN items after a procedure already done |
+| Tier   | Examples                                                                                                                                                                                                                                                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quick  | Battery ON, APU START, ADIRU ON, Fuel Pumps ON, FMC PROGRAM, Trim SET, engine start sequence, APU OFF after start, Parking Brake RELEASE, Transponder to its flight mode, Flaps SET FOR T/O, takeoff roll, approach config (flaps/gear/speed brake), Parking Brake SET at shutdown, Fuel Control CUTOFF, Battery OFF |
+| Normal | Lights (beacon, strobes, landing, NAV), signs (seat belts), Parking Brake SET before start, Altimeters SET QNH, Flight Director ON, Autopilot ON, ATIS/clearance, Engine Sync ON, Pressurization SET, Oxygen supply ON/OFF (for pressurized aircraft or operations above 12,500 ft)                                  |
+
+**Five Quick-mode rules (settled 4 Dec 2026, PRA-355).** They apply on every aircraft:
+
+- **Cruise altitude:** if Quick engages the autopilot, Quick also sets the altitude it climbs to before takeoff and the cruise altitude after it, so the climb doesn't stop at the first altitude.
+- **Parking brake:** Quick sets it at shutdown only. Setting it before start is Normal, and so is a set-and-release pair around a run-up; the release before taxi is Quick.
+- **Go-around:** still left out (see [What to skip](#what-to-skip)).
+- **APU:** the APU OFF after engine start (or after takeoff, where the APU stays on for takeoff) is Quick, so Quick never runs the APU all flight. If Quick restarts the APU after landing, its shutdown is Quick too.
+- **Transponder:** the item that puts the transponder in its flight mode (ALT, ON, AUTO or TA/RA) is Quick. Setting the code and returning it to STBY after landing stay Normal.
+  | Full | All AS REQUIRED conditionals, initial-state verifies (Speed Brake DOWN, Throttles IDLE, Flap Lever AGREE), passive CHECK/VERIFY items, set-and-forget switches (yaw damper, bus tie, generator control, crossfeed, trim air, recirc fans), fire tests, recall checks, individual VERIFY UP/DOWN items after a procedure already done |
 
 ---
 
@@ -156,7 +166,7 @@ Common phases and their IDs:
 
 ### Merge thin phases
 
-The frontend hides any phase that drops below `PHASE_MIN_ITEMS` (currently 4) items _after tier filtering_ — see `src/utils/checklist.ts`. A phase padded with filler to look complete simply vanishes in Quick/Normal mode, so padding buys nothing. When a split produces a phase too thin to stand on its own, merge it into a neighbor:
+The frontend hides a phase only when no item in it is visible in the current mode (`PHASE_MIN_ITEMS` is 1 in `src/utils/checklist.ts`; until 13 Nov 2026 it was 4, which hid essential Quick items on 27 aircraft). A phase with one or two items in Quick still shows, but reads thin, and padding it with filler is never the answer. When a split produces a phase too thin to stand on its own, merge it into a neighbor:
 
 - Engine Start absorbs Before Start → first group "Pre-Start Flow"
 - Before Takeoff absorbs Taxi → first group "Taxi Flow", then "Lineup"
@@ -358,13 +368,41 @@ For items that appear identically across many aircraft (Parking Brake, Beacon, N
 Always omit regardless of source:
 
 - Walkaround / exterior inspection items
-- Emergency and abnormal procedures
+- Emergency and abnormal procedures (they get their own pages in Flight School: see [Emergency procedures](#emergency-procedures))
 - Go-around procedures (see Issue #62 for future consideration)
 - Speed / weight / flap reference tables
 - Conditional procedures (icing, cold weather, grass runways)
 - Items not modeled in the sim
 - Addon-specific setup pages (PMDG OPTIONS, Newsky tracker, replay tools)
 - EFB workflows as standalone items (fold into info bubbles instead)
+
+---
+
+## Emergency procedures
+
+Emergency pages live in Flight School, not in the aircraft checklists: `content/emergency/<id>.json`, shown at `/flight-school/emergency/<id>` and listed at `/flight-school/emergency`. Normal checklists still leave emergency and abnormal procedures out (see [What to skip](#what-to-skip)). The shape is `EmergencyPageData` in `src/types.ts`, and `scripts/validate-checklists.mjs` checks it.
+
+A page covers one failure on one aircraft, in this order, because picking the right checklist is where real crews go wrong (Boeing's 2003 review of its QRH):
+
+1. **Which checklist?** (`recognition`): the symptoms that tell the candidate checklists apart. A checklist the page doesn't cover can still be an entry (`procedureId: null`), with its memory items, so it can be told apart.
+2. **Set up the failure** (`simSetup`): how to trigger it in the add-on's own failures menu, with an easy first scenario and a realistic one.
+3. **The checklists** (`procedures`).
+4. **After the checklist** (`followUp`, `landingNotes`).
+5. **Sources** (`sources`), numbered on the page.
+
+Three additions to the normal item format, for emergency pages only:
+
+- **Memory flag.** `"memory": true` on the items done from memory. They open the procedure and are shown apart under "Memory items". An "if" branch made only of memory items (a second fire bottle) belongs with them; a memory item never comes after a read-and-do step.
+- **Condition and objective.** Each procedure has `condition` (when it applies, as the QRH states it) and `objective` (what it achieves), shown above the steps. When the source gives no objective, write a summary of the steps and say so in `objectiveNote`.
+- **Branches.** An "if" step is `{ "id", "if": "<condition>", "steps": [...], "otherwise": [...] }`; `otherwise` is optional. Branches can nest. Item ids are unique within the procedure, branches included.
+
+Other rules:
+
+- **Every step has a source.** `sources` lists ids from the page's `sources`. Use the add-on's own documentation where it gives the procedure, otherwise public training material named on the page; mark unofficial copies `"official": false`. Don't add a step no source gives.
+- **Say it's a sim procedure.** `disclaimer` says the steps come from the listed sources, not an operator's QRH, and that memory items differ between airlines. Where sources disagree, follow the most widely published version and note the choice in the commit.
+- **No tiers and no minimum length.** Emergency procedures are read whole; a short one stays short.
+- **Ticks are not saved.** They last until the page is left.
+- Labels, actions and info bubbles follow the rules above. "Confirm" items keep the word in the action: `CONFIRM, CLOSE`.
 
 ---
 

@@ -17,6 +17,13 @@
               "tier": "full"
             },
             {
+              "action": "STBY",
+              "id": "passenger-oxygen",
+              "info": "Overhead Panel, guarded switch next to OXYGEN. Set to STBY before turning OXYGEN on, or the passenger masks drop.",
+              "label": "Passenger Oxygen",
+              "tier": "full"
+            },
+            {
               "action": "ON",
               "id": "oxygen-master-switch",
               "info": "Overhead Panel. Activates the oxygen supply for the cabin in case of depressurization.",
@@ -26,35 +33,35 @@
             {
               "action": "OFF",
               "id": "exterior-lights",
-              "info": "Overhead Panel. Controls navigation, strobe, and landing lights.",
+              "info": "Upper Panel. Controls navigation, strobe, and landing lights.",
               "label": "Exterior Lights",
               "tier": "normal"
             },
             {
               "action": "DOWN",
               "id": "crash-lever",
-              "info": "Left Electrical Panel. Acts as a master kill switch to shut down all electrical power in an emergency.",
+              "info": "Upper Panel, center. Lowering it cuts the battery bus and turns the SOURCE and GENERATOR selectors off.",
               "label": "Crash Lever",
               "tier": "quick"
             },
             {
               "action": "OFF",
               "id": "starter",
-              "info": "Left Pilot Console. Engages the starter motor to begin engine rotation.",
+              "info": "Upper Panel, engine start switches. Engages the starter motor to begin engine rotation.",
               "label": "Starter",
               "tier": "normal"
             },
             {
               "action": "AUTO",
               "id": "ignition",
-              "info": "Left Pilot Console. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
+              "info": "Upper Panel, engine start switches. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
               "label": "Ignition",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "aux-boost-pump",
-              "info": "Left Pilot Console. Provides backup fuel pressure during critical phases of flight.",
+              "info": "Upper Panel, FUEL panel. Provides backup fuel pressure during critical phases of flight.",
               "label": "Aux Boost Pump",
               "tier": "normal"
             }
@@ -66,42 +73,42 @@
             {
               "action": "MAN",
               "id": "fuel-selector",
-              "info": "Left Pilot Console. Switches the fuel system to manual tank selection.",
+              "info": "Upper Panel, FUEL panel. Switches the fuel system to manual tank selection.",
               "label": "Fuel Selector",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "ap-trims",
-              "info": "Left Pilot Console. Provides master electrical power to the autopilot and electric trim systems.",
+              "info": "Upper Panel. Provides master electrical power to the autopilot and electric trim systems.",
               "label": "AP / Trims",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "air-conditioning",
-              "info": "Left Pilot Console. Controls the cabin cooling and climate system.",
+              "info": "A/C panel, left of the left control wheel. Controls the cabin cooling and climate system.",
               "label": "Air Conditioning",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "normal"
             },
             {
               "action": "SET",
               "id": "parking-brake",
-              "info": "Center Pedestal. Prevents the aircraft from rolling during prep.",
+              "info": "Pilot's side lower instrument panel. Prevents the aircraft from rolling during prep. Press the toe brakes before turning the knob to ON, or the brakes are not set.",
               "label": "Parking Brake",
               "tier": "normal"
             },
@@ -115,7 +122,7 @@
             {
               "action": "OFF",
               "id": "bleed",
-              "info": "Left Pilot Console. Taps hot air from the engine for cabin pressurization and heating.",
+              "info": "PRESSURIZATION panel, right of the left control wheel. Taps hot air from the engine for cabin pressurization and heating.",
               "label": "Bleed",
               "tier": "normal"
             }
@@ -124,6 +131,13 @@
         },
         {
           "items": [
+            {
+              "action": "FULL BACK",
+              "id": "man-ovrd",
+              "info": "Center Pedestal. The emergency fuel lever. Keep it notched fully back, or the engine can over-temperature at start.",
+              "label": "MAN OVRD",
+              "tier": "full"
+            },
             {
               "action": "CUTOFF",
               "id": "throttle",
@@ -159,7 +173,7 @@
             {
               "action": "UP",
               "id": "crash-lever",
-              "info": "Left Electrical Panel. Acts as a master kill switch to shut down all electrical power in an emergency.",
+              "info": "Upper Panel, center. Lowering it cuts the battery bus and turns the SOURCE and GENERATOR selectors off.",
               "label": "Crash Lever",
               "tier": "quick"
             },
@@ -172,29 +186,22 @@
             {
               "action": "BAT OR GPU",
               "id": "source",
-              "info": "Left Electrical Panel. Selects the primary power source, typically the battery or a Ground Power Unit (GPU).",
+              "info": "Upper Panel. Selects the primary power source, typically the battery or a Ground Power Unit (GPU).",
               "label": "Source",
               "tier": "quick"
             },
             {
               "action": "MAIN",
               "id": "generator",
-              "info": "Left Electrical Panel. Selects the main or standby generator to power the electrical buses.",
+              "info": "Upper Panel. Selects the main or standby generator to power the electrical buses.",
               "label": "Generator",
               "tier": "quick"
             },
             {
-              "action": "TEST",
+              "action": "PRESS",
               "id": "audio-alarms",
-              "info": "Main Instrument Panel. Tests the aural warning system.",
-              "label": "Audio Alarms",
-              "tier": "full"
-            },
-            {
-              "action": "TEST",
-              "id": "de-ice-lights",
-              "info": "Overhead Panel. Illuminates the wings to check for ice accumulation at night.",
-              "label": "De-Ice Lights",
+              "info": "Upper Panel. Tests the aural warnings, the DE ICE SYSTEM lights and the stick shaker.",
+              "label": "TEST Button",
               "tier": "full"
             },
             {
@@ -240,7 +247,7 @@
             {
               "action": "CHECK",
               "id": "voltage",
-              "info": "MFD. Ensures the battery has sufficient voltage for a safe engine start.",
+              "info": "MFD. Battery above 24.5 V, or about 28 V on ground power.",
               "label": "Voltage",
               "tier": "normal"
             },
@@ -263,16 +270,23 @@
         {
           "items": [
             {
+              "action": "ON",
+              "id": "strobes",
+              "info": "Upper Panel, EXT LIGHTS. On before start so people outside know the engine is about to run.",
+              "label": "Strobes",
+              "tier": "normal"
+            },
+            {
               "action": "AUTO",
               "id": "ignition",
-              "info": "Left Pilot Console. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
+              "info": "Upper Panel, engine start switches. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
               "label": "Ignition",
               "tier": "quick"
             },
             {
               "action": "ON",
               "id": "aux-boost-pump",
-              "info": "Left Pilot Console. Provides backup fuel pressure during critical phases of flight.",
+              "info": "Upper Panel, FUEL panel. Provides backup fuel pressure during critical phases of flight.",
               "label": "Aux Boost Pump",
               "tier": "quick"
             },
@@ -292,21 +306,21 @@
             {
               "action": "ON",
               "id": "starter",
-              "info": "Left Pilot Console. Engages the starter motor to begin engine rotation.",
+              "info": "Upper Panel, engine start switches. Set to ON for 2 seconds, then back to OFF. The start then runs on its own.",
               "label": "Starter",
               "tier": "quick"
             },
             {
               "action": "LO-IDLE",
               "id": "ng-13-throttle",
-              "info": "Center Pedestal. Introduces fuel into the engine once the gas generator speed (Ng) reaches 13 percent.",
+              "info": "Center Pedestal. Introduces fuel once Ng reaches about 13%. Then watch ITT, Ng, oil temperature and pressure. ITT limits: 870°C for 20 seconds, 1000°C for 5 seconds. Ng must pass 30% within 30 seconds and 50% within 1 minute.",
               "label": "Ng 13%: Throttle",
               "tier": "quick"
             },
             {
               "action": "CHECK",
               "id": "auto-starter-off",
-              "info": "MFD. Confirms the starter has automatically disengaged after a successful start.",
+              "info": "MFD. The starter should switch off by itself once Ng passes 50%, within 1 minute.",
               "label": "Auto Starter Off",
               "tier": "normal"
             }
@@ -315,6 +329,20 @@
         },
         {
           "items": [
+            {
+              "action": "BATT",
+              "id": "source",
+              "info": "Upper Panel. Only after a start on ground power: back to BATT before the GPU is removed.",
+              "label": "Source",
+              "tier": "full"
+            },
+            {
+              "action": "DISCONNECT",
+              "id": "gpu",
+              "info": "Outside, left side of the fuselage. Only after a start on ground power. GPU DOOR should go out on the CAS.",
+              "label": "GPU",
+              "tier": "full"
+            },
             {
               "action": "FLIGHT IDLE",
               "id": "throttle",
@@ -339,42 +367,42 @@
             {
               "action": "AUTO",
               "id": "aux-boost-pump-2",
-              "info": "Left Pilot Console. Provides backup fuel pressure during critical phases of flight.",
+              "info": "Upper Panel, FUEL panel. Provides backup fuel pressure during critical phases of flight.",
               "label": "Aux Boost Pump",
               "tier": "quick"
             },
             {
               "action": "AUTO",
               "id": "fuel-selector",
-              "info": "Left Pilot Console. The system automatically switches between left and right fuel tanks to keep the aircraft balanced.",
+              "info": "Upper Panel, FUEL panel. The system automatically switches between left and right fuel tanks to keep the aircraft balanced.",
               "label": "Fuel Selector",
-              "tier": "quick"
-            },
-            {
-              "action": "ON",
-              "id": "ap-trims",
-              "info": "Left Pilot Console. Provides master electrical power to the autopilot and electric trim systems.",
-              "label": "AP / Trims",
               "tier": "quick"
             },
             {
               "action": "TEST",
               "id": "fuel-sel-shift-button",
-              "info": "Left Pilot Console. Press the Fuel Sel Shift button to verify it cycles the automatic fuel selector between tanks. Confirms the auto-switching mechanism works before flight.",
+              "info": "Upper Panel, FUEL panel. Press the SHIFT button to verify it cycles the automatic fuel selector between tanks. Confirms the auto-switching mechanism works before flight.",
               "label": "Fuel Sel Shift Button",
               "tier": "full"
             },
             {
-              "action": "ST-BY / TEST",
+              "action": "ON",
+              "id": "ap-trims",
+              "info": "Upper Panel. Provides master electrical power to the autopilot and electric trim systems.",
+              "label": "AP / Trims",
+              "tier": "quick"
+            },
+            {
+              "action": "ST-BY",
               "id": "generator-test",
-              "info": "Left Electrical Panel. Move generator switch to ST-BY, then TEST. Verify the standby generator powers the buses correctly before returning to MAIN.",
-              "label": "Generator",
+              "info": "Upper Panel, GENERATOR selector (MAIN, ST-BY, OFF). Keep BLEED OFF to unload the generator, check MAIN and read the amps and volts. Only when the main load is below 80 amps, turn to ST-BY and check amps and volts. If the standby voltage is low (close to 27 V), press GENERATOR RESET ST-BY and check the voltage is back in the green.",
+              "label": "Generator Test",
               "tier": "full"
             },
             {
               "action": "MAIN",
               "id": "generator-main",
-              "info": "Left Electrical Panel. Return generator switch to MAIN after the standby test completes. Confirms normal operation is restored.",
+              "info": "Upper Panel. Back to MAIN after the standby test.",
               "label": "Generator",
               "tier": "full"
             },
@@ -388,7 +416,7 @@
             {
               "action": "AUTO",
               "id": "bleed",
-              "info": "Left Pilot Console. Taps hot air from the engine for cabin pressurization and heating.",
+              "info": "PRESSURIZATION panel, right of the left control wheel. Taps hot air from the engine for cabin pressurization and heating.",
               "label": "Bleed",
               "tier": "normal"
             }
@@ -434,14 +462,14 @@
             {
               "action": "TEST",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "ON",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "normal"
             }
@@ -460,7 +488,7 @@
             {
               "action": "TEST",
               "id": "trims",
-              "info": "Center Pedestal / Yoke. Ensures pitch, roll, and yaw trims are set correctly for takeoff.",
+              "info": "Center Pedestal / Yoke. Runs the pitch, roll and yaw trims to check each one moves.",
               "label": "Trims",
               "tier": "full"
             },
@@ -491,6 +519,20 @@
               "info": "MFD. The Crew Alerting System displays warnings, cautions, and advisory messages.",
               "label": "CAS",
               "tier": "normal"
+            },
+            {
+              "action": "ON",
+              "id": "taxi-lights",
+              "info": "Upper Panel, EXT LIGHTS. Set the OFF/TAXI/LDG switch to TAXI. The lights are in the winglet leading edges.",
+              "label": "Taxi Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "parking-brake",
+              "info": "Pilot's side lower instrument panel. Press the toe brakes, then turn the knob to OFF. PARK BRAKE should go out on the CAS at the same time.",
+              "label": "Parking Brake",
+              "tier": "quick"
             }
           ],
           "title": "Taxi Flow"
@@ -506,58 +548,65 @@
             {
               "action": "ON",
               "id": "landing-lights",
-              "info": "Overhead Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
+              "info": "Upper Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "ON",
+              "id": "nav-lights",
+              "info": "Upper Panel, EXT LIGHTS. Position lights in the winglets and tail cone.",
+              "label": "NAV Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "ON",
               "id": "strobes",
-              "info": "Overhead Panel. Bright flashing lights that make the aircraft highly visible to other traffic.",
+              "info": "Upper Panel. Bright flashing lights that make the aircraft highly visible to other traffic.",
               "label": "Strobes",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "ignition",
-              "info": "Left Pilot Console. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
+              "info": "Upper Panel, engine start switches. Controls the igniters that light the fuel-air mixture in the engine combustion chamber.",
               "label": "Ignition",
               "tier": "full"
             },
             {
               "action": "AUTO",
               "id": "aux-boost-pump",
-              "info": "Left Pilot Console. Provides backup fuel pressure during critical phases of flight.",
+              "info": "Upper Panel, FUEL panel. Provides backup fuel pressure during critical phases of flight.",
               "label": "Aux Boost Pump",
               "tier": "normal"
             },
             {
               "action": "AUTO",
               "id": "fuel-selector",
-              "info": "Left Pilot Console. The system automatically switches between left and right fuel tanks to keep the aircraft balanced.",
+              "info": "Upper Panel, FUEL panel. The system automatically switches between left and right fuel tanks to keep the aircraft balanced.",
               "label": "Fuel Selector",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "ON",
               "id": "pitot-l-r-stall-htr",
-              "info": "Left Pilot Console. Heats the pitot tubes and stall warning vane to prevent ice blockage.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Heats the pitot tubes and stall warning vane to prevent ice blockage.",
               "label": "Pitot L/R & Stall Htr",
               "tier": "normal"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "ON",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Stays ON for takeoff. It is already on from taxi, so check it is still on.",
               "label": "Inertial Separator",
-              "tier": "full"
+              "tier": "normal"
             }
           ],
           "title": "Lineup"
@@ -581,7 +630,7 @@
             {
               "action": "AUTO",
               "id": "bleed",
-              "info": "Left Pilot Console. Taps hot air from the engine for cabin pressurization and heating.",
+              "info": "PRESSURIZATION panel, right of the left control wheel. Taps hot air from the engine for cabin pressurization and heating.",
               "label": "Bleed",
               "tier": "normal"
             },
@@ -591,6 +640,13 @@
               "info": "MFD. Confirms fuel quantity and balance before takeoff.",
               "label": "Fuel Gauges",
               "tier": "normal"
+            },
+            {
+              "action": "BELOW 50 A",
+              "id": "battery-amps",
+              "info": "MFD. A high charge just after a start on the battery is normal. If it stays above 50 amps, do not take off: the battery or the generator may have failed.",
+              "label": "Battery Amps",
+              "tier": "full"
             },
             {
               "action": "CHECK",
@@ -633,18 +689,11 @@
               "tier": "quick"
             },
             {
-              "action": "SET",
+              "action": "ALT",
               "id": "transponder",
-              "info": "GTC. Sends aircraft identification and altitude data to Air Traffic Control.",
+              "info": "GTC, Transponder screen. Set the squawk code and select ALT. ALT shows white on the ground and turns green once airborne, when altitude reporting starts.",
               "label": "Transponder",
-              "tier": "normal"
-            },
-            {
-              "action": "SET",
-              "id": "ap-nav",
-              "info": "Autopilot Panel. Arms the navigation mode to follow the flight plan.",
-              "label": "AP NAV",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Departure Setting"
@@ -658,17 +707,17 @@
         {
           "items": [
             {
-              "action": "RELEASED",
-              "id": "brakes",
-              "info": "Rudder Pedals. Tests the toe brakes to ensure stopping capability.",
-              "label": "Brakes",
-              "tier": "quick"
-            },
-            {
               "action": "GREEN SECTOR",
               "id": "prop-speed",
               "info": "MFD. Verify propeller RPM is in the green arc before advancing power. A prop out of the green sector before takeoff can cause excessive vibration and engine stress at full torque.",
               "label": "Prop Speed",
+              "tier": "quick"
+            },
+            {
+              "action": "RELEASED",
+              "id": "brakes",
+              "info": "Rudder Pedals. Release the toe brakes. Torque sits around 40-60% before release, and 100% is set after it.",
+              "label": "Brakes",
               "tier": "quick"
             },
             {
@@ -681,21 +730,21 @@
             {
               "action": "90 KIAS",
               "id": "rotate",
-              "info": "Control Yoke. The speed at which the pilot gently pulls back to lift the nose off the runway.",
+              "info": "Control Yoke. Pull back gently at 90 KIAS and hold about 10° nose up.",
               "label": "Rotate",
               "tier": "quick"
             },
             {
               "action": "GEAR UP",
               "id": "positive-climb",
-              "info": "PFD. Confirms the aircraft is actively gaining altitude before retracting the landing gear.",
+              "info": "PFD. Once vertical speed is positive, tap the brakes briefly, then raise the gear below 150 KIAS. The amber light flashes while the gear pump runs and goes out when all three gear are up.",
               "label": "Positive Climb",
               "tier": "quick"
             },
             {
               "action": "FLAPS UP",
               "id": "ias-115-kts",
-              "info": "PFD. Ensures the aircraft has enough speed to safely retract the flaps.",
+              "info": "PFD. Flaps up above 115 KIAS, then climb at 124 KIAS. When climbing at 100 KIAS for best angle, keep the flaps at TO until 500 ft above the ground.",
               "label": "IAS > 115 Kts",
               "tier": "quick"
             }
@@ -711,24 +760,31 @@
         {
           "items": [
             {
-              "action": "UP",
+              "action": "CHECK UP",
               "id": "landing-gear",
               "info": "Main Instrument Panel. Controls the raising and lowering of the landing gear.",
               "label": "Landing Gear",
-              "tier": "quick"
+              "tier": "full"
             },
             {
-              "action": "UP",
+              "action": "CHECK UP",
               "id": "flaps",
               "info": "Center Pedestal. Sets the trailing edge flaps for takeoff or landing.",
               "label": "Flaps",
-              "tier": "quick"
+              "tier": "full"
             },
             {
               "action": "CHECK",
               "id": "torque-max-100",
               "info": "MFD. Ensures engine power does not exceed its structural limits.",
               "label": "Torque Max 100%",
+              "tier": "normal"
+            },
+            {
+              "action": "124 KIAS",
+              "id": "climb-airspeed",
+              "info": "PFD, airspeed tape. Best rate of climb speed with gear and flaps up.",
+              "label": "Climb Airspeed",
               "tier": "normal"
             },
             {
@@ -748,14 +804,14 @@
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "AS REQUIRED",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "full"
             }
@@ -772,16 +828,16 @@
               "tier": "normal"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "STD",
               "id": "altimeters",
-              "info": "PFD. Sets the local barometric pressure so the altimeter reads the correct altitude.",
+              "info": "Central instrument panel, BARO knob. Set standard pressure (1013 hPa / 29.92 inHg) passing the transition altitude.",
               "label": "Altimeters",
               "tier": "normal"
             },
             {
-              "action": "CHECK",
+              "action": "ON",
               "id": "autopilot",
-              "info": "Autopilot Panel. Engages the autopilot to follow the flight director.",
+              "info": "AFCS control unit, above the MFD. Engage the autopilot and check the yaw damper is on.",
               "label": "Autopilot",
               "tier": "normal"
             },
@@ -802,21 +858,21 @@
             {
               "action": "CHECK",
               "id": "fuel-gauges",
-              "info": "MFD. Confirms fuel quantity and balance before takeoff.",
+              "info": "MFD. Checks fuel quantity and the imbalance between tanks.",
               "label": "Fuel Gauges",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems-2",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "AS REQUIRED",
               "id": "landing-lights",
-              "info": "Overhead Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
+              "info": "Upper Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
               "label": "Landing Lights",
               "tier": "full"
             },
@@ -855,43 +911,50 @@
             {
               "action": "CHECK",
               "id": "torque-itt-ng",
-              "info": "MFD. Monitors engine gauges to ensure they remain within safe operating limits during climb.",
+              "info": "MFD. Set torque from the engine operation tables or the cruise index on the PFDs, and keep torque, ITT and Ng within limits.",
               "label": "Torque / ITT / Ng",
               "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "pressurization",
-              "info": "MFD. Confirms the cabin is pressurizing normally as the aircraft climbs.",
+              "info": "MFD. Confirms the cabin pressure is holding normally.",
               "label": "Pressurization",
               "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "fuel-gauges",
-              "info": "MFD. Confirms fuel quantity and balance before takeoff.",
+              "info": "MFD. Checks fuel used, fuel expected at destination, the automatic tank change and the imbalance (15 USG max).",
               "label": "Fuel Gauges",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "AS REQUIRED",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "full"
             },
             {
               "action": "OFF",
               "id": "landing-lights",
-              "info": "Overhead Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
+              "info": "Upper Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
               "label": "Landing Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "COMPUTE",
+              "id": "top-of-descent",
+              "info": "MFD. Work out where to start the descent for the arrival.",
+              "label": "Top of Descent",
               "tier": "normal"
             }
           ],
@@ -921,7 +984,7 @@
             {
               "action": "CHECK",
               "id": "pressurization",
-              "info": "MFD. Confirms the cabin is pressurizing normally as the aircraft climbs.",
+              "info": "MFD. Confirms the cabin pressure is following the descent normally.",
               "label": "Pressurization",
               "tier": "normal"
             },
@@ -935,21 +998,21 @@
             {
               "action": "CHECK",
               "id": "fuel-gauges",
-              "info": "MFD. Confirms fuel quantity and balance before takeoff.",
+              "info": "MFD. Checks fuel quantity and the imbalance between tanks.",
               "label": "Fuel Gauges",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "AS REQUIRED",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "full"
             }
@@ -988,28 +1051,28 @@
             {
               "action": "CHECK",
               "id": "pressurization",
-              "info": "MFD. Confirms the cabin is pressurizing normally as the aircraft climbs.",
+              "info": "MFD. Confirms the cabin pressure is following the descent normally.",
               "label": "Pressurization",
               "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "fuel-gauges",
-              "info": "MFD. Confirms fuel quantity and balance before takeoff.",
+              "info": "MFD. Checks fuel quantity and the imbalance between tanks.",
               "label": "Fuel Gauges",
               "tier": "normal"
             },
             {
               "action": "AS REQUIRED",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
               "tier": "full"
             },
             {
               "action": "ON",
               "id": "landing-lights",
-              "info": "Overhead Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
+              "info": "Upper Panel. On below FL100.",
               "label": "Landing Lights",
               "tier": "normal"
             }
@@ -1021,35 +1084,35 @@
             {
               "action": "ON",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "normal"
             },
             {
               "action": "DOWN",
               "id": "landing-gear",
-              "info": "Main Instrument Panel. Controls the raising and lowering of the landing gear.",
+              "info": "Main Instrument Panel. Below 178 KIAS. Check three green, and the amber light and GEAR UNSAFE off.",
               "label": "Landing Gear",
               "tier": "quick"
             },
             {
               "action": "T/O",
               "id": "flaps",
-              "info": "Center Pedestal. Sets the trailing edge flaps for takeoff or landing.",
+              "info": "Center Pedestal. Below 178 KIAS.",
               "label": "Flaps",
               "tier": "quick"
             },
             {
               "action": "LDG",
               "id": "flaps-2",
-              "info": "Center Pedestal. Sets the trailing edge flaps for takeoff or landing.",
+              "info": "Center Pedestal. Below 122 KIAS on short final (about 500 ft). Fly 85 KIAS without the autopilot, a little above 85 KIAS with it. On a coupled ILS in APR mode, set LDG before the outer marker.",
               "label": "Flaps",
               "tier": "quick"
             },
             {
               "action": "OFF",
               "id": "ap-yaw-damper",
-              "info": "Autopilot Panel. Disengages the autopilot and yaw damper for manual landing.",
+              "info": "Control wheel, AP/TRIM DISC button. Disconnect before 200 ft. The rudder pedals need less effort with the yaw damper off, which helps in a crosswind.",
               "label": "AP / Yaw Damper",
               "tier": "quick"
             }
@@ -1065,30 +1128,83 @@
         {
           "items": [
             {
+              "action": "FLIGHT IDLE",
+              "id": "throttle",
+              "info": "Center Pedestal. Reduce power smoothly in the flare. Pulling to idle quickly can make the aircraft drop. Touch down on the main wheels first.",
+              "label": "Throttle",
+              "tier": "quick"
+            },
+            {
+              "action": "AS REQUIRED",
+              "id": "reverse",
+              "info": "Center Pedestal. Can be used as soon as the wheels touch. Come out of reverse as speed drops. Avoid it below 40 KIAS on snowy or dirty runways.",
+              "label": "Reverse",
+              "tier": "full"
+            },
+            {
+              "action": "AS REQUIRED",
+              "id": "brakes",
+              "info": "Rudder Pedals. Brake gently until below 40 KIAS, or the wheels may lock.",
+              "label": "Brakes",
+              "tier": "full"
+            }
+          ],
+          "title": "Landing"
+        }
+      ],
+      "id": "landing",
+      "title": "Landing"
+    },
+    {
+      "groups": [
+        {
+          "items": [
+            {
               "action": "OFF",
               "id": "landing-lights",
-              "info": "Overhead Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
+              "info": "Upper Panel. Bright forward-facing lights for takeoff, landing, and enhanced visibility.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "ON",
               "id": "taxi-light",
-              "info": "Overhead Panel. Provides forward illumination for ground taxiing.",
+              "info": "Upper Panel. Provides forward illumination for ground taxiing.",
               "label": "Taxi Light",
               "tier": "normal"
             },
             {
               "action": "OFF",
+              "id": "nav-lights",
+              "info": "Upper Panel, EXT LIGHTS.",
+              "label": "NAV Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "strobes",
+              "info": "Upper Panel, EXT LIGHTS.",
+              "label": "Strobes",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
               "id": "de-ice-systems",
-              "info": "Left Pilot Console. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Provides anti-ice and de-ice protection for the airframe, windshield, and propeller.",
               "label": "De-Ice Systems",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "pitot-l-r-stall-htr",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. PITOT L HTR and PITOT R & STALL HTR both off.",
+              "label": "Pitot L/R & Stall Htr",
               "tier": "normal"
             },
             {
               "action": "ON",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "normal"
             },
@@ -1107,9 +1223,9 @@
               "tier": "normal"
             },
             {
-              "action": "GND",
+              "action": "ALT",
               "id": "transponder",
-              "info": "GTC. Sends aircraft identification and altitude data to Air Traffic Control.",
+              "info": "GTC, Transponder screen. Leave in ALT. The G3000 switches the transponder to its ground state by itself after landing, shown as a white ALT.",
               "label": "Transponder",
               "tier": "normal"
             },
@@ -1134,14 +1250,14 @@
             {
               "action": "SET",
               "id": "parking-brake",
-              "info": "Center Pedestal. Secures the aircraft when stationary on the ground.",
+              "info": "Pilot's side lower instrument panel. Press the toe brakes, then turn the knob to ON.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
               "id": "exterior-lights",
-              "info": "Overhead Panel. Controls navigation, strobe, and landing lights.",
+              "info": "Upper Panel. Controls navigation, strobe, and landing lights.",
               "label": "Exterior Lights",
               "tier": "normal"
             },
@@ -1153,30 +1269,30 @@
               "tier": "full"
             },
             {
-              "action": "OFF",
+              "action": "MAN",
               "id": "fuel-selector",
-              "info": "Left Pilot Console. Cuts off the fuel supply to the engine.",
+              "info": "Upper Panel, FUEL panel. Returns the fuel system to manual tank selection. Fuel to the engine is cut off with the throttle.",
               "label": "Fuel Selector",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "ap-trims",
-              "info": "Left Pilot Console. Provides master electrical power to the autopilot and electric trim systems.",
+              "info": "Upper Panel. Provides master electrical power to the autopilot and electric trim systems.",
               "label": "AP / Trims",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "air-conditioning",
-              "info": "Left Pilot Console. Controls the cabin cooling and climate system.",
+              "info": "A/C panel, left of the left control wheel. Controls the cabin cooling and climate system.",
               "label": "Air Conditioning",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "bleed",
-              "info": "Left Pilot Console. Taps hot air from the engine for cabin pressurization and heating.",
+              "info": "PRESSURIZATION panel, right of the left control wheel. Taps hot air from the engine for cabin pressurization and heating.",
               "label": "Bleed",
               "tier": "normal"
             }
@@ -1186,23 +1302,30 @@
         {
           "items": [
             {
-              "action": "COOL DOWN",
+              "action": "FLIGHT IDLE",
               "id": "throttle",
-              "info": "Center Pedestal. Controls engine power, reverse thrust, and propeller feathering.",
+              "info": "Center Pedestal. Hold at Flight IDLE for 2 minutes to let the engine cool.",
+              "label": "Throttle",
+              "tier": "quick"
+            },
+            {
+              "action": "LO-IDLE",
+              "id": "throttle-3",
+              "info": "Center Pedestal. Hold at LO-IDLE for at least 15 seconds before cutting off.",
               "label": "Throttle",
               "tier": "quick"
             },
             {
               "action": "CUTOFF",
               "id": "throttle-2",
-              "info": "Center Pedestal. Controls engine power, reverse thrust, and propeller feathering.",
+              "info": "Center Pedestal. Shuts down the engine. Raise the throttle and pull it back past the idle gate to reach CUT OFF.",
               "label": "Throttle",
               "tier": "quick"
             },
             {
               "action": "OFF",
               "id": "inertial-separator",
-              "info": "Left Pilot Console. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
+              "info": "DE ICE SYSTEM panel, lower left instrument panel. Deploys a bypass that prevents ice or foreign debris from entering the engine intake.",
               "label": "Inertial Separator",
               "tier": "normal"
             },
@@ -1216,14 +1339,14 @@
             {
               "action": "OFF",
               "id": "aux-boost-pump",
-              "info": "Left Pilot Console. Provides backup fuel pressure during critical phases of flight.",
+              "info": "Upper Panel, FUEL panel. Provides backup fuel pressure during critical phases of flight.",
               "label": "Aux Boost Pump",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "generator",
-              "info": "Left Electrical Panel. Selects the main or standby generator to power the electrical buses.",
+              "info": "Upper Panel. Selects the main or standby generator to power the electrical buses.",
               "label": "Generator",
               "tier": "quick"
             }
@@ -1235,23 +1358,30 @@
             {
               "action": "OFF",
               "id": "source",
-              "info": "Left Electrical Panel. Selects the primary power source, typically the battery or a Ground Power Unit (GPU).",
+              "info": "Upper Panel. Wait about 40 seconds after shutdown, until the inertial separator has retracted, then turn OFF.",
               "label": "Source",
               "tier": "quick"
             },
             {
               "action": "DOWN",
               "id": "crash-lever",
-              "info": "Left Electrical Panel. Acts as a master kill switch to shut down all electrical power in an emergency.",
+              "info": "Upper Panel, center. Lowering it cuts the battery bus and turns the SOURCE and GENERATOR selectors off.",
               "label": "Crash Lever",
               "tier": "quick"
             },
             {
               "action": "OFF",
-              "id": "standby-instruments",
-              "info": "Main Instrument Panel. The backup display provides attitude, altitude, and airspeed if the primary displays fail.",
-              "label": "Standby Instruments",
+              "id": "fuel-tank-selector",
+              "info": "Center Pedestal. Closes the fuel supply from both tanks.",
+              "label": "Fuel Tank Selector",
               "tier": "normal"
+            },
+            {
+              "action": "AUTO OFF",
+              "id": "standby-instruments",
+              "info": "Main Instrument Panel, MD302 standby instrument. No action needed: it shuts itself down within 60 seconds of the power going off. Press and hold its knob for about 2 seconds to shut it down sooner.",
+              "label": "Standby Instruments",
+              "tier": "full"
             }
           ],
           "title": "Secure"
@@ -1261,7 +1391,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "A high-performance turboprop delivering jet-like cruise speeds with the agility of a smaller aircraft.",
+  "description": "A high-performance single-engine turboprop that cruises at up to 330 knots, close to light-jet speed, and can operate from small airports.",
   "manufacturer": "Daher",
   "model": "TBM",
   "slug": "tbm930",

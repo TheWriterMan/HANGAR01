@@ -56,7 +56,7 @@
             {
               "action": "STBY PWR",
               "id": "ac-voltmeter",
-              "info": "Overhead Panel. Verify APU voltage on right selector.",
+              "info": "Overhead Panel. AC meter selector (right) to STBY PWR to check standby AC voltage.",
               "label": "AC Voltmeter",
               "tier": "full"
             },
@@ -96,14 +96,14 @@
             {
               "action": "ON",
               "id": "external-power",
-              "info": "FMC. Connect via FS ACTIONS → Ground Services → Ground Power Request.",
+              "info": "Overhead Panel. Connect a GPU first via the CDU: MENU → FS ACTIONS → GROUND SERVICES → Ground Power. Then switch ground power on.",
               "label": "External Power",
               "tier": "quick"
             },
             {
               "action": "GRND PWR",
               "id": "ac-voltmeter-2",
-              "info": "Overhead Panel. Verify APU voltage on right selector.",
+              "info": "Overhead Panel. AC meter selector (right) to GRD PWR to check ground power voltage.",
               "label": "AC Voltmeter",
               "tier": "full"
             },
@@ -184,7 +184,7 @@
             {
               "action": "NAV",
               "id": "irs-selectors",
-              "info": "Overhead Panel. All 3 selectors to NAV. Alignment takes ~10 min at mid-latitudes.",
+              "info": "Overhead Panel. Both selectors (left and right IRS) to NAV. Alignment takes ~10 min at mid-latitudes.",
               "label": "IRS Selectors",
               "tier": "quick"
             }
@@ -273,7 +273,7 @@
               "id": "initial-altitude",
               "info": "Glareshield. Set the initial cleared altitude on MCP altitude window.",
               "label": "Initial Altitude",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
@@ -292,16 +292,16 @@
             {
               "action": "SET",
               "id": "ias-mach",
-              "info": "Glareshield. Set V2 speed on the MCP.",
+              "info": "Glareshield. Set the MCP speed to V2 from the FMC TAKEOFF REF page. After takeoff the flight director commands V2+20.",
               "label": "IAS/Mach",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
               "id": "yaw-damper",
               "info": "Overhead Panel. Turn on to prevent Dutch roll.",
               "label": "Yaw Damper",
-              "tier": "quick"
+              "tier": "full"
             }
           ],
           "title": "MCP / Pedestal"
@@ -353,37 +353,37 @@
             {
               "action": "SET",
               "id": "flight-altitude",
-              "info": "Overhead Panel. Pressurization — set cruise altitude on the overhead panel.",
+              "info": "Overhead Panel. Set the cruise altitude on the pressurization panel. The FMC does not set it for you.",
               "label": "Flight Altitude",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "SET",
               "id": "landing-altitude",
-              "info": "Overhead Panel. Pressurization — set destination elevation.",
+              "info": "Overhead Panel. Set the destination field elevation on the pressurization panel. The FMC does not set it for you.",
               "label": "Landing Altitude",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
               "id": "flight-directors",
-              "info": "Glareshield. Turn on for both pilot and copilot.",
+              "info": "Glareshield. Turn on both, captain's and first officer's. TO/GA will not engage if either is off.",
               "label": "Flight Directors",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "ARM",
               "id": "lnav",
-              "info": "Glareshield. Arm LNAV on the MCP for lateral navigation.",
+              "info": "Glareshield. Press LNAV on the MCP. LNAV shows in small white letters on the PFD and engages at 50 ft after liftoff. It will not arm on the ground if the first leg is more than 5 degrees off the runway heading.",
               "label": "LNAV",
-              "tier": "full"
+              "tier": "quick"
             },
             {
-              "action": "AS REQUIRED",
+              "action": "ARM",
               "id": "vnav",
-              "info": "Glareshield. Arm VNAV on the MCP for vertical navigation.",
+              "info": "Glareshield. Press VNAV on the MCP. VNAV shows in small white letters on the PFD and engages at 400 ft after liftoff.",
               "label": "VNAV",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "RTO",
@@ -441,6 +441,7 @@
             {
               "action": "COMPLETE",
               "id": "takeoff-briefing",
+              "info": "Review the departure route, the takeoff speeds and what you will do if something fails before V1.",
               "label": "Takeoff Briefing",
               "tier": "full"
             },
@@ -449,7 +450,14 @@
               "id": "packs",
               "info": "Overhead Panel. OFF for engine start to maximize bleed air to starters.",
               "label": "Packs",
-              "tier": "normal"
+              "tier": "quick"
+            },
+            {
+              "action": "OPEN",
+              "id": "isolation-valve",
+              "info": "Overhead Panel. The APU feeds only the left side of the bleed duct, and in AUTO the valve stays closed, so engine 2 gets no start air. Set back to AUTO after start.",
+              "label": "Isolation Valve",
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -490,6 +498,13 @@
         {
           "items": [
             {
+              "action": "RELEASE",
+              "id": "parking-brake",
+              "info": "Center Pedestal. Release when the ground crew is ready to push. Hold full brakes first, then release the latch. With keyboard brakes, hold the brake key for 2-3 seconds.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
               "action": "START",
               "id": "pushback",
               "label": "Pushback",
@@ -511,36 +526,15 @@
             },
             {
               "action": "GRD",
-              "id": "l-start-selector",
-              "info": "Overhead Panel. When it kicks back, set to CONT for continuous ignition during start.",
-              "label": "L Start Selector",
-              "tier": "quick"
-            },
-            {
-              "action": "ON",
-              "id": "l-fuel-control",
-              "info": "Pedestal. Move left fuel control lever to RUN position.",
-              "label": "L Fuel Control",
-              "tier": "quick"
-            },
-            {
-              "action": "CONT",
-              "id": "l-start-selector-2",
-              "info": "Overhead Panel. When it kicks back, set to CONT for continuous ignition during start.",
-              "label": "L Start Selector",
-              "tier": "quick"
-            },
-            {
-              "action": "GRD",
               "id": "r-start-selector",
-              "info": "Overhead Panel. When it kicks back, set to CONT.",
+              "info": "Overhead Panel. The starter spins the engine. Watch N2 rise. The switch springs back to OFF at 56% N2.",
               "label": "R Start Selector",
               "tier": "quick"
             },
             {
-              "action": "ON",
+              "action": "IDLE",
               "id": "r-fuel-control",
-              "info": "Pedestal. Move right fuel control lever to RUN position.",
+              "info": "Pedestal. Move the start lever to IDLE at 25% N2, or at maximum motoring if N2 stalls below that (20% N2 minimum). Moving it early can cause a hot start. Watch EGT rise and fuel flow.",
               "label": "R Fuel Control",
               "tier": "quick"
             },
@@ -549,6 +543,27 @@
               "id": "r-start-selector-2",
               "info": "Overhead Panel. When it kicks back, set to CONT.",
               "label": "R Start Selector",
+              "tier": "quick"
+            },
+            {
+              "action": "GRD",
+              "id": "l-start-selector",
+              "info": "Overhead Panel. The starter spins the engine. Watch N2 rise. The switch springs back to OFF at 56% N2.",
+              "label": "L Start Selector",
+              "tier": "quick"
+            },
+            {
+              "action": "IDLE",
+              "id": "l-fuel-control",
+              "info": "Pedestal. Move the start lever to IDLE at 25% N2, or at maximum motoring if N2 stalls below that (20% N2 minimum). Moving it early can cause a hot start. Watch EGT rise and fuel flow.",
+              "label": "L Fuel Control",
+              "tier": "quick"
+            },
+            {
+              "action": "CONT",
+              "id": "l-start-selector-2",
+              "info": "Overhead Panel. When it kicks back, set to CONT.",
+              "label": "L Start Selector",
               "tier": "quick"
             }
           ],
@@ -578,31 +593,31 @@
             },
             {
               "action": "OFF",
-              "id": "apu",
-              "info": "Overhead Panel. Engine generators now provide power, turn APU off.",
-              "label": "APU",
-              "tier": "quick"
-            },
-            {
-              "action": "OFF",
               "id": "apu-bleed",
               "info": "Overhead Panel. Turn off as engine bleed is now available.",
               "label": "APU Bleed",
               "tier": "normal"
             },
             {
-              "action": "ON",
+              "action": "OFF",
+              "id": "apu",
+              "info": "Overhead Panel. Engine generators now provide power, turn APU off.",
+              "label": "APU",
+              "tier": "quick"
+            },
+            {
+              "action": "AUTO",
               "id": "packs",
               "info": "Overhead Panel. Restore cabin air conditioning.",
               "label": "Packs",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "AUTO",
               "id": "isolation-valve",
               "info": "Overhead Panel. Set to AUTO for normal bleed air distribution.",
               "label": "Isolation Valve",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -682,7 +697,7 @@
             {
               "action": "CHECK",
               "id": "brakes",
-              "info": "Pedestal. Check brakes, gyro, turn coordinator during taxi. Max 15 kts apron, 30 kts taxiway.",
+              "info": "Rudder pedals. Press the toe brakes gently once moving to check they work. Max 15 kts apron, 30 kts taxiway.",
               "label": "Brakes",
               "tier": "normal"
             }
@@ -737,14 +752,14 @@
               "id": "flight-instruments",
               "info": "Main Panel. Ensure no flags and correct indications on PFD/ND.",
               "label": "Flight Instruments",
-              "tier": "quick"
+              "tier": "full"
             },
             {
               "action": "CHECK",
               "id": "engine-instruments",
               "info": "Main Panel. Verify stable parameters.",
               "label": "Engine Instruments",
-              "tier": "quick"
+              "tier": "full"
             },
             {
               "action": "CHECK",
@@ -758,7 +773,7 @@
               "id": "takeoff-data",
               "info": "Main Panel. Confirm V1, VR, V2 on FMC/PFD.",
               "label": "Takeoff Data",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "CHECK",
@@ -805,7 +820,7 @@
               "id": "transponder",
               "info": "Pedestal. Set to Traffic Advisory/Resolution Advisory mode.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -833,6 +848,45 @@
         {
           "items": [
             {
+              "action": "RELEASE",
+              "id": "parking-brake",
+              "info": "Center Pedestal. Hold full brakes first, then release the latch. With keyboard brakes, hold the brake key for 2-3 seconds.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
+              "action": "40% N1",
+              "id": "throttles",
+              "info": "Center Pedestal. Advance smoothly and let both engines settle at 40% N1. They spool slowly up to 40%, then accelerate quickly past about 50%.",
+              "label": "Throttles",
+              "tier": "quick"
+            },
+            {
+              "action": "PRESS",
+              "id": "to-ga",
+              "info": "Thrust levers. Press a TO/GA switch on the levers (Ctrl+Shift+G by default). The autothrottle sets takeoff N1 and the FMA shows N1 and TO/GA. Only works with both flight directors on.",
+              "label": "TO/GA",
+              "tier": "quick"
+            },
+            {
+              "action": "AT VR",
+              "id": "rotate",
+              "info": "Yoke. Rotate smoothly at 2-3 degrees per second toward 15 degrees nose up. Rotating faster risks a tail strike.",
+              "label": "Rotate",
+              "tier": "quick"
+            }
+          ],
+          "title": "Takeoff Roll"
+        }
+      ],
+      "id": "takeoff",
+      "title": "Takeoff"
+    },
+    {
+      "groups": [
+        {
+          "items": [
+            {
               "action": "UP",
               "id": "gear",
               "info": "Main Panel. Retract at positive rate of climb.",
@@ -840,18 +894,25 @@
               "tier": "quick"
             },
             {
-              "action": "OFF",
-              "id": "autobrake",
-              "info": "Main Panel. Switch from RTO to OFF.",
-              "label": "Autobrake",
-              "tier": "normal"
+              "action": "ENGAGED",
+              "id": "lnav",
+              "info": "Glareshield. LNAV turns green on the PFD at 50 ft if it was armed on the ground. If it did not arm, press LNAV now.",
+              "label": "LNAV",
+              "tier": "quick"
             },
             {
-              "action": "OFF",
-              "id": "start-selectors",
-              "info": "Overhead Panel. Move switches back to OFF once engines are stable.",
-              "label": "Start Selectors",
-              "tier": "normal"
+              "action": "ON",
+              "id": "autopilot",
+              "info": "Glareshield. Press CMD A passing 400 ft with the controls centered, then take your hands off. Pressure on the controls makes it drop into CWS.",
+              "label": "Autopilot",
+              "tier": "quick"
+            },
+            {
+              "action": "ENGAGED",
+              "id": "vnav",
+              "info": "Glareshield. VNAV turns green on the PFD at 400 ft if it was armed on the ground.",
+              "label": "VNAV",
+              "tier": "full"
             },
             {
               "action": "OFF",
@@ -861,31 +922,24 @@
               "tier": "normal"
             },
             {
+              "action": "OFF",
+              "id": "autobrake",
+              "info": "Main Panel. Switch from RTO to OFF.",
+              "label": "Autobrake",
+              "tier": "normal"
+            },
+            {
               "action": "UP",
               "id": "flaps",
-              "info": "Pedestal. Ensure flaps are fully retracted.",
+              "info": "Pedestal. At acceleration height (1,500 ft AGL by default) select flaps 1, then flaps UP passing the \"1\" marker on the speed tape.",
               "label": "Flaps",
               "tier": "quick"
             },
             {
-              "action": "ON",
-              "id": "autopilot",
-              "info": "Glareshield. Engage CMD A or B on the MCP.",
-              "label": "Autopilot",
-              "tier": "quick"
-            },
-            {
-              "action": "ON",
-              "id": "lnav",
-              "info": "Glareshield. Engage lateral navigation on the MCP.",
-              "label": "LNAV",
-              "tier": "quick"
-            },
-            {
-              "action": "ON",
-              "id": "vnav",
-              "info": "Glareshield. Engage vertical navigation on the MCP.",
-              "label": "VNAV",
+              "action": "OFF",
+              "id": "start-selectors",
+              "info": "Overhead Panel. Move from CONT back to OFF in the after-takeoff flow, or leave them in CONT if conditions call for it.",
+              "label": "Start Selectors",
               "tier": "normal"
             },
             {
@@ -898,7 +952,7 @@
             {
               "action": "AS REQUIRED",
               "id": "cabin-lights",
-              "info": "Overhead Panel. Set appropriate lighting for takeoff.",
+              "info": "Overhead Panel. Set cabin lighting for the climb.",
               "label": "Cabin Lights",
               "tier": "full"
             }
@@ -907,6 +961,13 @@
         },
         {
           "items": [
+            {
+              "action": "CRUISE ALT",
+              "id": "mcp-altitude",
+              "info": "Glareshield. As you approach the initial altitude, turn the MCP altitude knob to the cruise altitude. If VNAV has already levelled off, set the cruise altitude and press ALT INTV to resume the climb.",
+              "label": "MCP Altitude",
+              "tier": "quick"
+            },
             {
               "action": "STD",
               "id": "altimeters",
@@ -1009,13 +1070,6 @@
             },
             {
               "action": "SET",
-              "id": "mcp-altitude",
-              "info": "Glareshield. Reset for initial approach altitude per ATC.",
-              "label": "MCP Altitude",
-              "tier": "normal"
-            },
-            {
-              "action": "SET",
               "id": "fmc-approach-speed",
               "info": "FMC. Set VREF on FMC APPR REF page.",
               "label": "FMC Approach Speed",
@@ -1024,16 +1078,16 @@
             {
               "action": "SET",
               "id": "ils-frequency",
-              "info": "Pedestal. Tune the ILS frequency for the destination runway.",
+              "info": "Pedestal. Tune the ILS frequency from the FMC INIT REF page and press TFR to make it active. Tune both NAV radios for an autoland; one is enough otherwise.",
               "label": "ILS Frequency",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
               "id": "ils-course",
-              "info": "Glareshield. Set the inbound course on both MCP course windows.",
+              "info": "Glareshield. Set the inbound course on both MCP course windows, captain and first officer.",
               "label": "ILS Course",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "COMPLETE",
@@ -1053,6 +1107,13 @@
       "groups": [
         {
           "items": [
+            {
+              "action": "SET LOWER",
+              "id": "mcp-altitude",
+              "info": "Glareshield. When RESET MCP ALT appears on the CDU, about 5 NM before top of descent, set the lowest altitude ATC has cleared you to. VNAV will not start the descent until you do.",
+              "label": "MCP Altitude",
+              "tier": "quick"
+            },
             {
               "action": "AS REQUIRED",
               "id": "anti-ice",
@@ -1103,7 +1164,7 @@
             {
               "action": "ON",
               "id": "landing-lights",
-              "info": "Overhead Panel. Turn on when cleared onto the active runway.",
+              "info": "Overhead Panel. Turn on passing 10,000 ft.",
               "label": "Landing Lights",
               "tier": "normal"
             },
@@ -1173,30 +1234,51 @@
         {
           "items": [
             {
-              "action": "DOWN",
-              "id": "gear",
-              "info": "Main Panel. Extend landing gear for landing.",
-              "label": "Gear",
+              "action": "SET",
+              "id": "flaps-1",
+              "info": "Pedestal. Select at 220 kt as the aircraft slows in the descent.",
+              "label": "Flaps 1",
+              "tier": "quick"
+            },
+            {
+              "action": "SET",
+              "id": "flaps-5",
+              "info": "Pedestal. Slow to 180 kt, then select flaps 5, usually on the downwind leg.",
+              "label": "Flaps 5",
               "tier": "quick"
             },
             {
               "action": "SET",
               "id": "flaps-15",
-              "info": "Pedestal. Initial approach flaps.",
+              "info": "Pedestal. Slow to 160 kt, then select flaps 15, usually as you turn onto the localizer.",
               "label": "Flaps 15",
               "tier": "quick"
             },
             {
               "action": "ARM",
               "id": "speed-brake",
-              "info": "Pedestal. Arm the speed brake lever for automatic deployment on touchdown.",
+              "info": "Pedestal. Arm just before following the glideslope down, for automatic deployment on touchdown.",
               "label": "Speed Brake",
+              "tier": "quick"
+            },
+            {
+              "action": "DOWN",
+              "id": "gear",
+              "info": "Main Panel. Put the gear down just before following the glideslope down. The engines spool up to approach idle.",
+              "label": "Gear",
+              "tier": "quick"
+            },
+            {
+              "action": "VREF+5",
+              "id": "mcp-speed",
+              "info": "Glareshield. Once the glideslope is captured, turn the MCP speed down to VREF plus at least 5 kt. VREF for the landing flaps is on the FMC APPROACH REF page.",
+              "label": "MCP Speed",
               "tier": "quick"
             },
             {
               "action": "SET",
               "id": "landing-flaps",
-              "info": "Pedestal. Set final landing flap configuration (25 or 30).",
+              "info": "Pedestal. Flaps 30 is the normal landing setting, 40 the alternative. Select it at the flaps 15 maneuvering speed.",
               "label": "Landing Flaps",
               "tier": "quick"
             }
@@ -1221,7 +1303,7 @@
             {
               "action": "ON",
               "id": "rwy-turnoff-lights",
-              "info": "Overhead Panel. Turn on for additional visibility during takeoff roll.",
+              "info": "Overhead Panel. Turn on for the landing roll and the runway exit.",
               "label": "RWY Turnoff Lights",
               "tier": "normal"
             },
@@ -1249,14 +1331,14 @@
             {
               "action": "ENGAGE",
               "id": "thrust-reversers",
-              "info": "Pedestal. Deploy after touchdown. Reverse idle by 60 kts.",
+              "info": "Pedestal. Deploy after touchdown. Keep reverse until about 80 kt, then stow.",
               "label": "Thrust Reversers",
               "tier": "quick"
             },
             {
               "action": "APPLY",
               "id": "brakes",
-              "info": "Pedestal. Autobrake disengages ~30 kts. Manual braking as needed.",
+              "info": "Rudder pedals. Brake manually below 80 kt. Manual braking disarms the autobrake. With hardware toe brakes, press twice quickly and harder than the autobrake.",
               "label": "Brakes",
               "tier": "quick"
             }
@@ -1274,7 +1356,7 @@
             {
               "action": "ALT OFF",
               "id": "transponder",
-              "info": "Pedestal. Set to altitude reporting off during pushback.",
+              "info": "Pedestal. Stop altitude reporting once clear of the runway.",
               "label": "Transponder",
               "tier": "normal"
             },
@@ -1302,14 +1384,14 @@
             {
               "action": "OFF",
               "id": "landing-lights",
-              "info": "Overhead Panel. Turn off passing 10,000 ft.",
+              "info": "Overhead Panel. Turn off once clear of the runway.",
               "label": "Landing Lights",
               "tier": "normal"
             },
             {
               "action": "ON",
               "id": "taxi-lights",
-              "info": "Overhead Panel. Turn off as landing lights are now on.",
+              "info": "Overhead Panel. Turn on as the landing lights go off, for the taxi in.",
               "label": "Taxi Lights",
               "tier": "normal"
             },
@@ -1323,7 +1405,7 @@
             {
               "action": "AS REQUIRED",
               "id": "cabin-lights",
-              "info": "Overhead Panel. Set appropriate lighting for takeoff.",
+              "info": "Overhead Panel. Set cabin lighting for the taxi in.",
               "label": "Cabin Lights",
               "tier": "full"
             },
@@ -1337,7 +1419,7 @@
             {
               "action": "START",
               "id": "apu",
-              "info": "Overhead Panel. Need bleed air for engine start.",
+              "info": "Overhead Panel. Start during the taxi in so the APU can take over power and air before the engines are shut down.",
               "label": "APU",
               "tier": "normal"
             }
@@ -1356,14 +1438,14 @@
             {
               "action": "OFF",
               "id": "start-selectors",
-              "info": "Overhead Panel. Move switches back to OFF once engines are stable.",
+              "info": "Overhead Panel. Move from CONT back to OFF once clear of the runway.",
               "label": "Start Selectors",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "autobrake",
-              "info": "Main Panel. Switch from RTO to OFF.",
+              "info": "Main Panel. Turn the knob to OFF.",
               "label": "Autobrake",
               "tier": "normal"
             },
@@ -1377,7 +1459,7 @@
             {
               "action": "ENGINE",
               "id": "lower-du",
-              "info": "Main Panel. Select engine display on lower DU for start monitoring.",
+              "info": "Main Panel. Brings the secondary engine indications back on the lower display.",
               "label": "Lower DU",
               "tier": "normal"
             },
@@ -1396,7 +1478,7 @@
             {
               "action": "OFF",
               "id": "rwy-turnoff-lights",
-              "info": "Overhead Panel. Turn off after takeoff.",
+              "info": "Overhead Panel. Turn off before turning toward the gate.",
               "label": "RWY Turnoff Lights",
               "tier": "normal"
             },
@@ -1431,7 +1513,7 @@
             {
               "action": "OFF",
               "id": "taxi-lights-2",
-              "info": "Overhead Panel. Turn off as landing lights are now on.",
+              "info": "Overhead Panel. Turn off before turning toward the gate to avoid blinding the ground crew.",
               "label": "Taxi Lights",
               "tier": "normal"
             }
@@ -1451,7 +1533,7 @@
               "id": "parking-brake",
               "info": "Pedestal. Set to keep the aircraft stationary.",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CUTOFF",
@@ -1505,7 +1587,7 @@
               "id": "yaw-damper",
               "info": "Overhead Panel. Turn off after engines are shut down.",
               "label": "Yaw Damper",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "OFF",
@@ -1524,21 +1606,28 @@
             {
               "action": "GRND PWR",
               "id": "ac-voltmeter",
-              "info": "Overhead Panel. Right selector to STBY PWR.",
+              "info": "Overhead Panel. AC meter selector (right) to GRD PWR to check ground power voltage.",
               "label": "AC Voltmeter",
               "tier": "full"
             },
             {
               "action": "OFF",
+              "id": "apu-bleed",
+              "info": "Overhead Panel. Turn off before the APU is shut down.",
+              "label": "APU Bleed",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
               "id": "apu",
-              "info": "Overhead Panel. Engine generators now provide power, turn APU off.",
+              "info": "Overhead Panel. Turn off once ground power carries the electrical load.",
               "label": "APU",
               "tier": "normal"
             },
             {
               "action": "OFF",
               "id": "start-selectors",
-              "info": "Overhead Panel. Move switches back to OFF once engines are stable.",
+              "info": "Overhead Panel. Both engine start switches to OFF.",
               "label": "Start Selectors",
               "tier": "normal"
             },
@@ -1554,13 +1643,6 @@
               "id": "isolation-valve",
               "info": "Overhead Panel. Open the isolation valve.",
               "label": "Isolation Valve",
-              "tier": "normal"
-            },
-            {
-              "action": "OFF",
-              "id": "apu-bleed",
-              "info": "Overhead Panel. Turn off as engine bleed is now available.",
-              "label": "APU Bleed",
               "tier": "normal"
             },
             {
@@ -1599,7 +1681,7 @@
             {
               "action": "OFF",
               "id": "packs",
-              "info": "Overhead Panel. OFF for engine start to maximize bleed air to starters.",
+              "info": "Overhead Panel. Turn off both packs.",
               "label": "Packs",
               "tier": "normal"
             },
@@ -1695,7 +1777,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "The undisputed icon of global aviation, a versatile narrow-body workhorse trusted by airlines worldwide. Procedures cover the 737NG family (-700, -800, -900).",
+  "description": "Boeing's single-aisle jetliner in its Next-Generation form. Procedures cover the 737NG family (-600, -700, -800, -900).",
   "manufacturer": "Boeing",
   "model": "737NG",
   "slug": "b737",

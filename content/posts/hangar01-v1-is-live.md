@@ -118,4 +118,4 @@ A lot of cool things on the horizon, some I have revealed, others I’ll keep un
 
 If you have any questions or if you’re interested in sponsoring/pitching in for the relatively minor running costs, please reach out via the [contact form](/contact). The site is free, no account needed, no ads.
 
-[hangar01.space](https://hangar01.space/)
+[hangar01.space](https://www.hangar01.space/)

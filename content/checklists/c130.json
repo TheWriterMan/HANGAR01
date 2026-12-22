@@ -135,9 +135,9 @@
             {
               "action": "Set",
               "id": "parking-brake",
-              "info": "Prevents the aircraft from rolling during prep. With EMER BRAKE SEL at EMER, press the pedals and watch the emergency brake pressure indicator for a pressure drop.",
+              "info": "Floor, right of the pilot's right footrest. Prevents the aircraft from rolling during prep. With EMER BRAKE SEL at EMER, press the pedals and watch the emergency brake pressure indicator for a pressure drop.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Down",
@@ -248,7 +248,7 @@
               "id": "apu-bleed-air",
               "info": "Bleed Air Panel. APU bleed air valve closed before taxi.",
               "label": "APU Bleed Air",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Test",
@@ -298,6 +298,13 @@
               "info": "Landing Lights Panel. TAXI LIGHTS and WINGTIP TAXI LIGHTS on before taxi. Check the taxi path is clear. Control taxi speed with LSGI and reverse rather than the brakes.",
               "label": "Taxi Lights",
               "tier": "normal"
+            },
+            {
+              "action": "Released",
+              "id": "parking-brake",
+              "info": "Floor, right of the pilot's right footrest. Release before taxiing; the aircraft will not roll with it set. With the realistic parking brake option, fully press the brake pedals to release it. With the default option, it toggles.",
+              "label": "Parking Brake",
+              "tier": "quick"
             }
           ],
           "title": "Before Taxi"
@@ -370,19 +377,19 @@
               "id": "apu-off",
               "info": "Electrical Control Panel EXT PWR/APU switch OFF, then APU Panel APU control switch STOP.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "On",
               "id": "transponder-iff",
               "info": "CNI-MU IFF page. On and transmitting. TCAS to TA/RA.",
               "label": "IFF",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Test",
               "id": "prop-overspeed-governor",
-              "info": "AMU PREFLIGHT page, PROP OVRSPD GVNR. Aircraft stationary with all four engines running. Power levers to FLT IDLE, then select engines 1 to 4.",
+              "info": "AMU PREFLIGHT page, PROP OVRSPD GVNR. Aircraft stationary with all four engines running. Select engines 1 to 4, then power levers to FLT IDLE.",
               "label": "Prop Overspeed Governor",
               "tier": "full"
             }
@@ -553,7 +560,7 @@
               "id": "power-levers-descent",
               "info": "Throttle Quadrant. FLT IDLE with the gear and flaps up.",
               "label": "Power Levers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "250 KIAS",
@@ -587,6 +594,13 @@
       "groups": [
         {
           "items": [
+            {
+              "action": "Arm",
+              "id": "approach-mode",
+              "info": "REF/MODE Panel. Arm the approach mode once cleared and on an intercept heading, with CDI SOURCE on the approach navaid.",
+              "label": "Approach Mode",
+              "tier": "normal"
+            },
             {
               "action": "50%",
               "id": "flaps-50",
@@ -664,14 +678,14 @@
               "id": "ice-protection-after-landing",
               "info": "Ice Protection Panel. Start the after landing flow below 20 knots. PROPELLERS OFF, ENG AUTO, WING/EMP AUTO, ANTI-ICE/DE-ICE to DE-ICE, PITOT and NESA HEAT OFF.",
               "label": "Ice Protection",
-              "tier": "full"
+              "tier": "normal"
             },
             {
               "action": "Start",
               "id": "external-power-apu",
-              "info": "APU Panel. APU control switch START, then RUN. Electrical Control Panel EXT PWR/APU switch to APU.",
+              "info": "APU Panel. APU control switch START, then RUN. Electrical Control Panel EXT PWR/APU switch to APU. Needed before selecting low speed ground idle at shutdown: the engine generators don't run at LSGI speeds, so AC power is lost without the APU.",
               "label": "APU",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
@@ -695,7 +709,7 @@
             {
               "action": "Set",
               "id": "parking-brake-shutdown",
-              "info": "Nosewheel centered, then set the parking brake.",
+              "info": "Floor, right of the pilot's right footrest. Nosewheel centered, then set the parking brake.",
               "label": "Parking Brake",
               "tier": "quick"
             },
@@ -725,7 +739,14 @@
               "id": "hydraulic-panel-shutdown",
               "info": "Hydraulic Panel. ENGINE PUMP switches ON, SUCTION BOOST PUMP switches OFF, EMER BRAKE SEL to EMER, AUX PUMP OFF.",
               "label": "Hydraulic Panel",
-              "tier": "full"
+              "tier": "normal"
+            },
+            {
+              "action": "Off",
+              "id": "radar",
+              "info": "Radar Panel.",
+              "label": "Radar",
+              "tier": "normal"
             }
           ],
           "title": "Shutdown"
@@ -752,6 +773,27 @@
               "info": "Wheel chocks installed.",
               "label": "Chocks",
               "tier": "full"
+            },
+            {
+              "action": "Off",
+              "id": "ext-pwr-apu-off",
+              "info": "Electrical panel. EXT PWR/APU switch off before stopping the APU.",
+              "label": "EXT PWR/APU",
+              "tier": "quick"
+            },
+            {
+              "action": "Stop",
+              "id": "apu",
+              "info": "APU panel. Stop the APU once its bleed and generator are off.",
+              "label": "APU",
+              "tier": "quick"
+            },
+            {
+              "action": "Off",
+              "id": "battery",
+              "info": "Electrical panel. Last item: removes all power.",
+              "label": "Battery",
+              "tier": "quick"
             }
           ],
           "title": "Secure"

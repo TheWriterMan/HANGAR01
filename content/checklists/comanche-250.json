@@ -7,15 +7,16 @@
             {
               "action": "REMOVED",
               "id": "control-wheel-lock",
+              "info": "Cold & Dark locks the ailerons and also chocks and ties down the aircraft. Remove the chocks and tie-downs too, and the pitot cover if it is on, on the tablet or in the walkaround.",
               "label": "Control Wheel Restraint",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "SET",
               "id": "parking-brake",
-              "info": "Prevents the aircraft from rolling during prep. Chocks, covers and tie downs are handled on the EFB Controls page.",
+              "info": "T-handle. Prevents the aircraft from rolling during prep. With the realistic parking brake option on, press the toe brakes while you pull the handle.",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "OFF",
@@ -59,7 +60,7 @@
               "action": "ON",
               "id": "master-switch",
               "label": "Master Switch",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "CHECK",
@@ -81,8 +82,9 @@
               "tier": "normal"
             },
             {
-              "action": "DOWN",
+              "action": "Up",
               "id": "flaps",
+              "info": "Mechanical flaps. Locks hold them in the up position.",
               "label": "Flaps",
               "tier": "normal"
             },
@@ -114,7 +116,7 @@
               "action": "SET",
               "id": "parking-brake-start",
               "label": "Parking Brake",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "FULL COLD",
@@ -202,7 +204,7 @@
             {
               "action": "1/4 INCH OPEN",
               "id": "throttle",
-              "info": "Cold engine. Hot engine: 1/2 inch open.",
+              "info": "About 1/4 inch open gives the easiest start.",
               "label": "Throttle",
               "tier": "quick"
             },
@@ -223,14 +225,14 @@
             {
               "action": "CHECK, THEN OFF",
               "id": "electric-fuel-pump",
-              "info": "Check operation, then off for the start.",
+              "info": "Check it builds fuel pressure, then off. It is not needed for the start, and leaving it off proves the engine-driven pump works on its own.",
               "label": "Electric Fuel Pump",
               "tier": "normal"
             },
             {
-              "action": "2-8 STROKES",
+              "action": "As Required",
               "id": "primer",
-              "info": "Number of strokes depends on OAT. Hot engine: leave locked and do not prime.",
+              "info": "Cold engine (below 40°F): 3-5 strokes, more if extremely cold. Warm engine (above 40°F): do not prime, set the magnetos to BOTH and engage the starter straight away.",
               "label": "Primer",
               "tier": "quick"
             },
@@ -243,26 +245,28 @@
             {
               "action": "BOTH",
               "id": "ignition-start",
+              "info": "Magnetos to BOTH before you engage the starter.",
               "label": "Ignition",
               "tier": "quick"
             },
             {
               "action": "ENGAGE",
               "id": "starter",
-              "info": "Max 15 seconds.",
+              "info": "Crank for no more than 10-12 seconds, then rest the starter for 5 minutes. If the engine does not start, try once more without extra priming.",
               "label": "Starter",
               "tier": "quick"
             },
             {
-              "action": "1000 RPM",
+              "action": "800-1000 RPM",
               "id": "throttle-idle",
+              "info": "About 800 RPM once the engine fires evenly. Lower RPM fouls the spark plugs. With massive plugs fitted, 1000 RPM keeps them cleaner.",
               "label": "Throttle",
               "tier": "quick"
             },
             {
               "action": "CHECK",
               "id": "oil-pressure",
-              "info": "Right instrument panel. Engine instruments.",
+              "info": "Right instrument panel. Engine instruments. If there is no pressure within 30 seconds, stop the engine. Cold weather takes a few seconds longer.",
               "label": "Oil Pressure",
               "tier": "quick"
             }
@@ -287,8 +291,9 @@
             {
               "action": "IN & LOCKED",
               "id": "primer-locked",
+              "info": "Push the primer in and lock it after the start.",
               "label": "Primer",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CHECK",
@@ -396,6 +401,13 @@
         {
           "items": [
             {
+              "action": "Release",
+              "id": "parking-brake",
+              "info": "Parking brake T-handle.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
               "action": "AS REQUIRED",
               "id": "taxi-clearance",
               "info": "ATC taxi clearance.",
@@ -418,7 +430,7 @@
             {
               "action": "CHECK",
               "id": "brakes",
-              "info": "Left rudder pedals. Release the parking brake, check braking and steering. Max taxi speed 20-30 kts, 5 kts in turns. Strobes on when crossing a runway.",
+              "info": "Left rudder pedals. Check braking and steering. Strobes on when crossing a runway.",
               "label": "Brakes",
               "tier": "normal"
             }
@@ -428,9 +440,17 @@
         {
           "items": [
             {
-              "action": "SET",
+              "action": "Hold",
               "id": "parking-brake-runup",
-              "label": "Parking Brake",
+              "info": "Toe brakes on the left rudder pedals. Hold them through the run-up.",
+              "label": "Brakes",
+              "tier": "normal"
+            },
+            {
+              "action": "800-1200 RPM",
+              "id": "engine-warm-up",
+              "info": "Throttle. Not more than 2 minutes in warm weather, or 4 in cold. The engine is warm enough for takeoff when the throttle opens without the engine faltering.",
+              "label": "Engine Warm-Up",
               "tier": "normal"
             },
             {
@@ -456,12 +476,12 @@
               "action": "2000 RPM",
               "id": "throttle-runup",
               "label": "Throttle",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "CHECK",
               "id": "suction-gauge",
-              "info": "About 5.0 inHG.",
+              "info": "4.8-5.1 inHg.",
               "label": "Suction Gauge",
               "tier": "full"
             },
@@ -484,7 +504,7 @@
               "id": "magneto-check",
               "info": "Ignition L, BOTH, R, BOTH. Max 125 RPM drop, max 50 RPM difference.",
               "label": "Magneto Check",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "PERFORM",
@@ -514,7 +534,7 @@
             {
               "action": "CONFIRM",
               "id": "takeoff-speeds",
-              "info": "VR 70-85 MPH with flaps 0, 65-75 MPH with flaps 2, depending on weight. Vy 97-105 MPH.",
+              "info": "VR 85 MPH at maximum weight with no flaps. When lighter, or with flaps, the aircraft gets light on its wheels from about 65 MPH, so keep back pressure on and expect to lift off earlier. Vy 105 MPH.",
               "label": "Takeoff Flaps & Speeds",
               "tier": "normal"
             },
@@ -549,7 +569,7 @@
               "id": "elevator-trim",
               "info": "Takeoff position, neutral.",
               "label": "Elevator Trim",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "NEUTRAL",
@@ -601,11 +621,11 @@
               "tier": "normal"
             },
             {
-              "action": "ON + ALT",
+              "action": "Alt",
               "id": "transponder",
               "info": "Before entering the runway.",
               "label": "Transponder",
-              "tier": "normal"
+              "tier": "quick"
             }
           ],
           "title": "Lineup"
@@ -628,7 +648,7 @@
             {
               "action": "ROTATE",
               "id": "rotate",
-              "info": "VR 70-85 MPH with flaps 0, 65-75 MPH with flaps 2, depending on weight.",
+              "info": "VR 85 MPH at maximum weight with no flaps. When lighter, or with flaps, the aircraft gets light on its wheels from about 65 MPH, so keep back pressure on and expect to lift off earlier.",
               "label": "At VR",
               "tier": "quick"
             },
@@ -640,9 +660,9 @@
               "tier": "quick"
             },
             {
-              "action": "97-105 MPH",
+              "action": "105 MPH",
               "id": "initial-climb",
-              "info": "Hold Vy until at a safe altitude. On a short field or soft field takeoff, hold Vx (76-84 MPH at sea level) until obstacles are cleared, then accelerate to Vy.",
+              "info": "Hold Vy until at a safe altitude. On a short field or soft field takeoff, hold Vx (84 MPH at sea level) until obstacles are cleared, then accelerate to Vy.",
               "label": "Vy Climb",
               "tier": "normal"
             }
@@ -660,20 +680,21 @@
             {
               "action": "SET",
               "id": "climb-power-set",
-              "info": "At 1000 ft AGL. Normal climb: 25 inHG MAP, 2400 RPM, 120 MPH. Max power climb: full MAP, max RPM, Vy.",
+              "info": "At 1000 ft AGL. 24 inHg MAP, or as far as engine temperatures will tolerate, propeller 2400 RPM max. Normal climb at 110 MPH. Best rate of climb is 105 MPH at sea level, about 1 MPH less per 1000 ft.",
               "label": "Climb Power",
               "tier": "quick"
             },
             {
               "action": "UP",
               "id": "landing-gear-confirm",
+              "info": "Instrument panel. The amber light above the gear switch shows the gear is up.",
               "label": "Landing Gear",
               "tier": "quick"
             },
             {
               "action": "OFF (MID)",
               "id": "gear-selector-off",
-              "info": "Instrument panel.",
+              "info": "Instrument panel. The middle position takes power off the gear motor. Wait for the gear to finish retracting, because OFF stops it part way. Skip this if the 3-way gear switch option is off in the tablet.",
               "label": "Gear Selector",
               "tier": "normal"
             },
@@ -693,9 +714,23 @@
             {
               "action": "OFF",
               "id": "fuel-pump-climb",
-              "info": "Or as required.",
+              "info": "At 1000 ft AGL.",
               "label": "Electric Fuel Pump",
+              "tier": "quick"
+            },
+            {
+              "action": "Check",
+              "id": "cht",
+              "info": "Right instrument panel and the JPI EDM 830. The EDM shows a cylinder in red above 380°F. Keep cylinders below 400°F except in an emergency.",
+              "label": "CHT",
               "tier": "normal"
+            },
+            {
+              "action": "Lean As Required",
+              "id": "mixture",
+              "info": "Lean as altitude increases.",
+              "label": "Mixture",
+              "tier": "full"
             },
             {
               "action": "AS DESIRED",
@@ -731,7 +766,7 @@
             {
               "action": "SET",
               "id": "cruise-power",
-              "info": "Set MAP and RPM from the 55%, 65% or 75% cruise power tables (2100-2400 RPM).",
+              "info": "Set MAP and RPM from the 55%, 65% or 75% cruise power tables. 2000-2400 RPM is recommended. The 55% and 65% tables start at 2100 RPM, the 75% table at 2200 RPM.",
               "label": "Cruise Power",
               "tier": "quick"
             },
@@ -795,7 +830,7 @@
             {
               "action": "SET",
               "id": "descent-power",
-              "info": "15-17 inHG MAP at cruise RPM, about 700 fpm. Top of descent for a 3° path: thousands of feet to lose x 3, plus 10 NM.",
+              "info": "Reduce MAP and leave the propeller at cruise RPM. The gear horn sounds below about 12 inHg with the gear up. For a 3° path, start down about 3 NM out for every 1000 ft to lose.",
               "label": "Descent Power",
               "tier": "quick"
             },
@@ -832,11 +867,18 @@
         {
           "items": [
             {
+              "action": "Off",
+              "id": "autopilot-master",
+              "info": "Disconnect button on the yoke, or hold the Mode button for more than 3 seconds.",
+              "label": "Autopilot Master",
+              "tier": "normal"
+            },
+            {
               "action": "CONFIRM",
               "id": "landing-speeds",
-              "info": "VREF 70-85 MPH depending on weight. Subtract 5 MPH for short or soft field, add 5 MPH if flaps are not full. Enter the pattern at no more than 125 MPH.",
+              "info": "Pattern at 120 MPH. Final at 90 MPH with full flaps, or 95 MPH with no flaps. Add 5 MPH when windy.",
               "label": "Landing Speeds",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CHECK QNH",
@@ -873,28 +915,28 @@
             {
               "action": "DOWN",
               "id": "gear-down",
-              "info": "Instrument panel. On downwind. Max gear speed 148 MPH, 125 MPH recommended.",
+              "info": "Instrument panel. On downwind, below 125 MPH. Extending is allowed up to 150 MPH but loads the gear motor and doors. If the switch was left at OFF, make sure it goes all the way to DOWN.",
               "label": "Landing Gear",
               "tier": "quick"
             },
             {
               "action": "FLAPS 1",
               "id": "flaps-downwind",
-              "info": "On downwind at about 100 MPH (VREF + 15 KIAS). Max flap speed 125 MPH, 100 MPH recommended.",
+              "info": "On downwind. Below 100 MPH recommended, max flap speed 125 MPH.",
               "label": "Flaps",
               "tier": "normal"
             },
             {
               "action": "FLAPS 2",
               "id": "flaps-base",
-              "info": "Base turn. Descend at 500-700 fpm, hold at least VREF + 10 KIAS, stay above 500 ft AGL until turning final.",
+              "info": "Base turn. Flaps 2 is 18°.",
               "label": "Flaps (Base)",
               "tier": "normal"
             },
             {
               "action": "FULL",
               "id": "flaps-final",
-              "info": "On final. VREF + 5 KIAS until landing is assured, then cross the threshold at VREF.",
+              "info": "On final. Trim for about 90 MPH with full flaps, or 95 MPH with no flaps. Add 5 MPH when windy.",
               "label": "Flaps (Final)",
               "tier": "normal"
             }
@@ -904,8 +946,9 @@
         {
           "items": [
             {
-              "action": "DOWN & 3 GREEN",
+              "action": "Down & Green",
               "id": "gear-check-final",
+              "info": "Instrument panel, below the gear switch. One green light shows all three gears down and locked. The light is very dim when the nav lights are on.",
               "label": "Landing Gear",
               "tier": "quick"
             },
@@ -920,6 +963,13 @@
               "id": "lights-check-final",
               "label": "Landing Lights",
               "tier": "normal"
+            },
+            {
+              "action": "Rich",
+              "id": "mixture",
+              "info": "Lean as required at airports above 4,000 ft.",
+              "label": "Mixture",
+              "tier": "quick"
             },
             {
               "action": "MAX RPM",
@@ -939,17 +989,17 @@
         {
           "items": [
             {
-              "action": "IDLE",
-              "id": "throttle-landing",
-              "info": "At 50 ft or the threshold, retard slowly to idle.",
-              "label": "Throttle",
+              "action": "FLARE",
+              "id": "flare",
+              "info": "Start at about 10 to 20 ft. Raise the nose gradually and touch down on the main gear first.",
+              "label": "Flare",
               "tier": "quick"
             },
             {
-              "action": "FLARE",
-              "id": "flare",
-              "info": "At about 10 ft. Touch down on the main gear first.",
-              "label": "Flare",
+              "action": "IDLE",
+              "id": "throttle-landing",
+              "info": "Ease it back to idle during the flare. Closing it too early makes the aircraft sink and land hard.",
+              "label": "Throttle",
               "tier": "quick"
             },
             {
@@ -993,7 +1043,7 @@
               "action": "OFF",
               "id": "fuel-pump-after",
               "label": "Electric Fuel Pump",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "OFF",
@@ -1024,7 +1074,7 @@
               "action": "SET",
               "id": "parking-brake-shut",
               "label": "Parking Brake",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "IDLE",

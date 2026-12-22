@@ -21,9 +21,9 @@
             {
               "action": "REMOVED",
               "id": "ejection-seat-pin",
-              "info": "Seat. Remove and stow the ejection seat safety pin.",
+              "info": "Seat. Remove and stow the ejection seat safety pin. The seat cannot be armed while the pin is in.",
               "label": "Ejection Seat PIN",
-              "tier": "full"
+              "tier": "quick"
             },
             {
               "action": "SAFE",
@@ -51,20 +51,6 @@
               "id": "parking-brake",
               "info": "Left Vertical Panel. Prevents the aircraft from rolling during prep.",
               "label": "Parking Brake",
-              "tier": "quick"
-            },
-            {
-              "action": "ADJUST",
-              "id": "rudder-pedals",
-              "info": "Cockpit floor.",
-              "label": "Rudder Pedals",
-              "tier": "normal"
-            },
-            {
-              "action": "CONNECT",
-              "id": "oxygen-g-suit",
-              "info": "Seat. Connect the oxygen, G-suit and helmet leads.",
-              "label": "Oxygen & G-Suit",
               "tier": "normal"
             },
             {
@@ -72,7 +58,7 @@
               "id": "harness",
               "info": "Seat. Fasten the harness and leg restraints.",
               "label": "Harness",
-              "tier": "normal"
+              "tier": "full"
             }
           ],
           "title": "Safety Check"
@@ -81,24 +67,17 @@
           "items": [
             {
               "action": "OFF",
-              "id": "ipp-master",
-              "info": "Left Panel. IPP is the Integrated Power Package.",
-              "label": "IPP Master",
-              "tier": "quick"
-            },
-            {
-              "action": "OFF",
               "id": "icc-switches",
-              "info": "Left Panel. ICC1 and ICC2 inverter/controller/converter switches.",
-              "label": "ICC 1 & 2",
+              "info": "Left Panel, PTMS panel. ICC 1 and 2 are the engine generators. ICC 3, marked IPP, is the IPP generator.",
+              "label": "ICC 1, 2 & 3",
               "tier": "quick"
             },
             {
               "action": "NORM",
               "id": "cabin-pressure",
-              "info": "Left Panel. Cabin pressure selector.",
+              "info": "Left Panel, PTMS panel. Positions DUMP, NORM and ALTN. The knob has no function in the sim.",
               "label": "Cabin Pressure",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "OFF",
@@ -136,7 +115,7 @@
               "tier": "normal"
             },
             {
-              "action": "EXT",
+              "action": "SEL",
               "id": "jettison-selector",
               "info": "Left Vertical Panel. Stores jettison selector.",
               "label": "JETTISON Selector",
@@ -204,16 +183,9 @@
           "items": [
             {
               "action": "ON",
-              "id": "ipp-master-on",
-              "info": "Left Panel. Integrated Power Package master switch.",
-              "label": "IPP Master",
-              "tier": "quick"
-            },
-            {
-              "action": "ON",
               "id": "icc-switches-on",
-              "info": "Left Panel. Both ICC1 and ICC2.",
-              "label": "ICC 1 & 2",
+              "info": "Left Panel, PTMS panel. All three must be ON to power the engine start.",
+              "label": "ICC 1, 2 & 3",
               "tier": "quick"
             },
             {
@@ -224,9 +196,23 @@
               "tier": "quick"
             },
             {
+              "action": "START",
+              "id": "ipp-selector-start",
+              "info": "Left Panel, PTMS panel. Starts the IPP. The green light next to the knob starts blinking.",
+              "label": "IPP Selector",
+              "tier": "quick"
+            },
+            {
+              "action": "STEADY GREEN",
+              "id": "ipp-light",
+              "info": "Left Panel, next to the IPP knob. Blinks while the IPP starts and stays steady once it is running. The BURN caption also shows between the engine and fuel FABs.",
+              "label": "IPP Light",
+              "tier": "quick"
+            },
+            {
               "action": "AUTO",
               "id": "ipp-selector-auto",
-              "info": "Left Panel. Middle position.",
+              "info": "Left Panel, PTMS panel. Middle position. Turn back once the green light is steady.",
               "label": "IPP Selector",
               "tier": "quick"
             },
@@ -252,18 +238,18 @@
               "tier": "normal"
             },
             {
-              "action": "OPEN",
+              "action": "VERIFY OPEN",
               "id": "fuel-shutoff-valve",
-              "info": "PCD FUEL page. Main fuel shutoff valve (MSFOV). Open as required.",
+              "info": "PCD FUEL page. Main fuel shutoff valve (MFSOV). Normally open. The MFSOV command closes it in an emergency and needs a confirmation.",
               "label": "Fuel Shutoff Valve",
               "tier": "full"
             },
             {
-              "action": "CHECK",
-              "id": "remaining-brake-appl",
-              "info": "Left Vertical Panel. Remaining brake applications indicator.",
-              "label": "Remaining Brake Appl",
-              "tier": "full"
+              "action": "ON",
+              "id": "position-lights",
+              "info": "PCD MENU, LITES page, POSIT. Turns on the wing navigation lights.",
+              "label": "Position Lights",
+              "tier": "normal"
             }
           ],
           "title": "Pre-Start Flow"
@@ -275,13 +261,6 @@
               "id": "engine-switch-norm",
               "info": "Left Panel. Guarded switch.",
               "label": "ENGINE Switch",
-              "tier": "quick"
-            },
-            {
-              "action": "START",
-              "id": "ipp-selector-start",
-              "info": "Left Panel.",
-              "label": "IPP Selector",
               "tier": "quick"
             },
             {
@@ -301,8 +280,8 @@
             {
               "action": "VERIFY OFF",
               "id": "generator-low",
-              "info": "PCD left side. The GENERATOR LOW message should go out once the engine is running.",
-              "label": "GEN LOW Message",
+              "info": "PCD ICAWS. The GEN FAIL 1 & 2 caution shows until the engine generators come online, and should clear once the engine is running.",
+              "label": "GEN FAIL Caution",
               "tier": "quick"
             }
           ],
@@ -311,17 +290,10 @@
         {
           "items": [
             {
-              "action": "CHECK",
-              "id": "ipp-powered",
-              "info": "Left Panel. Check the IPP selector shows powered up.",
-              "label": "IPP Status",
-              "tier": "normal"
-            },
-            {
               "action": "VERIFY AUTO",
-              "id": "cabin-pressure",
-              "info": "Left Panel. Cabin pressure selector.",
-              "label": "Cabin Pressure",
+              "id": "ipp-powered",
+              "info": "Left Panel, PTMS panel. The knob stays in AUTO after the start.",
+              "label": "IPP Selector",
               "tier": "full"
             },
             {
@@ -346,20 +318,6 @@
               "tier": "normal"
             },
             {
-              "action": "AS REQUIRED",
-              "id": "strobe-lights",
-              "info": "PCD Menu Lights page.",
-              "label": "Strobe Lights",
-              "tier": "full"
-            },
-            {
-              "action": "ON",
-              "id": "iff",
-              "info": "PCD.",
-              "label": "IFF",
-              "tier": "normal"
-            },
-            {
               "action": "ON",
               "id": "land-taxi-lights",
               "info": "Left Vertical Panel.",
@@ -369,7 +327,7 @@
             {
               "action": "SET GROUND",
               "id": "iff-squawk",
-              "info": "PCD. Set the Mode 3A squawk code, then select GROUND.",
+              "info": "PCD, IFF page. Type the Mode 3 code, then set IFF MODE to its ground setting. The modes mimic the MSFS transponder.",
               "label": "IFF / Squawk",
               "tier": "normal"
             },
@@ -383,7 +341,7 @@
             {
               "action": "CHECK",
               "id": "backup-instruments",
-              "info": "Backup flight instrument. Check it is on and aligned.",
+              "info": "Center Instrument Panel. Backup flight instrument. Check it is on and set its barometric pressure.",
               "label": "Backup Instruments",
               "tier": "full"
             },
@@ -399,6 +357,13 @@
               "id": "nav-waypoints",
               "info": "PCD NAV page. Check the flight plan waypoints are loaded and set the NAV source. Flight plans are entered on the world map.",
               "label": "NAV Waypoints",
+              "tier": "normal"
+            },
+            {
+              "action": "COMPLETE",
+              "id": "vs-bit",
+              "info": "Left Panel, V/S BIT button next to the throttle. The vehicle systems test runs by itself; follow it on the FCS page. Required before takeoff. V/S BIT RUNNING shows during the test and V/S BIT NO GO if it has not been done.",
+              "label": "V/S BIT",
               "tier": "normal"
             },
             {
@@ -429,7 +394,7 @@
             {
               "action": "CHECK",
               "id": "refuel-system",
-              "info": "PCD FUEL page. Click REFUEL SYSTEM and check the refuel door or probe opens (external view). Click REFUEL PRE CNTCT and check it closes.",
+              "info": "PCD FUEL page. Select REFUEL and confirm, then check the refuel door opens (external view). Select REFUEL again to close it. Left open, it triggers OVERSPEED AAR above 400 knots.",
               "label": "Refuel System",
               "tier": "full"
             },
@@ -446,6 +411,13 @@
               "info": "Radio.",
               "label": "ATC Clearance",
               "tier": "full"
+            },
+            {
+              "action": "ENGAGE",
+              "id": "nose-wheel-steering",
+              "info": "Stick pinkie switch, bound to the sim's SET NOSE WHEEL STEERING TO LIMIT control. Steering starts disengaged, so the nose wheel will not turn until it is engaged.",
+              "label": "Nose Wheel Steering",
+              "tier": "quick"
             },
             {
               "action": "RELEASE",
@@ -483,9 +455,9 @@
             {
               "action": "ARMED",
               "id": "ejection-seat-armed",
-              "info": "Seat.",
+              "info": "Seat. A SEAT NOT ARMED caution shows above 80% RPM if the seat is still safe.",
               "label": "Ejection Seat",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "IN",
@@ -497,21 +469,21 @@
             {
               "action": "AS REQUIRED",
               "id": "anti-ice",
-              "info": "Pitot and engine anti-ice.",
+              "info": "PCD ENG page. A-ICE for the engine and ADS HT for the air data probes. Each has OFF, AUTO and ON; AUTO turns it on when icing is detected.",
               "label": "Anti-Ice",
               "tier": "full"
             },
             {
-              "action": "FLAPS 1",
+              "action": "MAN",
               "id": "manual-trim",
-              "info": "Flap lever. Flaps 1 selects manual trim, recommended for every takeoff. Autotrim is only active at Flaps 0.",
-              "label": "Manual Trim",
+              "info": "Sim flaps key (or the FCS button). Any flaps position but UP selects MAN mode: manual trim, with the G and AoA limiters off. The FCS page shows MAN. Recommended for every takeoff.",
+              "label": "FCS Mode",
               "tier": "normal"
             },
             {
-              "action": "SET 7-10",
+              "action": "SET NOSE UP",
               "id": "elevator-trim",
-              "info": "Elevator trim. Set 7 to 10 depending on payload.",
+              "info": "Trim control. Set some nose-up trim; the amount depends on payload. The FCS page shows the value next to MAN.",
               "label": "Elevator Trim",
               "tier": "quick"
             },
@@ -528,6 +500,20 @@
               "info": "Helmet.",
               "label": "Helmet Visor",
               "tier": "full"
+            },
+            {
+              "action": "ON",
+              "id": "strobe-lights",
+              "info": "PCD MENU, LITES page, STROB.",
+              "label": "Strobe Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "ALT",
+              "id": "iff",
+              "info": "PCD, IFF page. Change IFF MODE from ground to ALT for takeoff, which sends the code and altitude.",
+              "label": "IFF",
+              "tier": "quick"
             }
           ],
           "title": "Lineup"
@@ -541,9 +527,9 @@
         {
           "items": [
             {
-              "action": "SET 80% N2",
+              "action": "SET 80%",
               "id": "throttle-80",
-              "info": "Left Panel. Hold the brakes and set 80% N2 before brake release.",
+              "info": "Left Panel. Hold the brakes and set 80% throttle before brake release. The ENGINE area of the PCD status bar shows the throttle setting.",
               "label": "Throttle",
               "tier": "quick"
             },
@@ -557,7 +543,7 @@
             {
               "action": "MRT",
               "id": "throttle-mrt",
-              "info": "Left Panel. Military Rated Thrust, about 105%.",
+              "info": "Left Panel. Military Rated Thrust, about 100% RPM, without afterburner.",
               "label": "Throttle",
               "tier": "quick"
             },
@@ -594,10 +580,10 @@
               "tier": "quick"
             },
             {
-              "action": "FLAPS 0",
+              "action": "AUTO",
               "id": "autotrim-engage",
-              "info": "Flap lever. Flaps 0 selects autotrim. Select once stabilized in conventional mode above 100 ft AGL.",
-              "label": "Autotrim",
+              "info": "Sim flaps key UP (or the FCS button). AUTO mode trims by itself and turns the G and AoA limiters on. The FCS page shows AUTO. Select once stabilized above 100 ft AGL.",
+              "label": "FCS Mode",
               "tier": "normal"
             },
             {
@@ -608,11 +594,18 @@
               "tier": "normal"
             },
             {
+              "action": "ON",
+              "id": "autopilot",
+              "info": "PCD FCS page, A/P. Set the modes on the AP/AT page: ALT SEL, HDG SEL or RTE HOLD to follow the flight plan.",
+              "label": "Autopilot",
+              "tier": "normal"
+            },
+            {
               "action": "CHECK",
               "id": "cabin-press-climb",
-              "info": "Left Panel. Check cabin pressurization.",
+              "info": "PCD status bar, BARO area. Shows cabin pressurization. A CABIN PRESS caution shows if the cabin is not pressurized.",
               "label": "Cabin Pressure",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "CHECK",
@@ -636,20 +629,6 @@
               "tier": "full"
             },
             {
-              "action": "SAFE",
-              "id": "master-arm-enroute",
-              "info": "Center Instrument Panel.",
-              "label": "Master Arm",
-              "tier": "normal"
-            },
-            {
-              "action": "SET",
-              "id": "coms-nav",
-              "info": "PCD. Set the displays, COMS and NAV as needed.",
-              "label": "COMS & NAV",
-              "tier": "normal"
-            },
-            {
               "action": "SET STD",
               "id": "altimeter-std",
               "info": "PCD. Set standard pressure (29.92/1013) at the transition altitude.",
@@ -668,19 +647,31 @@
         {
           "items": [
             {
+              "action": "SAFE",
+              "id": "master-arm",
+              "info": "Center Instrument Panel.",
+              "label": "Master Arm",
+              "tier": "normal"
+            },
+            {
+              "action": "SET",
+              "id": "coms-nav",
+              "info": "PCD. Set the displays, COMS and NAV as needed.",
+              "label": "COMS & NAV",
+              "tier": "normal"
+            },
+            {
               "action": "SET LOCAL",
               "id": "altimeter-local",
               "info": "PCD. Set local pressure passing the transition level on descent.",
               "label": "Altimeter",
               "tier": "normal"
-            },
-            {
-              "action": "FLAPS 1",
-              "id": "manual-trim",
-              "info": "Flap lever. Flaps 1 selects manual trim, recommended for landings flown with the On Speed AOA technique. Autotrim changes to direct law below 50 ft AGL.",
-              "label": "Manual Trim",
-              "tier": "quick"
-            },
+            }
+          ],
+          "title": "Descent"
+        },
+        {
+          "items": [
             {
               "action": "ON",
               "id": "landing-lights-app",
@@ -689,17 +680,24 @@
               "tier": "normal"
             },
             {
+              "action": "OFF",
+              "id": "autopilot",
+              "info": "PCD FCS page, A/P. The pattern and landing are flown by hand.",
+              "label": "Autopilot",
+              "tier": "normal"
+            },
+            {
               "action": "800 FT AGL",
               "id": "pattern-entry",
               "info": "Upwind leg. Runway heading at 400 to 500 KIAS.",
               "label": "Pattern Entry",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
-              "action": "BELOW 300 KIAS",
+              "action": "3G",
               "id": "break-turn",
-              "info": "Upwind leg, at least 1.5 NM abeam. 3G break into the downwind leg. Leave the break at about 250 to 300 KIAS and hold 800 ft AGL.",
-              "label": "3G Break Turn",
+              "info": "Upwind leg, at least 1.5 NM abeam. Enter at 400 to 500 KIAS and break into the downwind leg at 3G. Roll out at about 250 to 300 KIAS and hold 800 ft AGL.",
+              "label": "Break Turn",
               "tier": "normal"
             },
             {
@@ -707,6 +705,13 @@
               "id": "gear-down",
               "info": "Left Vertical Panel. Downwind leg, below 300 KIAS.",
               "label": "Gear",
+              "tier": "quick"
+            },
+            {
+              "action": "MAN",
+              "id": "manual-trim",
+              "info": "Sim flaps key (or the FCS button). Any flaps position but UP selects MAN mode: manual trim, with the G and AoA limiters off. Above 400 KIAS in MAN the FCS DEGRADED caution shows. Depending on the PMD/DR page setting, gear down or descending below 50 ft AGL selects MAN by itself.",
+              "label": "FCS Mode",
               "tier": "quick"
             },
             {
@@ -808,6 +813,66 @@
       ],
       "id": "landing",
       "title": "Landing"
+    },
+    {
+      "groups": [
+        {
+          "items": [
+            {
+              "action": "SET",
+              "id": "parking-brake",
+              "info": "Left Vertical Panel. Prevents the aircraft from rolling.",
+              "label": "Parking Brake",
+              "tier": "quick"
+            },
+            {
+              "action": "SAFE",
+              "id": "ejection-seat",
+              "info": "Seat.",
+              "label": "Ejection Seat",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "land-taxi-lights",
+              "info": "Left Vertical Panel.",
+              "label": "LAND/TAXI Lights",
+              "tier": "normal"
+            },
+            {
+              "action": "OFF",
+              "id": "throttle",
+              "info": "Left Panel. Full aft. The engine stops once the ENGINE switch is also OFF.",
+              "label": "Throttle",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "engine-switch",
+              "info": "Left Panel. With the throttle full aft, stops the engine. The IPP shuts down by itself once the engine stops.",
+              "label": "ENGINE Switch",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "icc-switches",
+              "info": "Left Panel, PTMS panel.",
+              "label": "ICC 1, 2 & 3",
+              "tier": "quick"
+            },
+            {
+              "action": "OFF",
+              "id": "batt-switch",
+              "info": "Left Panel, PTMS panel.",
+              "label": "BATT Switch",
+              "tier": "quick"
+            }
+          ],
+          "title": "Shutdown"
+        }
+      ],
+      "id": "shutdown-secure",
+      "title": "Shutdown & Secure"
     }
   ],
   "description": "Conventional takeoff and landing (CTOL) variant of the F-35, with most systems run through the panoramic cockpit display.",

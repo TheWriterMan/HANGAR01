@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, CheckCircle2, Info, AlertOctagon } from 'lucide-react';
+import CircuitFigure from './CircuitFigure';
 import PostChecklist from './PostChecklist';
 import { parseChecklistLines } from '../../utils/postChecklist';
 
@@ -46,6 +47,7 @@ export interface MarkdownBlock {
     | 'number-list'
     | 'callout'
     | 'checklist'
+    | 'circuit'
     | 'code-block'
     | 'image'
     | 'link-card'
@@ -198,6 +200,11 @@ export function parseMarkdown(markdown: string): MarkdownBlock[] {
           title: tone.slice('checklist'.length).trim() || 'Checklist',
           lines: calloutLines,
         });
+        continue;
+      }
+      // `:::circuit` draws a traffic circuit; its lines are `Leg | setting | setting`
+      if (tone === 'circuit') {
+        blocks.push({ type: 'circuit', lines: calloutLines.filter((l) => l.trim()) });
         continue;
       }
       blocks.push({
@@ -442,6 +449,8 @@ export const MarkdownBlocks: React.FC<MarkdownBlocksProps> = ({ blocks, renderCh
                 items={parseChecklistLines(block.lines)}
               />
             );
+          case 'circuit':
+            return <CircuitFigure key={index} lines={block.lines} />;
           case 'image':
             return (
               <figure key={index} className="my-8 border border-border bg-surface">
