@@ -327,7 +327,7 @@
             {
               "action": "SET GROUND",
               "id": "iff-squawk",
-              "info": "PCD, IFF page. Type the Mode 3 code, then set IFF MODE to its ground setting. The modes follow the MSFS transponder: off, standby, on, ALT and ground.",
+              "info": "PCD, IFF page. Type the Mode 3 code, then set IFF MODE to its ground setting. The modes mimic the MSFS transponder.",
               "label": "IFF / Squawk",
               "tier": "normal"
             },
@@ -529,7 +529,7 @@
             {
               "action": "SET 80%",
               "id": "throttle-80",
-              "info": "Left Panel. Hold the brakes and set 80% on the PCD ENG page before brake release.",
+              "info": "Left Panel. Hold the brakes and set 80% throttle before brake release. The ENGINE area of the PCD status bar shows the throttle setting.",
               "label": "Throttle",
               "tier": "quick"
             },

@@ -271,7 +271,7 @@
             {
               "action": "ON",
               "id": "autothrust",
-              "info": "Overhead Panel. Engage the ATS lever.",
+              "info": "Overhead Panel. Engage both ATS levers.",
               "label": "Autothrust",
               "tier": "quick"
             },
@@ -1627,7 +1627,7 @@
             {
               "action": "OFF",
               "id": "crts",
-              "info": "Main Panel. Turn each display screen off with its brightness knob.",
+              "info": "Turn each display screen off with its brightness knob.",
               "label": "CRTs",
               "tier": "full"
             },

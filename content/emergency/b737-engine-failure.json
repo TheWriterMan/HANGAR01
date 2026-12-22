@@ -15,8 +15,8 @@
           "Fire bell, the red master FIRE WARN light, and the engine fire switch lit red",
           "Airframe vibration together with abnormal engine indications",
           "Engine separation: all primary and secondary indications for that engine lost, with noise and yaw",
-          "Engine failure with N1 at zero",
-          "Engine failure with smoke or fumes in the flight deck or cabin (added in Boeing's 2024 QRH)"
+          "Engine failure with N1 at zero (Southwest's guidance; not in Boeing's 2009 condition list)",
+          "On the 737 MAX only: engine failure with smoke or fumes in the flight deck or cabin (Boeing QRH page dated Nov 2024)"
         ],
         "note": "Treat any fire warning as a real fire, even if it goes out when you close the thrust lever. An ENG OVERHEAT light alone has its own checklist, which sends you here if the light stays on.",
         "sources": [
@@ -34,7 +34,7 @@
           "ENG FAIL in amber on the EGT gauge: N2 below 50% with the start lever still at IDLE",
           "N1, N2 and EGT falling with no fire warning and no heavy vibration (a flame-out)",
           "Yaw or roll towards the failed engine; in cruise the autopilot holds the wings level with the control wheel turned, and may disconnect",
-          "Follow-on lights with MASTER CAUTION: LOW OIL PRESSURE, the generator SOURCE OFF and hydraulic LOW PRESSURE",
+          "LOW OIL PRESSURE on the engine display, then MASTER CAUTION with the generator SOURCE OFF and hydraulic LOW PRESSURE lights",
           "Another checklist tells you to shut the engine down"
         ],
         "note": "If the failure comes with vibration, separation or zero N1, use the fire or severe damage checklist instead. In cruise the follow-on electrical and hydraulic lights can hide the fact that the engine has failed.",
@@ -97,19 +97,27 @@
     ],
     "scenarios": [
       {
-        "title": "First try: cruise flame-out",
+        "title": "First try: engine failure in cruise",
         "steps": [
           {
-            "text": "Level at cruise with the autopilot on, open FAILURES, ENGINE, PROGRAMMED and activate Engine 1 Flame-Out.",
-            "sources": ["pmdg-intro"]
+            "text": "Level at cruise with the autopilot on, open FAILURES, ENGINE, PROGRAMMED and activate Engine 1 Severe Damage. PMDG forum users report that this one stays failed.",
+            "sources": ["pmdg-intro", "pmdg-forum-flameout"]
           },
           {
-            "text": "Watch for the Engine Failure or Shutdown signs, then run that checklist.",
-            "sources": ["qrh-ng-2009", "nasa-alerting"]
+            "text": "If you are above the engine-out maximum altitude, do this before the checklist: disconnect the autothrottle and set CON thrust, then on the CDU CRZ page select ENG OUT and the failed engine to get the engine-out speed and maximum altitude.",
+            "sources": ["fctm-2008"]
           },
           {
-            "text": "In the older PMDG 737NGX, users found the flame-out relit by itself almost at once. If that happens, use Engine 1 Severe Damage for a failure that stays, and pick the checklist from what you see.",
-            "sources": ["avsim-ngx-restart"]
+            "text": "Set that maximum altitude and the engine-out speed on the MCP, let the speed decay to it, then engage LVL CHG to drift down.",
+            "sources": ["fctm-2008"]
+          },
+          {
+            "text": "Pick the checklist from what you see. With N1 at zero, expect the severe damage checklist.",
+            "sources": ["qrh-ng-2009", "swa-aom-2024", "avsim-ngx-restart"]
+          },
+          {
+            "text": "Engine 1 Flame-Out usually relights by itself and clears the failure, often before you finish the checklist. PMDG's forum calls this normal flame-out protection. Use it to practise recognition only.",
+            "sources": ["pmdg-forum-relight", "pmdg-forum-flameout"]
           }
         ]
       },
@@ -117,8 +125,8 @@
         "title": "V1 cut",
         "steps": [
           {
-            "text": "Before takeoff, open FAILURES, ENGINE, PROGRAMMED and set Engine 1 V1-Cut. In the older 737NGX, setting it active failed the engine at the next V1.",
-            "sources": ["pmdg-intro", "avsim-ngx-v1cut"]
+            "text": "Before takeoff, open FAILURES, ENGINE, PROGRAMMED and activate Engine 1 Vr-Cut. One user of the MSFS version reports that the V1 and Vr cuts both trigger slightly early, so the Vr cut behaves like a V1 cut. If the engine fails before V1, reject the takeoff.",
+            "sources": ["pmdg-intro", "pmdg-forum-vr-cut", "avsim-ngx-v1cut"]
           },
           {
             "text": "Continue the takeoff: after V1 you are committed to flying.",
@@ -167,7 +175,7 @@
           "action": "DISENGAGE",
           "memory": true,
           "info": "The pilot flying disconnects it before touching the failed engine's thrust lever.",
-          "sources": ["qrh-ng-2009", "ntsb-ng-qrc-2018", "fctm-2008"]
+          "sources": ["qrh-ng-2009", "fctm-2008"]
         },
         {
           "id": "thrust-lever",
@@ -182,8 +190,8 @@
           "label": "Engine start lever (affected engine)",
           "action": "CONFIRM, CUTOFF",
           "memory": true,
-          "info": "Shuts off fuel at the engine. Boeing has one pilot touch and name the lever and the other confirm before it moves.",
-          "sources": ["qrh-ng-2009", "fctm-2008", "b737-malfunctions"]
+          "info": "Closes both the engine and spar fuel valves. Boeing has one pilot touch and name the lever and the other confirm before it moves.",
+          "sources": ["qrh-ng-2009", "boeing-fcom-2000", "fctm-2008"]
         },
         {
           "id": "fire-switch-pull",
@@ -257,7 +265,12 @@
           "id": "apu-available",
           "if": "The APU is available for start",
           "steps": [
-            { "id": "apu-start", "label": "APU", "action": "START", "sources": ["qrh-ng-2009"] },
+            {
+              "id": "apu-start",
+              "label": "APU",
+              "action": "START",
+              "sources": ["qrh-ng-2009"]
+            },
             {
               "id": "apu-gen-on",
               "label": "APU GEN switch (affected side, when the APU is running)",
@@ -360,7 +373,12 @@
           "id": "apu-available",
           "if": "The APU is available for start",
           "steps": [
-            { "id": "apu-start", "label": "APU", "action": "START", "sources": ["qrh-ng-2009"] },
+            {
+              "id": "apu-start",
+              "label": "APU",
+              "action": "START",
+              "sources": ["qrh-ng-2009"]
+            },
             {
               "id": "apu-gen-on",
               "label": "APU GEN switch (affected side, when the APU is running)",
@@ -408,14 +426,6 @@
   ],
   "followUp": [
     {
-      "text": "In cruise, disconnect the autothrottle and set CON thrust. On the CDU CRZ page select ENG OUT, then the failed engine, to get the engine-out speed and maximum altitude.",
-      "sources": ["fctm-2008"]
-    },
-    {
-      "text": "Set that maximum altitude and the engine-out speed on the MCP, let the speed decay to it, then engage LVL CHG to drift down.",
-      "sources": ["fctm-2008"]
-    },
-    {
       "text": "Don't restart an engine that had a fire unless it is critical for safe flight. A restart is only an option with N1 rotation, no fire and no abnormal airframe vibration, using the Engine In-Flight Start checklist.",
       "sources": ["b737-malfunctions", "qrh-ng-2009"]
     },
@@ -437,13 +447,16 @@
       "text": "Fly final at VREF 15 + 5 kt (or VREF ICE + 5 kt) at least, to keep a manoeuvre margin and go-around speed.",
       "sources": ["qrh-ng-2009"]
     },
-    { "text": "Use engine anti-ice on the operating engine only.", "sources": ["qrh-ng-2009"] },
+    {
+      "text": "Use engine anti-ice on the operating engine only.",
+      "sources": ["qrh-ng-2009"]
+    },
     {
       "text": "Descent checklist: set the autobrake and landing data for VREF 15. Before landing, set the GPWS FLAP INHIBIT switch to FLAP INHIBIT, the operating engine's ENGINE START switch to CONT, and check flaps 15 with the green light.",
       "sources": ["qrh-ng-2009"]
     },
     {
-      "text": "On fail-passive airplanes, fly a single-autopilot or flight-director approach without the autothrottle. Autoland with one engine needs a fail-operational autopilot and flaps 30; it is not allowed with flaps 15.",
+      "text": "On fail-passive airplanes, fly a single-autopilot or flight-director approach; Boeing does not recommend using the autothrottle. Autoland with one engine needs a fail-operational autopilot and flaps 30; it is not allowed with flaps 15.",
       "sources": ["fctm-2008", "qrh-ng-2009"]
     },
     {
@@ -459,12 +472,12 @@
       "sources": ["fctm-2008"]
     },
     {
-      "text": "Go-around: flaps 1, hold VREF 15 + 5 kt to flap retraction altitude, and limit bank to 15 degrees below VREF 15 + 15 kt.",
+      "text": "Go-around: flaps 1; hold VREF 15 + 5 kt (or VREF ICE + 5 kt) to flap retraction altitude. Limit bank to 15 degrees below VREF 15 + 15 kt, VREF ICE + 5 kt or minimum manoeuvre speed, whichever is lower. Accelerate to flaps 1 manoeuvring speed before retracting flaps.",
       "sources": ["qrh-ng-2009"]
     },
     {
-      "text": "Some operators approve a flaps 30 landing with one engine when performance allows (VREF 30, flaps 15 for go-around); this page uses Boeing's flaps 15 default.",
-      "sources": ["qrh-ng-2009", "fctm-2008"]
+      "text": "The QRH for some airplanes also allows flaps 30 when performance allows (VREF 30, flaps 15 for go-around); this page uses flaps 15.",
+      "sources": ["qrh-ng-2009"]
     }
   ],
   "sources": [
@@ -493,18 +506,10 @@
       "note": "Unofficial copy of an operator's 737NG QRH. pp. 7.2–7.3, 7.10–7.11, 7.13, 7.18–7.21, 8.2–8.4"
     },
     {
-      "id": "ntsb-ng-qrc-2018",
-      "title": "B737NG Non-Normal Quick Reference Card",
-      "publisher": "NTSB docket (operator card)",
-      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=2-G+Operational+Factors+Group+Chairman's+Factual+Report+Attachment+6-Master.PDF&ID=40468247",
-      "official": false,
-      "note": "An operator's 2018 NG memory-item card; same memory items as the 2009 QRH"
-    },
-    {
       "id": "boeing-qrh-max-2024",
       "title": "737 FCOM bulletin TBC-37 and QRH pages 8.2–8.6 (2023–2024)",
       "publisher": "Boeing, via NTSB docket DCA24LA330",
-      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Operational%20Factors%20-%20Attachment%209%20-%20Boeing%20Postincident%20Guidance-Rel.pdf&ID=18679737",
+      "url": "http://web.archive.org/web/20260227055443/https://data.ntsb.gov/Docket/Document/docBLOB?ID=18679737&FileExtension=pdf&FileName=Operational%20Factors%20-%20Attachment%209%20-%20Boeing%20Postincident%20Guidance-Rel.pdf",
       "official": true,
       "note": "737 MAX, not NG; shows the current Boeing wording"
     },
@@ -514,21 +519,21 @@
       "publisher": "Boeing",
       "url": "http://pako1802.free.fr/NGX/PMDG-NGX-FCTM.pdf",
       "official": false,
-      "note": "Unofficial copy. pp. 3.36, 3.40–3.42, 4.13, 5.32–5.33, 5.77–5.79, 6.52, 8.6–8.10"
+      "note": "Unofficial copy. pp. 3.36, 3.40–3.42, 4.13–4.14, 5.32–5.33, 5.79, 6.52, 8.6–8.10"
     },
     {
       "id": "boeing-fcom-2000",
-      "title": "737-600/-700/-800/-900 Operations Manual (D6-27370-TBC, 2000)",
+      "title": "737-600/-700/-800/-900 Operations Manual (D6-27370-TBC, Rev 10, 30 Sep 2002)",
       "publisher": "Boeing",
       "url": "https://toulouse747.com/wp-content/uploads/2018/12/Boeing-B737-700-800-900-Operations-Manual.pdf",
       "official": false,
-      "note": "Unofficial copy. p. 7.10.8, ENG FAIL alert"
+      "note": "Unofficial copy. p. 7.10.7, ENG FAIL alert; p. 7.15.6, start lever"
     },
     {
       "id": "nasa-alerting",
       "title": "B737NG Alerting Issues: Single engine failure/fire",
       "publisher": "NASA Ames Flight Cognition Lab",
-      "url": "https://hsi.arc.nasa.gov/flightcognition/download/appendix/737NG/4_B737%20EngineFailureFire%20.pdf",
+      "url": "http://web.archive.org/web/20220519235158/https://hsi.arc.nasa.gov/flightcognition/download/appendix/737NG/4_B737%20EngineFailureFire%20.pdf",
       "official": true,
       "note": "Alerts and cues for an engine failure or fire at V1 and in cruise"
     },
@@ -560,7 +565,7 @@
       "id": "swa-aom-2024",
       "title": "Southwest Airlines B737 Aircraft Operating Manual, 5.5.4 Engine Failure or Shutdown",
       "publisher": "NTSB docket DCA24LA330 (operator manual)",
-      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Operational%20Factors%20-%20Attachment%204%20-%20Southwest%20Airlines%20B737%20Operating%20Manual%20%5BExcerpts%5D-Rel.pdf&ID=18679879",
+      "url": "http://web.archive.org/web/20260226211306/https://data.ntsb.gov/Docket/Document/docBLOB?ID=18679879&FileExtension=pdf&FileName=Operational%20Factors%20-%20Attachment%204%20-%20Southwest%20Airlines%20B737%20Operating%20Manual%20%5BExcerpts%5D-Rel.pdf",
       "official": false,
       "note": "One airline's guidance on telling failure from severe damage"
     },
@@ -584,7 +589,7 @@
       "id": "avsim-ngx-restart",
       "title": "Not possible to restart failed engine in flight (PMDG 737NGX forum thread, 2015)",
       "publisher": "AVSIM",
-      "url": "https://www.avsim.com/forums/topic/464699-not-possible-to-restart-failed-engine-in-flight",
+      "url": "https://www.avsim.com/forums/topic/464699-not-possible-to-restart-failed-engine-in-flight/page/2/",
       "official": false,
       "note": "User reports from the older 737NGX, not the MSFS version"
     },
@@ -594,7 +599,31 @@
       "publisher": "AVSIM",
       "url": "https://www.avsim.com/forums/topic/400178-setting-how-the-failures-work",
       "official": false,
-      "note": "FS2Crew developer: a V1 or VR cut set active fails the engine the next time you reach that speed (737NGX)"
+      "note": "FS2Crew developer: a VR cut set active fails the engine the next time you reach VR (737NGX)"
+    },
+    {
+      "id": "pmdg-forum-relight",
+      "title": "Engine flame-out failure clears itself (PMDG 737 for MSFS forum thread, 2026)",
+      "publisher": "PMDG forum",
+      "url": "https://forum.pmdg.com/forum/main-forum/pmdg-737-for-msfs/systems-propulsion/387452-a-bug-maybe-not-was-found-about-failures-setting-engine-flam-out",
+      "official": false,
+      "note": "A user's explanation, marked as the answer by PMDG staff: the relight is flame-out protection"
+    },
+    {
+      "id": "pmdg-forum-flameout",
+      "title": "Engine flame-out simulation, possible bug (PMDG 737 for MSFS forum thread, 2026)",
+      "publisher": "PMDG forum",
+      "url": "https://forum.pmdg.com/forum/main-forum/pmdg-737-for-msfs/systems-propulsion/403236-engine-flame-out-simulation-possibe-bug",
+      "official": false,
+      "note": "User reports: the flame-out relights; use an engine failure if the engine should stay dead"
+    },
+    {
+      "id": "pmdg-forum-vr-cut",
+      "title": "Programming engine failure (PMDG 737 for MSFS forum thread, 2022)",
+      "publisher": "PMDG forum",
+      "url": "https://forum.pmdg.com/forum/main-forum/pmdg-737-for-msfs/general-discussion-no-support/228578-programming-engine-failure",
+      "official": false,
+      "note": "One user's report that the V1 and Vr cuts trigger slightly early"
     }
   ]
 }

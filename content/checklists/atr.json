@@ -403,7 +403,7 @@
             {
               "action": "Off",
               "id": "external-power-off",
-              "info": "Overhead Panel. Press EXT PWR off now that the engines provide power. Then disconnect ground power and remove the wheel chocks on the EFB Aircraft page.",
+              "info": "Overhead Panel. Press EXT PWR off now that the engines provide power. Set the parking brake if it is off, then disconnect ground power and remove the wheel chocks on the EFB Aircraft page.",
               "label": "External Power",
               "tier": "quick"
             },
@@ -463,7 +463,7 @@
             {
               "action": "Set",
               "id": "fgcp-taxi",
-              "info": "Glareshield. Select HDG mode, arm NAV mode, preselect cleared altitude, set IAS bug to VFTO or AUTO.",
+              "info": "Glareshield. Press HDG, then NAV again, because HDG cancels it. Check HDG is active, LNAV is armed and the cleared altitude is set.",
               "label": "FGCP",
               "tier": "normal"
             },
@@ -651,7 +651,7 @@
             {
               "action": "Engage",
               "id": "autopilot",
-              "info": "Glareshield (FGCP). With the NAV source on FM 1, press IAS and NAV, set the climb speed (160 KIAS ATR 42, 170 KIAS ATR 72), then press AP. The yaw damper engages with it. Check LNAV and IAS on the PFD.",
+              "info": "Glareshield (FGCP). Check IAS and LNAV show on the PFD, and press IAS or NAV only if one is missing. Set the climb speed (160 KIAS ATR 42, 170 KIAS ATR 72), then press AP. The yaw damper engages with it.",
               "label": "Autopilot",
               "tier": "quick"
             },
@@ -869,7 +869,7 @@
             {
               "action": "Arm",
               "id": "approach-mode",
-              "info": "Glareshield (FGCP). For an ILS, press HDG and steer to meet the localizer, turn the NAV source to V/ILS 1, set the ILS course, then press APP. LOC and GS show as armed on the PFD, and the localizer captures first. For an RNAV approach, stay on FM 1 with LNAV active and press APP.",
+              "info": "Glareshield (FGCP). For an ILS, press HDG and steer to meet the localizer. This cancels VNAV, so press VS or ALT to control height. Turn the NAV source to V/ILS 1, set the ILS course, then press APP. LOC and GS show as armed on the PFD, and the localizer captures first. For an RNAV approach, stay on FM 1 with LNAV active and press APP.",
               "label": "Approach Mode",
               "tier": "quick"
             }
@@ -1097,6 +1097,20 @@
               "id": "oxygen-supply-off",
               "info": "Overhead Panel. Main supply valve OFF.",
               "label": "Oxygen Supply",
+              "tier": "normal"
+            },
+            {
+              "action": "Off",
+              "id": "hydraulic-pumps-off",
+              "info": "Overhead Panel. Blue, Aux and Green pumps OFF.",
+              "label": "Hydraulic Pumps",
+              "tier": "normal"
+            },
+            {
+              "action": "Off",
+              "id": "windshield-heat-off",
+              "info": "Overhead Panel. Both L and R switches OFF.",
+              "label": "Windshield Heat",
               "tier": "normal"
             },
             {

@@ -60,7 +60,7 @@
               "action": "ON",
               "id": "master-switch",
               "label": "Master Switch",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "CHECK",
@@ -766,7 +766,7 @@
             {
               "action": "SET",
               "id": "cruise-power",
-              "info": "Set MAP and RPM from the 55%, 65% or 75% cruise power tables. 2000-2400 RPM is recommended, and the tables start at 2100 RPM.",
+              "info": "Set MAP and RPM from the 55%, 65% or 75% cruise power tables. 2000-2400 RPM is recommended. The 55% and 65% tables start at 2100 RPM, the 75% table at 2200 RPM.",
               "label": "Cruise Power",
               "tier": "quick"
             },
@@ -948,7 +948,7 @@
             {
               "action": "Down & Green",
               "id": "gear-check-final",
-              "info": "Instrument panel, below the gear switch. One green light shows all three gears down and locked.",
+              "info": "Instrument panel, below the gear switch. One green light shows all three gears down and locked. The light is very dim when the nav lights are on.",
               "label": "Landing Gear",
               "tier": "quick"
             },

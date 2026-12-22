@@ -1371,7 +1371,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "The modern, narrow-body standard of efficiency, featuring advanced fly-by-wire precision and a signature sidestick design.",
+  "description": "A single-aisle jet that burns about 20% less fuel per seat than the previous generation, flown by sidestick through fly-by-wire controls.",
   "manufacturer": "Airbus",
   "model": "A320",
   "slug": "a320",

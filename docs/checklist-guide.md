@@ -54,11 +54,13 @@ Checklists are written from reference material that is not part of the repo. Wor
 
 ### Metadata fields
 
-| Field       | Required | Values                                                                                                                                                                                                                              |
-| ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addon`     | Yes      | Developer name. Use `"Microsoft"` for default/bundled aircraft. Third-party examples: `"PMDG"`, `"FlyByWire"`, `"Milviz"`, `"FlightFX"`, `"Headwind"`, `"iniBuilds"`, `"Working Title"`, `"Black Square"`, `"Horizon Simulations"`. |
-| `flightsim` | Yes      | `"MSFS"` (currently the only supported sim).                                                                                                                                                                                        |
-| `simDepth`  | Yes      | `"Standard"` (basic default aircraft), `"High Fidelity"` (detailed systems but not full study-level), `"Study Level"` (accurate to real-world procedures, deep system modeling).                                                    |
+| Field            | Required | Values                                                                                                                                                                                                                              |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addon`          | Yes      | Developer name. Use `"Microsoft"` for default/bundled aircraft. Third-party examples: `"PMDG"`, `"FlyByWire"`, `"Milviz"`, `"FlightFX"`, `"Headwind"`, `"iniBuilds"`, `"Working Title"`, `"Black Square"`, `"Horizon Simulations"`. |
+| `flightsim`      | Yes      | `"MSFS"` (currently the only supported sim).                                                                                                                                                                                        |
+| `simDepth`       | Yes      | `"Standard"` (basic default aircraft), `"High Fidelity"` (detailed systems but not full study-level), `"Study Level"` (accurate to real-world procedures, deep system modeling).                                                    |
+| `imageCredit`    | No       | Credit for a photo that is not ours, shown in "About this checklist": `"<name>, <licence>, via Wikimedia Commons"` (add `, cropped` if you cropped it).                                                                             |
+| `imageCreditUrl` | No       | Link to the photo's source page.                                                                                                                                                                                                    |
 
 ### Phase
 

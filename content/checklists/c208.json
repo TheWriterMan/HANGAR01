@@ -82,7 +82,7 @@
             {
               "action": "PUSHED IN",
               "id": "fuel-shutoff-knob",
-              "info": "Center Pedestal. Push in to let fuel reach the engine. With it pulled out, the fuel selector warning sounds. The firewall valve is a separate handle.",
+              "info": "Center Pedestal. Push in to let fuel reach the engine. The firewall valve is a separate handle.",
               "label": "Fuel Cutoff",
               "tier": "normal"
             },
@@ -257,7 +257,7 @@
             {
               "action": "PUSHED IN",
               "id": "fuel-shutoff-knob",
-              "info": "Center Pedestal. Push in to let fuel reach the engine. With it pulled out, the fuel selector warning sounds. The firewall valve is a separate handle.",
+              "info": "Center Pedestal. Push in to let fuel reach the engine. The firewall valve is a separate handle.",
               "label": "Fuel Cutoff",
               "tier": "quick"
             },
@@ -1307,7 +1307,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "A legendary go-anywhere platform engineered to conquer unpaved strips and remote missions.",
+  "description": "A single-engine utility turboprop with high ground clearance and robust fixed gear, well suited to unimproved airports.",
   "manufacturer": "Cessna",
   "model": "208B",
   "slug": "c208",

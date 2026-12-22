@@ -149,7 +149,7 @@
               "id": "repeat-for-r-engine",
               "label": "Right Engine",
               "tier": "quick",
-              "info": "Repeat the same steps with ENGINE MASTER R and the START RIGHT button."
+              "info": "Repeat the same steps with ENGINE MASTER R and the START RIGHT button. If START RIGHT does not turn the right engine, use a key or button bound to Toggle Starter 2."
             },
             {
               "action": "Check both online",
@@ -657,7 +657,7 @@
       "title": "Shutdown"
     }
   ],
-  "description": "A sleek composite twin with two diesel piston engines, offering an intuitive and efficient flying experience.",
+  "description": "A sleek composite twin with two diesel piston engines, each controlled by a single power lever, and low fuel burn.",
   "manufacturer": "Diamond",
   "model": "DA62",
   "slug": "da62",

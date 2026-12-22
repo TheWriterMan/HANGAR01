@@ -102,10 +102,11 @@
               "tier": "normal"
             },
             {
-              "action": "ON",
+              "action": "OFF",
               "id": "fuel-pumps-boost",
-              "label": "Fuel pumps (boost)",
-              "tier": "quick"
+              "label": "Standby fuel pumps",
+              "tier": "full",
+              "info": "Not needed for a normal start. They are a backup for low fuel pressure."
             },
             {
               "action": "OFF",
@@ -122,7 +123,7 @@
             {
               "action": "Set",
               "id": "pressurization",
-              "info": "Pedestal, pressurization controller. Set the ACFT ALT scale to the planned cruise altitude plus 1,000 ft. The CABIN ALT scale should then read at least 500 ft above field pressure altitude. Auto-managed in MSFS Asobo default.",
+              "info": "Pedestal, pressurization controller. Set the ACFT ALT scale to the planned cruise altitude plus 1,000 ft. The CABIN ALT scale should then read at least 500 ft above field pressure altitude.",
               "label": "Pressurization",
               "tier": "full"
             }
@@ -404,10 +405,11 @@
               "tier": "full"
             },
             {
-              "action": "VR ~100–105 KIAS (weight dependent)",
+              "action": "VR ~105 KIAS",
               "id": "rotate",
               "label": "Rotate",
-              "tier": "quick"
+              "tier": "quick",
+              "info": "Rotate to about 10° nose up."
             },
             {
               "action": "GEAR UP",
@@ -805,10 +807,10 @@
               "tier": "quick"
             },
             {
-              "action": "OFF",
+              "action": "Confirm OFF",
               "id": "boost-pumps",
-              "label": "Boost pumps",
-              "tier": "quick"
+              "label": "Standby fuel pumps",
+              "tier": "full"
             },
             {
               "action": "OFF when props stop",
@@ -830,7 +832,7 @@
       "title": "Shutdown"
     }
   ],
-  "description": "A pressurized, highly versatile cabin-class aircraft that became the gold standard of corporate turboprops.",
+  "description": "A pressurized twin turboprop with seating for up to nine passengers, from the best-selling family of business turboprops.",
   "manufacturer": "Beechcraft",
   "model": "King Air",
   "slug": "king-air-350",

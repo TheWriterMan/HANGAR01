@@ -110,7 +110,7 @@
             {
               "action": "Program",
               "id": "fmc-preflight",
-              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index (35 is a usable default), TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
+              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index (10-50 is typical), TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
               "label": "FMC Preflight",
               "tier": "quick"
             },
@@ -118,7 +118,7 @@
               "action": "Set",
               "id": "trc-art",
               "info": "Main Panel, beside the engine displays. For a FLEX takeoff on a dry, clear runway: ART OFF, press TO FLX and set the FLEX temperature. For a full-thrust T.O.: ART AUTO.",
-              "label": "TRC/ART",
+              "label": "TRP/ART",
               "tier": "quick"
             }
           ],
@@ -526,8 +526,8 @@
             {
               "action": "Verify",
               "id": "trc-verify",
-              "info": "TRC shows T.O. or TOFLX.",
-              "label": "TRC Mode",
+              "info": "TRP shows T.O. or TOFLX.",
+              "label": "TRP Mode",
               "tier": "quick"
             }
           ],
@@ -597,8 +597,8 @@
             {
               "action": "CL",
               "id": "trc-climb",
-              "info": "Verify or set the TRC CL button.",
-              "label": "TRC",
+              "info": "Verify or set the TRP CL button.",
+              "label": "TRP",
               "tier": "quick"
             },
             {
@@ -715,7 +715,7 @@
             {
               "action": "CR",
               "id": "trc-cruise",
-              "label": "TRC",
+              "label": "TRP",
               "tier": "quick"
             },
             {
@@ -895,7 +895,7 @@
               "action": "GA",
               "id": "trc-ga",
               "info": "About 25-20 NM out.",
-              "label": "TRC",
+              "label": "TRP",
               "tier": "normal"
             },
             {
@@ -1263,7 +1263,7 @@
       "title": "Shutdown & Secure"
     }
   ],
-  "description": "Twin-jet airliner flown on EPR, with thrust ratings set on the TRC, automatic reserve thrust (ART) and an autoland-capable flight guidance panel.",
+  "description": "Twin-jet airliner flown on EPR, with a thrust rating panel (TRP), automatic reserve thrust (ART) and an autoland-capable flight guidance system.",
   "isNew": true,
   "manufacturer": "McDonnell Douglas",
   "model": "MD-82",
