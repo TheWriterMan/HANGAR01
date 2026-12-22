@@ -20,6 +20,31 @@ ENTRY FORMAT
 
 ---
 
+## v1.2.0 — My Hangar & Emergency Checklists — December 22, 2026
+
+### Added
+
+- My Hangar: turn a spreadsheet into your own checklist. Import a CSV or paste cells, tick it off as you fly, and rename, replace or download it. It stays in your browser
+- Submit a checklist from My Hangar to HANGAR01
+- Emergency Checklists in Flight School, starting with a 737NG engine failure: which checklist to use, how to set up the failure in the PMDG 737, the steps, and the one-engine landing
+- Three posts: FlyByWire A320neo from cold and dark to engine start, the Cessna 172 circuit, and the military checklists
+
+### Changed
+
+- All 29 checklists checked against manuals and other published sources, and corrected
+- Quick mode covers a whole flight on every aircraft, from cold and dark to shutdown
+- Clearer aircraft descriptions, with claims we couldn't back up removed
+- Sharper photos for the A320neo, A330-900neo and 747-8i, with credits
+- The Privacy page covers My Hangar and submitted checklists
+- "Return to Hangar" is now "Return to Aircraft"
+- Counters and codes use IBM Plex Mono
+
+### Fixed
+
+- Short phases no longer disappear in Quick mode
+
+---
+
 ## v1.1.1 — About, Privacy & Printable Checklists — November 8, 2026
 
 ### Added
