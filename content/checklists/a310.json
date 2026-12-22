@@ -271,21 +271,21 @@
             {
               "action": "ON",
               "id": "autothrust",
-              "info": "Glareshield. Engage the ATS lever.",
+              "info": "Overhead Panel. Engage the ATS lever.",
               "label": "Autothrust",
               "tier": "quick"
             },
             {
               "action": "ON",
               "id": "pitch-trim",
-              "info": "Glareshield. Engage both Pitch Trim levers. This also requires complete IRS alignment.",
+              "info": "Overhead Panel. Engage both Pitch Trim levers. This also requires complete IRS alignment.",
               "label": "Pitch Trim",
               "tier": "quick"
             },
             {
               "action": "ON",
               "id": "yaw-damper",
-              "info": "Glareshield. Engage both Yaw Damper levers. Don't engage them until the IRS ALIGN lights are out.",
+              "info": "Overhead Panel. Engage both Yaw Damper levers. Don't engage them until the IRS ALIGN lights are out.",
               "label": "Yaw Damper",
               "tier": "quick"
             },
@@ -904,7 +904,7 @@
             {
               "action": "VERIFY",
               "id": "autothrust",
-              "info": "Glareshield. The ATS levers stay engaged from cockpit preparation. Check they are still on.",
+              "info": "Overhead Panel. The ATS levers stay engaged from cockpit preparation. Check they are still on.",
               "label": "Autothrust",
               "tier": "full"
             }
@@ -1627,7 +1627,7 @@
             {
               "action": "OFF",
               "id": "crts",
-              "info": "Main Panel. Turn all display screens off.",
+              "info": "Main Panel. Turn each display screen off with its brightness knob.",
               "label": "CRTs",
               "tier": "full"
             },

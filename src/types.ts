@@ -14,6 +14,10 @@ interface BaseAircraft {
   simDepth?: string;
   /** Which version of the aircraft the checklist is written for, when the sim or add-ons offer more than one. */
   variant?: string;
+  /** Who took the aircraft photo and its licence, e.g. "Jane Doe, CC BY 4.0, via Wikimedia Commons". */
+  imageCredit?: string;
+  /** The photo's source page. */
+  imageCreditUrl?: string;
 }
 
 export interface Aircraft extends BaseAircraft {

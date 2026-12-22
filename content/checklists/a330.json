@@ -1446,5 +1446,7 @@
   "systemsType": "airliner",
   "addon": "Headwind",
   "flightsim": "MSFS",
+  "imageCredit": "Zima Savolainen, CC BY-SA 4.0, via Wikimedia Commons, cropped",
+  "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Delta_Airlines_N402DX_A330-900.jpg",
   "simDepth": "High Fidelity"
 }

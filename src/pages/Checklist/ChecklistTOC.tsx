@@ -25,7 +25,7 @@ const ChecklistTOC: React.FC<ChecklistTOCProps> = ({
   onSelectPhase,
   isDemo = false,
   landmark = true,
-  back = { to: '/aircraft', label: 'Return to Hangar' },
+  back = { to: '/aircraft', label: 'Return to Aircraft' },
 }) => {
   const tabsScrollRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();

@@ -16,7 +16,7 @@ import c172Json from '../../../content/checklists/c172.json';
  * screen tall, words centred, and nothing else; from md a little less than the screen, so the
  * top of the checklist screen shows below it. That screen (md and up) is the 172's checklist
  * page, working: the checklist page's own components and state hook, so phases, modes, items,
- * and "Return to Hangar" do what they do on /aircraft/c172 (breadcrumbs, Report, facts and the
+ * and "Return to Aircraft" do what they do on /aircraft/c172 (breadcrumbs, Report, facts and the
  * mode line left out).
  * Two differences, so it stays a hero: progress and mode live in this component only
  * (persist: false), never touching the 172 page's saved progress; and one phase shows at a time,

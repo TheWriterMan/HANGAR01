@@ -1350,5 +1350,7 @@
   "systemsType": "airliner",
   "addon": "Microsoft",
   "flightsim": "MSFS",
+  "imageCredit": "Gerard van der Schaaf, CC BY 4.0, via Wikimedia Commons, cropped",
+  "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:D-ABYH_landing_at_FRA,_18_Aug_2025.jpg",
   "simDepth": "High Fidelity"
 }

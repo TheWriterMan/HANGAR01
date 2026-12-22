@@ -17,7 +17,7 @@
             {
               "action": "ON",
               "id": "external-power",
-              "info": "Overhead Panel. Connect GPU via EFB first, then press EXT PWR. Provides full AC/DC power for cockpit prep without running an engine.",
+              "info": "Overhead Panel. Connect ground power on the EFB Aircraft page first, then press EXT PWR. It powers the cockpit without draining the battery or running an engine.",
               "label": "External Power",
               "tier": "quick"
             },
@@ -38,7 +38,7 @@
             {
               "action": "Arm",
               "id": "emergency-exit-lights",
-              "info": "Overhead Panel. Arms the floor-track evacuation lighting. Set and forget.",
+              "info": "Overhead Panel. Arms the floor-track evacuation lighting.",
               "label": "Emergency Exit Lights",
               "tier": "normal"
             },
@@ -99,9 +99,9 @@
             {
               "action": "ON",
               "id": "hydraulic-pumps",
-              "info": "Overhead Panel. HYDPWR section — Blue Pump, Aux Pump, and Green Pump all to ON. The ATR needs hydraulic pressure for the prop brake system and flight controls.",
+              "info": "Overhead Panel. HYD PWR section: Blue Pump, Aux Pump and Green Pump all ON. They are off from cold and dark. Hydraulics run the flaps, landing gear, brakes, nose wheel steering, spoilers and prop brake. The ailerons, elevator and rudder are worked by cables.",
               "label": "Hydraulic Pumps",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Test",
@@ -181,7 +181,7 @@
             {
               "action": "Engaged",
               "id": "gust-lock",
-              "info": "Center Pedestal. Push aft to engage. Locks flight controls to prevent wind damage while parked.",
+              "info": "Center Pedestal, by the power levers. Pull it aft to engage. Locks the ailerons and elevator and limits power lever travel while parked. The prop brake only engages or releases with the gust lock on.",
               "label": "Gust Lock",
               "tier": "normal"
             },
@@ -256,7 +256,7 @@
             {
               "action": "Set",
               "id": "fgcp",
-              "info": "Glareshield. Set HDG and COURSE to departure runway heading, NAV source as desired, preselect cleared altitude.",
+              "info": "Glareshield. Set HDG and COURSE to departure runway heading and the NAV source to FM 1. Preselect the cleared altitude and the climb speed (160 KIAS ATR 42, 170 KIAS ATR 72), then press IAS and NAV so the flight director guides the takeoff.",
               "label": "FGCP",
               "tier": "quick"
             },
@@ -302,9 +302,9 @@
             {
               "action": "Confirm",
               "id": "takeoff-data",
-              "info": "MFD PERF page. Select TO DATA tab and press CONFIRM. Verifies V-speeds are set and torque bugs are correct.",
+              "info": "MFD PERF page. Select the TO DATA tab and press CONFIRM. This puts the V-speeds on the PFD and the takeoff trim mark on the EWD.",
               "label": "Takeoff Data",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
@@ -325,7 +325,7 @@
               "id": "beacon",
               "info": "Overhead Panel. Red anti-collision light on top and bottom of fuselage. Required before any engine start so ground crew know engines are about to spool.",
               "label": "Beacon",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "ON",
@@ -349,21 +349,21 @@
             {
               "action": "Start",
               "id": "engine-2-start",
-              "info": "Overhead Panel. Engine Start Selector to A+B, press START 2 button, verify green ON light. Monitor NH% on SYS ENGINE page. At 10% NH, move Condition Lever 2 to FTR. Monitor ITT — abort if exceeding 950°C.",
+              "info": "Overhead Panel. First close the doors and remove the tail prop on the EFB Aircraft page. Engine Start Selector to A+B, press START 2 button, verify green ON light. Monitor NH% on SYS ENGINE page. At 10% NH, move Condition Lever 2 to FTR. Monitor ITT — abort if exceeding 950°C.",
               "label": "Engine 2",
               "tier": "quick"
             },
             {
               "action": "Off",
               "id": "prop-brake",
-              "info": "Center Pedestal: press HYD AUX PUMP, next to the power levers. Overhead Panel: wait for the green READY light, then lift the guard and set Prop Brake OFF. Wait for NP to stabilize around 70% and LO PITCH annunciation — then move Condition Lever 2 to AUTO.",
+              "info": "Overhead Panel. If the propeller is already turning, the brake is off, so go straight to the condition lever. To release it, the gust lock must be engaged and Condition Lever 2 at FTR. Press HYD AUX PUMP on the Center Pedestal, wait for the green READY light, then lift the guard and set Prop Brake OFF. Once NP is steady above 10%, move Condition Lever 2 to AUTO. NP then rises to about 70% and LO PITCH shows.",
               "label": "Prop Brake",
               "tier": "quick"
             },
             {
               "action": "Start",
               "id": "engine-1-start",
-              "info": "Overhead Panel. Same procedure as Engine 2. Start Selector to A+B, press START 1, CL 1 to FTR at 10% NH, then AUTO when NP stabilizes.",
+              "info": "Overhead Panel. Same procedure as Engine 2. Start Selector to A+B, press START 1, CL 1 to FTR at 10% NH, then AUTO once NP is steady above 10%. NP then rises to about 70%.",
               "label": "Engine 1",
               "tier": "quick"
             },
@@ -372,7 +372,7 @@
               "id": "engine-start-selector",
               "info": "Overhead Panel. Return ignition selector to OFF after both engines are running.",
               "label": "Start Selector",
-              "tier": "normal"
+              "tier": "quick"
             }
           ]
         },
@@ -380,11 +380,11 @@
           "title": "After Start Flow",
           "items": [
             {
-              "action": "Check",
+              "action": "ON",
               "id": "generators",
-              "info": "Overhead Panel. Verify DC Generator 1+2 and ACW Generator 1+2 show no fault lights. Check BTC positions are closed (horizontal).",
+              "info": "Overhead Panel. DC GEN 1+2 and ACW GEN 1+2 ON, with no OFF or FAULT lights. The ACW generators only come online with a condition lever at AUTO, and they power the blue and green hydraulic pumps.",
               "label": "Generators",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "ON",
@@ -403,9 +403,9 @@
             {
               "action": "Off",
               "id": "external-power-off",
-              "info": "Overhead Panel. Disconnect GPU now that engines provide power.",
+              "info": "Overhead Panel. Press EXT PWR off now that the engines provide power. Then disconnect ground power and remove the wheel chocks on the EFB Aircraft page.",
               "label": "External Power",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Check",
@@ -449,7 +449,7 @@
             {
               "action": "ON",
               "id": "nose-wheel-steering",
-              "info": "Captain lateral console. Enable after pushback is complete for taxi control.",
+              "info": "Captain lateral console. The guarded position is ON. If you turned it off for pushback, turn it back ON to taxi. Steering also needs hydraulic pressure, so if it does not respond, check the condition levers are at AUTO and the ACW generators and hydraulic pumps are ON.",
               "label": "Nose Wheel Steering",
               "tier": "normal"
             },
@@ -489,7 +489,7 @@
             {
               "action": "Release",
               "id": "gust-lock-release",
-              "info": "Center Pedestal. Pull forward to disengage. Flight controls must be free before takeoff.",
+              "info": "Center Pedestal. Frees the ailerons and elevator. The power levers cannot reach takeoff power while it is engaged.",
               "label": "Gust Lock",
               "tier": "quick"
             },
@@ -591,12 +591,12 @@
             {
               "action": "At Vr",
               "id": "rotate",
-              "info": "Controls. At Vr slowly rotate to approximately 5 degrees pitch. Maintain at least V2 and do not exceed VFTO (white F speed bug).",
+              "info": "Controls. At VR raise the nose smoothly to about 8 degrees, then follow the flight director. The tail can strike if you pitch higher before liftoff. Maintain at least V2 and do not exceed VFTO (white F speed bug).",
               "label": "Rotate",
               "tier": "quick"
             },
             {
-              "action": "Gear Up",
+              "action": "Up",
               "id": "gear-up",
               "info": "Main Panel. Retract at positive rate of climb.",
               "label": "Gear",
@@ -616,7 +616,7 @@
             {
               "action": "Clb",
               "id": "power-management-climb",
-              "info": "Center Main Panel. At acceleration altitude (typically 1,000 ft AGL), rotate PWR MGT selector to CLB. Lower nose to approximately 8 degrees or follow flight director.",
+              "info": "Center Main Panel. At acceleration altitude (typically 1,000 ft AGL), rotate PWR MGT selector to CLB. Lower the nose to build speed and follow the flight director.",
               "label": "Power Management",
               "tier": "quick"
             },
@@ -651,9 +651,16 @@
             {
               "action": "Engage",
               "id": "autopilot",
-              "info": "Glareshield. Engage at own discretion once established in climb. Verify LNAV active and IAS mode selected.",
+              "info": "Glareshield (FGCP). With the NAV source on FM 1, press IAS and NAV, set the climb speed (160 KIAS ATR 42, 170 KIAS ATR 72), then press AP. The yaw damper engages with it. Check LNAV and IAS on the PFD.",
               "label": "Autopilot",
-              "tier": "normal"
+              "tier": "quick"
+            },
+            {
+              "action": "Set Cruise",
+              "id": "altitude-selector",
+              "info": "Glareshield (FGCP). Once cleared, set ALT SEL to the cruise altitude, or the autopilot levels off at the first altitude set before takeoff.",
+              "label": "Altitude Selector",
+              "tier": "quick"
             },
             {
               "action": "As Required",
@@ -661,19 +668,19 @@
               "info": "Overhead Panel. If icing conditions exist, activate engine and airframe anti-ice.",
               "label": "Anti-Icing",
               "tier": "full"
+            },
+            {
+              "action": "Set Std",
+              "id": "altimeters-std",
+              "info": "Main Panel. Set barometric reference to STD (29.92 / 1013) when passing transition altitude.",
+              "label": "Altimeters",
+              "tier": "normal"
             }
           ]
         },
         {
           "title": "Passing 10,000 ft",
           "items": [
-            {
-              "action": "Set Std",
-              "id": "altimeters-std",
-              "info": "Main Panel. Set barometric reference to STD (29.92 / 1013) when passing transition altitude.",
-              "label": "Altimeters",
-              "tier": "quick"
-            },
             {
               "action": "Off",
               "id": "landing-lights-off",
@@ -762,14 +769,14 @@
             {
               "action": "Confirm",
               "id": "approach-data",
-              "info": "MCDU. Verify FPLN page has correct runway, approach and STAR. Check waypoint constraints. Enter wind data on PERF APPROACH page.",
+              "info": "MCDU. Verify FPLN page has correct runway, approach and STAR. Check waypoint constraints. Enter wind data on PERF APPROACH page, which also gives VAPP.",
               "label": "Approach Data",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set",
               "id": "landing-elevation",
-              "info": "Main Panel. Check and set landing elevation, AUTO or MAN.",
+              "info": "Center Main Panel. AUTO PRESS panel. It fills in from the active flight plan. Check it against the destination elevation, and adjust it with the ELV SET switch if needed.",
               "label": "Landing Elevation",
               "tier": "normal"
             },
@@ -781,11 +788,11 @@
               "tier": "normal"
             },
             {
-              "action": "Prepare",
+              "action": "Set",
               "id": "nav-radios-approach",
-              "info": "Center Pedestal. Preselect ILS frequency and missed approach frequencies. Set NAV source and ILS course on FGCP.",
+              "info": "Center Pedestal. Tune the ILS frequency on the NAV page and make it active. Preselect the COM and missed approach frequencies.",
               "label": "COM & NAV Radios",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Recall",
@@ -793,13 +800,6 @@
               "info": "Main Panel. Clear any accumulated warnings before approach.",
               "label": "FWS Recall",
               "tier": "full"
-            },
-            {
-              "action": "ON",
-              "id": "passenger-signs-descent",
-              "info": "Overhead Panel. Seat belt sign ON for descent.",
-              "label": "Passenger Signs",
-              "tier": "normal"
             }
           ]
         },
@@ -809,16 +809,16 @@
             {
               "action": "Initiate",
               "id": "descent-initiate",
-              "info": "MCDU/FGCP. Activate VNAV or set VS to approximately 5 times groundspeed. Manage speed manually. Normal profile: 240 KIAS above 10,000 ft, 170-200 below.",
+              "info": "Glareshield (FGCP). Set the lower altitude, then press VNAV shortly before the top of descent until VNAV PATH shows on the PFD. Or use VS at approximately 5 times groundspeed. There is no autothrottle, so reduce power yourself. Normal profile: 240 KIAS above 10,000 ft, 170-200 below.",
               "label": "Descent",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Set QNH",
               "id": "altimeters-qnh",
               "info": "Main Panel. Set local QNH when passing transition flight level.",
               "label": "Altimeters",
-              "tier": "quick"
+              "tier": "normal"
             },
             {
               "action": "Monitor",
@@ -841,7 +841,7 @@
             {
               "action": "ON",
               "id": "landing-lights-approach",
-              "info": "Overhead Panel. ON when passing 10,000 ft or entering terminal area.",
+              "info": "Overhead Panel. ON below 10,000 ft.",
               "label": "Landing Lights",
               "tier": "normal"
             },
@@ -865,6 +865,13 @@
               "info": "Main Panel. Verify cabin altitude matches landing elevation.",
               "label": "Pressurization",
               "tier": "full"
+            },
+            {
+              "action": "Arm",
+              "id": "approach-mode",
+              "info": "Glareshield (FGCP). For an ILS, press HDG and steer to meet the localizer, turn the NAV source to V/ILS 1, set the ILS course, then press APP. LOC and GS show as armed on the PFD, and the localizer captures first. For an RNAV approach, stay on FM 1 with LNAV active and press APP.",
+              "label": "Approach Mode",
+              "tier": "quick"
             }
           ]
         },
@@ -875,13 +882,13 @@
               "action": "Set 15",
               "id": "flaps-15-approach",
               "info": "Center Pedestal. Deploy flaps to 15 degrees at or below 170 KIAS (ATR 42: 180, ATR 72: 185 max).",
-              "label": "Flaps 15",
+              "label": "Flaps",
               "tier": "quick"
             },
             {
               "action": "Down",
               "id": "gear-down",
-              "info": "Main Panel. Extend at or below 170 KIAS (ATR 72 limit). Verify three green lights.",
+              "info": "Main Panel. Extend at or below 170 KIAS. Verify three green lights.",
               "label": "Gear",
               "tier": "quick"
             },
@@ -900,16 +907,16 @@
               "tier": "normal"
             },
             {
-              "action": "Set 30",
+              "action": "Set",
               "id": "flaps-30-approach",
-              "info": "Center Pedestal. ATR 72: 30. ATR 42: 25 or 35, as briefed. ATR 72 limit 150 KIAS.",
-              "label": "Flaps Full",
+              "info": "Center Pedestal. ATR 72: flaps 30, max 150 KIAS. ATR 42: flaps 25 (max 160 KIAS) or 35 (max 150 KIAS), as briefed.",
+              "label": "Landing Flaps",
               "tier": "quick"
             },
             {
               "action": "Check",
               "id": "tlu-lo-speed",
-              "info": "EWD. Rudder travel limiter, ATR 72 only. TLU LO SPEED shows below 185 kt, giving full rudder travel for landing.",
+              "info": "EWD. Rudder travel limiter. TLU LO SPEED shows below about 185 kt on the ATR 72 and 195 kt on the ATR 42, giving full rudder travel for landing.",
               "label": "TLU Lo Speed",
               "tier": "full"
             }
@@ -927,21 +934,21 @@
             {
               "action": "Disengage",
               "id": "autopilot-off",
-              "info": "Glareshield. Disconnect autopilot and yaw damper no later than 200 ft AGL.",
+              "info": "Glareshield. Disconnect autopilot and yaw damper once you have the runway in sight, and no lower than 160 ft AGL.",
               "label": "Autopilot",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "Maintain Vapp",
               "id": "speed-control",
-              "info": "Controls. Maintain VAPP plus no more than 10 knots until flare.",
+              "info": "Controls. Hold VAPP until about 20 ft. VAPP already includes the wind correction.",
               "label": "Approach Speed",
               "tier": "quick"
             },
             {
               "action": "Idle at 20 ft",
               "id": "power-levers-idle",
-              "info": "Center Pedestal. Retard power levers to IDLE at approximately 20 ft, flare to about 3 degrees pitch.",
+              "info": "Center Pedestal. Retard power levers to flight idle at approximately 20 ft and raise the nose slightly to flare. Keep the pitch below 6 degrees at touchdown to protect the tail.",
               "label": "Power Levers",
               "tier": "quick"
             },
@@ -950,7 +957,7 @@
               "id": "power-levers",
               "info": "Center Pedestal. After touchdown, move the power levers past the flight idle gate to ground idle. The gate blocks this in flight.",
               "label": "Power Levers",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "As Required",
@@ -1015,7 +1022,7 @@
             {
               "action": "Engage",
               "id": "gust-lock-engage",
-              "info": "Center Pedestal. Push aft to lock flight controls.",
+              "info": "Center Pedestal. Locks the ailerons and elevator.",
               "label": "Gust Lock",
               "tier": "normal"
             },

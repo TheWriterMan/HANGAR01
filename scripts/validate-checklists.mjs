@@ -31,7 +31,15 @@ const DETAIL_DIR = resolve(ROOT, 'content/checklists');
 
 // Keep in sync with src/types.ts.
 const REQUIRED_AIRCRAFT_STRINGS = ['slug', 'model', 'manufacturer', 'description', 'systemsType'];
-const OPTIONAL_AIRCRAFT_STRINGS = ['suffix', 'addon', 'flightsim', 'simDepth', 'variant'];
+const OPTIONAL_AIRCRAFT_STRINGS = [
+  'suffix',
+  'addon',
+  'flightsim',
+  'simDepth',
+  'variant',
+  'imageCredit',
+  'imageCreditUrl',
+];
 const VALID_STATUS = new Set(['active', 'draft', 'coming-soon']);
 const VALID_SYSTEMS_TYPE = new Set(['airliner', 'business-jet', 'turboprop', 'piston', 'military']);
 const VALID_TIERS = new Set(['quick', 'normal', 'full']);

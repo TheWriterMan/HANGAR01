@@ -220,9 +220,9 @@
             {
               "action": "FULLER TANK",
               "id": "fuel-selector",
-              "info": "Forward left of pilot seat. Check operation, then select the fuller tank.",
+              "info": "Forward left of pilot seat. Select the fuller tank. The selector has an OFF position, and the engine gets no fuel there.",
               "label": "Fuel Selector",
-              "tier": "normal"
+              "tier": "quick"
             },
             {
               "action": "CHECK",

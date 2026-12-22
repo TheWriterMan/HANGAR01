@@ -82,7 +82,7 @@
             {
               "action": "PUSHED IN",
               "id": "fuel-shutoff-knob",
-              "info": "Push in to let fuel reach the engine. It is a separate control from the firewall valve, and both must be in.",
+              "info": "Center Pedestal. Push in to let fuel reach the engine. With it pulled out, the fuel selector warning sounds. The firewall valve is a separate handle.",
               "label": "Fuel Cutoff",
               "tier": "normal"
             },
@@ -257,14 +257,14 @@
             {
               "action": "PUSHED IN",
               "id": "fuel-shutoff-knob",
-              "info": "Push in to let fuel reach the engine. It is a separate control from the firewall valve, and both must be in.",
+              "info": "Center Pedestal. Push in to let fuel reach the engine. With it pulled out, the fuel selector warning sounds. The firewall valve is a separate handle.",
               "label": "Fuel Cutoff",
               "tier": "quick"
             },
             {
               "action": "PUSHED IN",
               "id": "firewall-valve",
-              "info": "Pull handle on the lower throttle quadrant. Pulled out, it closes the firewall valve and cuts the engine off from fuel. A warning tone sounds when the engine has no fuel supply.",
+              "info": "Center Pedestal. Pull handle on the lower part, separate from the fuel cutoff. Push it in before the start. It is pulled out only for an engine fire.",
               "label": "Firewall Valve",
               "tier": "quick"
             },
@@ -601,7 +601,7 @@
             {
               "action": "PUSHED IN",
               "id": "fuel-shutoff-knob",
-              "info": "Confirms it is fully pushed in before takeoff.",
+              "info": "Center Pedestal. Confirms it is fully pushed in before takeoff.",
               "label": "Fuel Cutoff",
               "tier": "normal"
             }

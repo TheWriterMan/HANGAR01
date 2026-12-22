@@ -42,7 +42,7 @@
             {
               "action": "Start",
               "id": "apu",
-              "info": "Overhead Panel. Right AFT fuel pump ON and Start Pump ON first. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT 200-400°. L and R APU bus switches ON, one at a time. APU AIR ON. Leave the Start Pump on until both engines are running.",
+              "info": "Overhead Panel. Right AFT fuel pump ON and Start Pump ON first. APU Master to START. APU STARTER ON goes out at 35% RPM, APU OIL PRESS LOW goes out above 95%. APU Master to RUN. APU PWR AVAIL lights ON, EGT steady. L and R APU bus switches ON, one at a time. APU AIR ON. Leave the Start Pump on until both engines are running.",
               "label": "APU",
               "tier": "quick"
             },
@@ -110,7 +110,7 @@
             {
               "action": "Program",
               "id": "fmc-preflight",
-              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index 35, TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
+              "info": "MCDU. POS INIT: enter position. ROUTE: import via CO ROUTE, or enter origin, destination and waypoints, then ACTIVATE and EXEC. DEP ARR: select the SID. LEGS: close discontinuities. PERF: ZFW, FOB, reserve 2.0, CRZ ALT, cost index (35 is a usable default), TRANS ALT. TAKEOFF: V1, VR and V2 from the EFB takeoff performance page.",
               "label": "FMC Preflight",
               "tier": "quick"
             },

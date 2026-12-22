@@ -81,6 +81,23 @@ const ChecklistAbout: React.FC<ChecklistAboutProps> = ({
         </>
       ),
     },
+    ...(aircraft.imageCredit
+      ? [
+          {
+            term: 'Photo',
+            detail: (
+              <a
+                href={aircraft.imageCreditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-primary transition-colors"
+              >
+                {aircraft.imageCredit}
+              </a>
+            ),
+          },
+        ]
+      : []),
     { term: 'Use', detail: 'For flight simulation only. Never use it for real-world flying.' },
   ];
 

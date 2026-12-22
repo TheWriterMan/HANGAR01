@@ -1380,6 +1380,8 @@
   "systemsType": "airliner",
   "addon": "FlyByWire",
   "flightsim": "MSFS",
+  "imageCredit": "Duncan Kirk, CC BY 4.0, via Wikimedia Commons, cropped",
+  "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:F-HXIF_A320neo,_Transavia_France,_Palma_de_Mallorca_09-06-26.jpg",
   "simDepth": "High Fidelity",
   "variant": "It's the free A32NX. Other A320 add-ons, such as Fenix's, differ in places."
 }

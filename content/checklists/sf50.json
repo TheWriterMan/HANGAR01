@@ -93,7 +93,7 @@
               "label": "FMS Preflight",
               "action": "Program",
               "id": "fms-preflight",
-              "info": "Touch controllers below the displays. Walk through the FPL page: enter departure/destination, load or build the route, set SID and STAR. Then open PERF for cruise altitude and V-speeds. CAPS PIN must still be in at this point.",
+              "info": "Touch controllers below the displays. Walk through the FPL page: enter departure/destination, load or build the route, set SID and STAR. Then set the takeoff speeds on the Speed Bugs page. CAPS PIN must still be in at this point.",
               "tier": "quick"
             },
             {
@@ -107,7 +107,7 @@
               "label": "Transponder",
               "action": "Set",
               "id": "transponder-preflight",
-              "info": "Touch controller below the displays. Enter the assigned squawk code. Leave in STBY until lineup.",
+              "info": "Touch controller below the displays. Enter the assigned squawk code. Leave it on Standby until lineup. The mode buttons are Standby, On and Altitude Reporting.",
               "tier": "normal"
             }
           ]
@@ -286,7 +286,7 @@
               "label": "Pitch Trim",
               "action": "Set",
               "id": "pitch-trim",
-              "info": "Center Pedestal. Set pitch trim for takeoff and check it on the trim indicator on the MFD.",
+              "info": "Center Pedestal, trim wheel. The trim switch on the side stick also moves it. Set the pointer in the green takeoff band of the trim indicator on the MFD.",
               "tier": "quick"
             },
             {
@@ -403,7 +403,7 @@
               "label": "Transponder",
               "action": "ALT",
               "id": "transponder-lineup",
-              "info": "Touch controller below the displays. Switch from STBY to ALT at runway entry.",
+              "info": "Touch controller below the displays. Select Altitude Reporting at runway entry. The transponder button then shows ALT.",
               "tier": "quick"
             }
           ]

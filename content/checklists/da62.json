@@ -82,7 +82,7 @@
             {
               "action": "AUTO",
               "id": "voter-switches",
-              "info": "Instrument Panel. VOTER 1 and VOTER 2 to AUTO. Each switch selects which ECU channel (A or B) runs its engine. AUTO is the only setting that keeps both channels as backup.",
+              "info": "Instrument Panel. VOTER 1 and VOTER 2 to AUTO. In the real aircraft, each switch selects which ECU channel (A or B) runs its engine, and AUTO is the only setting that keeps both channels as backup. The default DA62 does not simulate this.",
               "label": "VOTER Switches",
               "tier": "full"
             },
@@ -126,7 +126,7 @@
             {
               "action": "Wait Until Off",
               "id": "glow-annunciator",
-              "info": "PFD alert area. L ENGINE GLOW shows only when the engine is cold. Press START after it goes out.",
+              "info": "PFD alert area. L GLOW ON shows only when the engine is cold. Press START after it goes out, or the engine may not start.",
               "label": "GLOW annunciator",
               "tier": "quick"
             },
@@ -135,7 +135,7 @@
               "id": "starter-l",
               "label": "Start Left Button",
               "tier": "quick",
-              "info": "Press and release once the engine has started. Wait for L ENGINE GLOW to go out first. Do not run the starter for more than 10 seconds."
+              "info": "Press and release once the engine has started. Wait for L GLOW ON to go out first. Do not run the starter for more than 10 seconds."
             },
             {
               "action": "Check",
@@ -243,16 +243,16 @@
             {
               "action": "Cycle",
               "id": "voter-switches",
-              "info": "Instrument Panel. Power levers IDLE, propeller RPM below 1000 and fuel pumps OFF first. Set ECU A, AUTO, ECU B, then AUTO. The engine keeps running without a change each time; a slight shake may occur.",
+              "info": "Instrument Panel. Set ECU A, AUTO, ECU B, then AUTO. In the real aircraft this checks that the engine runs unchanged on either ECU channel. The default DA62 does not simulate the ECU channels, so this step can be skipped.",
               "label": "VOTER Switches",
               "tier": "full"
             },
             {
               "action": "Press & Hold",
               "id": "ecu-test",
-              "info": "Instrument Panel. Engine and gearbox oil temperatures in the green range and parking brake set first. Hold the button: the ECU A/B FAIL lights come on, propeller RPM rises above 1800 and drops twice, then twice more on the other ECU channel. Release when both FAIL lights go out. Releasing early or moving the power lever aborts the test.",
+              "info": "Instrument Panel. The default DA62 does not simulate this test, so this step can be skipped. In the real aircraft, holding the button cycles the propeller and tests both ECU channels, and the ECU A/B FAIL lights go out when the test passes.",
               "label": "ECU TEST",
-              "tier": "normal"
+              "tier": "full"
             },
             {
               "action": "Release",
@@ -295,7 +295,7 @@
             {
               "action": "Closed & Locked",
               "id": "doors",
-              "info": "Passenger door and LH and RH pilot doors closed and locked, front baggage doors closed. No DOOR OPEN warning.",
+              "info": "Passenger door and LH and RH pilot doors closed and locked, front baggage doors closed.",
               "label": "Doors",
               "tier": "normal"
             },

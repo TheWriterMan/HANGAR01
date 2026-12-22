@@ -327,7 +327,7 @@
             {
               "action": "SET GROUND",
               "id": "iff-squawk",
-              "info": "PCD. Set the Mode 3A squawk code, then select GROUND.",
+              "info": "PCD, IFF page. Type the Mode 3 code, then set IFF MODE to its ground setting. The modes follow the MSFS transponder: off, standby, on, ALT and ground.",
               "label": "IFF / Squawk",
               "tier": "normal"
             },
@@ -481,9 +481,9 @@
               "tier": "normal"
             },
             {
-              "action": "SET 7-10",
+              "action": "SET NOSE UP",
               "id": "elevator-trim",
-              "info": "Elevator trim. Set 7 to 10 depending on payload.",
+              "info": "Trim control. Set some nose-up trim; the amount depends on payload. The FCS page shows the value next to MAN.",
               "label": "Elevator Trim",
               "tier": "quick"
             },
@@ -509,9 +509,9 @@
               "tier": "normal"
             },
             {
-              "action": "ON",
+              "action": "ALT",
               "id": "iff",
-              "info": "PCD. Switch from GROUND to ON for takeoff.",
+              "info": "PCD, IFF page. Change IFF MODE from ground to ALT for takeoff, which sends the code and altitude.",
               "label": "IFF",
               "tier": "quick"
             }
@@ -527,9 +527,9 @@
         {
           "items": [
             {
-              "action": "SET 80% N2",
+              "action": "SET 80%",
               "id": "throttle-80",
-              "info": "Left Panel. Hold the brakes and set 80% N2 before brake release.",
+              "info": "Left Panel. Hold the brakes and set 80% on the PCD ENG page before brake release.",
               "label": "Throttle",
               "tier": "quick"
             },
@@ -543,7 +543,7 @@
             {
               "action": "MRT",
               "id": "throttle-mrt",
-              "info": "Left Panel. Military Rated Thrust, about 105%.",
+              "info": "Left Panel. Military Rated Thrust, about 100% RPM, without afterburner.",
               "label": "Throttle",
               "tier": "quick"
             },
@@ -842,7 +842,7 @@
             {
               "action": "OFF",
               "id": "throttle",
-              "info": "Left Panel. Full aft.",
+              "info": "Left Panel. Full aft. The engine stops once the ENGINE switch is also OFF.",
               "label": "Throttle",
               "tier": "quick"
             },

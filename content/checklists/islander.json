@@ -231,6 +231,7 @@
             {
               "action": "Guarded",
               "id": "starter-switch-guard",
+              "info": "Overhead panel. Close the cover over the engine starter switch.",
               "label": "Starter Switch Guard",
               "tier": "normal"
             },
@@ -278,7 +279,7 @@
             {
               "action": "Set & Stby",
               "id": "transponder",
-              "info": "Set the assigned squawk code. Leave in standby until lineup.",
+              "info": "Main panel, below the COMM 2 / NAV 2 radio. Set the assigned squawk code with the four code knobs. Leave the function knob, on the left, in standby until lineup.",
               "label": "Transponder",
               "tier": "normal"
             },
@@ -395,7 +396,13 @@
               "label": "Altimeter",
               "tier": "normal"
             },
-            { "action": "On", "id": "transponder-on", "label": "Transponder", "tier": "quick" },
+            {
+              "action": "ALT",
+              "id": "transponder-on",
+              "info": "Main panel, below the COMM 2 / NAV 2 radio. Turn the function knob, on the left, to ALT so it reports altitude. ON sends the code only.",
+              "label": "Transponder",
+              "tier": "quick"
+            },
             {
               "action": "On",
               "id": "landing-lights",
@@ -749,9 +756,9 @@
         {
           "items": [
             {
-              "action": "51-58 KIAS",
+              "action": "58 KIAS",
               "id": "final-speed",
-              "info": "Depends on weight. Stall speed with full flaps is 40 KIAS.",
+              "info": "For about 6,200 lbs. Slightly slower when lighter. Stall speed with full flaps is 40 KIAS.",
               "label": "Speed on Final",
               "tier": "quick"
             },
