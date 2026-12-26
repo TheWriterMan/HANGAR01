@@ -3,7 +3,7 @@ title: 'New MSFS & X-Plane Mods This Week: TA-4 Skyhawk and 16 More (19–26 Dec
 metaTitle: 'New Sim Mods, 19–26 Dec: TA-4 Skyhawk and More'
 description: "The TA-4 Skyhawk lands in MSFS, BlueBird fixes the 757's memory leak, Mumbai comes to X-Plane 12, and a DC-10 and a Baron E55 are free."
 slug: 'mods-this-week-2026-12-26'
-date: '2026-12-26T11:33:00.000Z'
+date: '2026-12-26T11:38:00.000Z'
 category: 'News'
 status: 'draft'
 timage: '/images/news/mods-this-week-2026-12-26/banner.webp'
@@ -220,7 +220,7 @@ $44.85 on sale at X-Plane.org, normally $69
 
 The passenger 747-8 moved [from v3.0.1 to v3.1 on 20 December](https://store.x-plane.org/Updates_ep_32.html). It has [new landing gear, brake fire effects and a weather radar with windshear alerts](https://store.x-plane.org/B-747-8-Intercontinental-Prime-Edition_p_2116.html), and you can save a flight halfway and resume it later. Owners can update with the SkunkCrafts Updater. If v3.1 gives you trouble on Windows, [run the updater again for a hotfix](https://forums.x-plane.org/forums/topic/355637-windows-hotfix-fps-747-8-intercontinental-sasl-compatibility-conflict).
 
-The cargo version is a separate aircraft, not part of the update. The new [747-8 Freighter](https://store.x-plane.org/B-747-8F-Freighter-Prime-Edition_p_2328.html) costs $69 and isn't on sale, and its nose and side cargo doors open. If you own the Intercontinental or the older SSG 747, [you get a discount on it](https://forums.x-plane.org/forums/topic/355582-fps-b747-8-freighter-v31-now-available-for-x-plane-12), which the shop takes off at checkout.
+The cargo version is a separate aircraft, not part of the update. The new [747-8 Freighter](https://store.x-plane.org/B-747-8F-Freighter-Prime-Edition_p_2328.html) costs $69 and isn't on sale, and its nose and side cargo doors open. If you own the Intercontinental, [you get 50% off, and owners of the older SSG 747-8 get 35% off](https://store.x-plane.org/B-747-8F-Freighter-Prime-Edition_p_2328.html), which the shop takes off at checkout.
 
 Our [747-8i checklist](/aircraft/b747) is written for the default 747-8i in MSFS, so expect some differences in the FPS cockpit.
 
